@@ -59,18 +59,25 @@ button {
   border: none;
   padding: .85rem 1rem;
   border-radius: 12px;
-  font-weight: 700;
+  font-weight: 800;
   width: 100%;
   margin-top: .75rem;
+  background: #1d4ed8;
+  color: #ffffff;
 }
-button.primary { background: linear-gradient(90deg, #22d3ee, #8b5cf6); color: #0b1222; }
-button.secondary { background: #334155; color: var(--text); }
+button.primary { background: #1d4ed8; color: #ffffff; }
+button.secondary { background: #1e40af; color: #ffffff; }
+button:hover { background: #1e3a8a; }
+button:disabled { background: #334155; color: #cbd5f5; cursor: not-allowed; }
 button.full { width: 100%; }
 button.choice { width: 48%; margin-right: 4%; }
 button.choice:last-child { margin-right: 0; }
 button.choice.active { border: 2px solid var(--accent); }
 .view.hidden { display: none; }
 .pill { display: inline-block; padding: .4rem .8rem; background: #1e3a8a; border-radius: 999px; margin: .2rem; }
+.pill.secondary { background: #1d4ed8; color: #ffffff; font-weight: 700; }
+.pill.info { background: #2563eb; color: #ffffff; }
+.answering-for { font-size: 1.2rem; font-weight: 900; }
 .pill.host { background: #0ea5e9; }
 .pill.success { background: #16a34a; color: #0b1222; }
 .pill.error { background: #f87171; color: #0b1222; }
@@ -115,7 +122,7 @@ button.choice.active { border: 2px solid var(--accent); }
 .score-card .label { color: var(--muted); font-size: .9rem; margin-bottom: .1rem; display: block; }
 .score-card.truth { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,211,238,0.25); }
 .round-list { display: flex; flex-wrap: wrap; gap: .5rem; }
-.round-btn { background: #0b1222; border: 1px solid #1f2937; color: var(--text); padding: .55rem .75rem; border-radius: 12px; cursor: pointer; }
+.round-btn { background: #1e40af; border: 1px solid #1e3a8a; color: #ffffff; font-weight: 700; }
 .round-btn strong { display: block; }
 .round-btn span { display: block; color: var(--muted); font-size: .85rem; }
 .round-btn.active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35); }
@@ -126,6 +133,30 @@ button.choice.active { border: 2px solid var(--accent); }
 
 .pyramid-page main.card { min-height: 95vh; }
 
+.invite-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.invite-row code {
+  background: #0b1222;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: .35rem .55rem;
+}
+.invite-row button {
+  width: auto;
+  margin-top: 0;
+}
+
 @media (min-width: 720px) {
   .page { padding: 2rem; }
+}
+body a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+body a:visited {
+  color: #ffffff;
 }

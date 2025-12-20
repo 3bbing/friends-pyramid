@@ -26,14 +26,6 @@ $config = load_config();
                 <button type="submit" class="primary">Team erstellen</button>
             </form>
         </section>
-        <section class="card">
-            <h2>Team beitreten</h2>
-            <form action="join.php" method="get" class="stack">
-                <label>Team-ID<input type="text" name="team" required></label>
-                <label>Invite-Token (optional)<input type="text" name="token"></label>
-                <button type="submit" class="secondary">Weiter</button>
-            </form>
-        </section>
     </main>
     <footer></footer>
 </div>

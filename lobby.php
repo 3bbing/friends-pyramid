@@ -47,7 +47,11 @@ $inviteLink = sprintf('%s/join.php?team=%s&token=%s', dirname($_SERVER['REQUEST_
 <div class="page" data-team="<?= htmlspecialchars($teamId); ?>" data-player="<?= htmlspecialchars($player['player_id']); ?>" data-default-depth="<?= $defaultDepth; ?>" data-max-depth="<?= $maxDepth; ?>" data-default-timer="<?= $defaultTimer; ?>" data-timers='<?= htmlspecialchars(json_encode($timerOptions), ENT_QUOTES); ?>' data-pools='<?= htmlspecialchars(json_encode($poolInfo), ENT_QUOTES); ?>'>
     <header>
         <h1><?= htmlspecialchars($team['name']); ?> – Lobby</h1>
-        <p>Invite-Link: <code><?= htmlspecialchars($inviteLink); ?></code></p>
+        <div class="invite-row">
+            <span>Invite-Link:</span>
+            <code id="invite-link" data-invite-link="<?= htmlspecialchars($inviteLink); ?>"><?= htmlspecialchars($inviteLink); ?></code>
+            <button id="copy-invite" class="secondary" type="button">In Zwischenablage kopieren</button>
+        </div>
         <button id="stay-in-lobby" class="secondary hidden" type="button">In der Lobby bleiben</button>
     </header>
     <main class="card">
