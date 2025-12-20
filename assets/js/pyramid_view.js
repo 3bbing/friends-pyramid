@@ -51,6 +51,62 @@ function indexToPath(idx) {
     ];
 }
 
+function possiblePaths(level, rights) {
+    const results = [];
+    const walk = (pos, r, path) => {
+        const remaining = level - pos;
+        if (remaining < rights - r) return;
+        if (pos === level) {
+            if (r === rights) results.push(path);
+            return;
+        }
+        if (remaining - 1 >= rights - r) {
+            walk(pos + 1, r, [...path, 'L']);
+        }
+        if (r < rights) {
+            walk(pos + 1, r + 1, [...path, 'R']);
+        }
+    };
+    walk(0, 0, []);
+    return results;
+}
+
+function possiblePathsForIndex(idx) {
+    const { level, position } = levelPositionForIndex(idx);
+    return possiblePaths(level, position);
+}
+
+function pathLabelFromOptions(options, empty = '—') {
+    if (!options.length) return empty;
+    if (options.length === 1) return options[0].join(' / ');
+    const labels = options.map(path => path.join(' / '));
+    if (labels.length <= 2) return labels.join(' oder ');
+    return `${labels.slice(0, 2).join(' oder ')} …`;
+}
+
+function pickPathForNode(idx, draftPath) {
+    const options = possiblePathsForIndex(idx);
+    if (!options.length) return [];
+    if (!Array.isArray(draftPath) || !draftPath.length) {
+        return options[0];
+    }
+    let best = options[0];
+    let bestScore = -1;
+    options.forEach(option => {
+        let score = 0;
+        const limit = Math.min(option.length, draftPath.length);
+        for (let i = 0; i < limit; i++) {
+            if (option[i] !== draftPath[i]) break;
+            score += 1;
+        }
+        if (score > bestScore) {
+            bestScore = score;
+            best = option;
+        }
+    });
+    return best;
+}
+
 function pathLabel(path, empty = '—') {
     return path && path.length ? path.join(' / ') : empty;
 }
@@ -76,7 +132,7 @@ function buildPyramidGrid(pyramid) {
     return levels.map((levelNodes, idx) => {
         const level = idx + 1;
         const cards = levelNodes.map(node => `<div class="pyramid-card" data-node-id="${node.id}">
-                <div class="muted">Pfad ${pathLabel(indexToPath(node.id || 0))}</div>
+                <div class="muted">Pfad ${pathLabelFromOptions(possiblePathsForIndex(node.id || 0))}</div>
                 <div class="question">${node.question || ''}</div>
                 <div class="option-row">
                     <div class="option left"><small>Links</small>${node.optionA || ''}</div>
@@ -331,7 +387,8 @@ function renderOverview(round, lobby) {
                 if (!card) return;
                 const nodeId = Number(card.dataset.nodeId);
                 const choice = option.classList.contains('right') ? 'R' : 'L';
-                const path = [...indexToPath(nodeId), choice];
+                const basePath = pickPathForNode(nodeId, draftPaths[round.key] || []);
+                const path = [...basePath, choice];
                 const depth = pyramid.depth || path.length;
                 draftPaths[round.key] = path.slice(0, depth);
                 renderRound(round, lobby);
