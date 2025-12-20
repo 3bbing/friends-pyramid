@@ -58,6 +58,7 @@ $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlenc
         <div class="invite-row">
             <span>Return-Link:</span>
             <code id="return-link" data-return-link="<?= htmlspecialchars($returnLink); ?>"><?= htmlspecialchars($returnLink); ?></code>
+            <button id="copy-return" class="secondary" type="button">In Zwischenablage kopieren</button>
         </div>
         <div class="invite-row">
             <button id="view-lobby" class="secondary" type="button">Lobby</button>

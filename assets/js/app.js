@@ -473,6 +473,39 @@ function wireButtons() {
             }
         });
     }
+    const copyReturn = document.getElementById('copy-return');
+    if (copyReturn) {
+        copyReturn.addEventListener('click', async () => {
+            const returnEl = document.getElementById('return-link');
+            const returnText = returnEl?.dataset.returnLink || returnEl?.textContent || '';
+            if (!returnText) return;
+            try {
+                if (navigator.clipboard?.writeText && window.isSecureContext) {
+                    await navigator.clipboard.writeText(returnText);
+                } else {
+                    const helper = document.createElement('textarea');
+                    helper.value = returnText;
+                    helper.setAttribute('readonly', 'readonly');
+                    helper.style.position = 'absolute';
+                    helper.style.left = '-9999px';
+                    document.body.appendChild(helper);
+                    helper.focus();
+                    helper.select();
+                    helper.setSelectionRange(0, helper.value.length);
+                    const success = document.execCommand('copy');
+                    document.body.removeChild(helper);
+                    if (!success) throw new Error('copy-failed');
+                }
+                const original = copyReturn.textContent;
+                copyReturn.textContent = 'Kopiert!';
+                setTimeout(() => {
+                    copyReturn.textContent = original;
+                }, 1600);
+            } catch (err) {
+                alert('Konnte den Link nicht kopieren.');
+            }
+        });
+    }
     const start = document.getElementById('start-game');
     if (start) start.addEventListener('click', () => {
         const depth = Number(document.getElementById('depth-select')?.value || defaultDepth);
