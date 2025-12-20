@@ -5,12 +5,13 @@ ensure_session();
 
 $teamId = $_GET['team'] ?? '';
 $token = $_GET['token'] ?? '';
+$prefillPlayer = $_GET['player'] ?? '';
 $team = $teamId ? load_team($teamId) : null;
 $teamIdentifier = '';
 $tokenValid = $team && !empty($team['invite_token']) && $token === $team['invite_token'];
 $needsInvite = !$teamId || !$team || !$tokenValid;
 $name = '';
-$playerChoice = 'new';
+$playerChoice = $prefillPlayer ?: 'new';
 
 $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

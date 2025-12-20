@@ -33,7 +33,9 @@ foreach ($poolConfig as $key => $pool) {
         'default' => !empty($pool['default']),
     ];
 }
-$inviteLink = sprintf('%s/join.php?team=%s&token=%s', dirname($_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']), urlencode($teamId), urlencode($team['invite_token']));
+$baseUrl = dirname($_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']);
+$inviteLink = sprintf('%s/join.php?team=%s&token=%s', $baseUrl, urlencode($teamId), urlencode($team['invite_token']));
+$returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlencode($teamId), urlencode($team['invite_token']), urlencode($player['player_id']));
 ?>
 <!DOCTYPE html>
 <html lang="de">
@@ -52,6 +54,10 @@ $inviteLink = sprintf('%s/join.php?team=%s&token=%s', dirname($_SERVER['REQUEST_
             <span>Invite-Link:</span>
             <code id="invite-link" data-invite-link="<?= htmlspecialchars($inviteLink); ?>"><?= htmlspecialchars($inviteLink); ?></code>
             <button id="copy-invite" class="secondary" type="button">In Zwischenablage kopieren</button>
+        </div>
+        <div class="invite-row">
+            <span>Return-Link:</span>
+            <code id="return-link" data-return-link="<?= htmlspecialchars($returnLink); ?>"><?= htmlspecialchars($returnLink); ?></code>
         </div>
         <div class="invite-row">
             <button id="view-lobby" class="secondary" type="button">Lobby</button>
