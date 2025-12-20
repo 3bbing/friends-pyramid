@@ -12,7 +12,7 @@ let pollTimer;
 let lastServerNow = Math.floor(Date.now() / 1000);
 let currentPath = [];
 let currentPyramidKey = '';
-let manualLobbyView = false;
+let preferredView = 'round';
 let redirectedToPyramid = false;
 let autoNextTimer = null;
 const colorPalette = ['#ef4444', '#22c55e', '#3b82f6', '#f97316', '#a855f7', '#14b8a6', '#f59e0b', '#e11d48'];
@@ -330,7 +330,7 @@ function renderRoundHistory(lobby) {
     if (!roundHistoryEl) return;
     const rounds = buildRoundHistory(lobby);
     if (!rounds.length) {
-        roundHistoryEl.innerHTML = `<p class="muted">Noch keine Runde gespielt.</p><p><a class="pill secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}">Archiv & Pyramide öffnen</a></p>`;
+        roundHistoryEl.innerHTML = `<p class="muted">Noch keine Runde gespielt.</p><p><a class="button-link secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}">Archiv & Pyramide öffnen</a></p>`;
         return;
     }
     const activeRound = rounds.find(r => r.phase === 'ROUND_ACTIVE');
@@ -353,11 +353,11 @@ function renderRoundHistory(lobby) {
                 <div class="muted">${status}${activeName ? ' · Aktiv: ' + activeName : ''}</div>
             </div>
             <div class="actions">
-                <a class="pill secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}&round=${round.round_index}">Ansehen</a>
+                <a class="button-link secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}&round=${round.round_index}">Ansehen</a>
             </div>
         </div>`;
     }).join('');
-    roundHistoryEl.innerHTML = `<p class="muted">${introParts.join(' ')}</p>${items}<p><a class="pill secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}">Gesamtpyramide öffnen</a></p>`;
+    roundHistoryEl.innerHTML = `<p class="muted">${introParts.join(' ')}</p>${items}<p><a class="button-link secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}">Gesamtpyramide öffnen</a></p>`;
 }
 
 function selectedPoolLabels(pools) {
@@ -368,26 +368,22 @@ function selectedPoolLabels(pools) {
 function updateUi(lobby) {
     if (!lobby || !lobby.game_state) return;
     const phase = lobby.game_state.phase;
-    const stayInLobby = manualLobbyView && phase !== 'LOBBY_WAITING';
-    const lobbyVisible = phase === 'LOBBY_WAITING' || stayInLobby;
+    const forceLobby = phase === 'LOBBY_WAITING';
+    const lobbyVisible = forceLobby || preferredView === 'lobby';
     document.getElementById('lobby-view').classList.toggle('hidden', !lobbyVisible);
     document.getElementById('round-view').classList.toggle('hidden', lobbyVisible || phase !== 'ROUND_ACTIVE');
     document.getElementById('reveal-view').classList.toggle('hidden', lobbyVisible || phase !== 'ROUND_REVEAL');
 
-    const stayBtn = document.getElementById('stay-in-lobby');
-    if (stayBtn) {
-        if (phase === 'LOBBY_WAITING') {
-            manualLobbyView = false;
-            stayBtn.classList.add('hidden');
-        } else {
-            stayBtn.classList.remove('hidden');
-            stayBtn.textContent = stayInLobby ? 'Zur Spielansicht wechseln' : 'In der Lobby bleiben';
-            stayBtn.dataset.active = stayInLobby ? '1' : '0';
-        }
+    const lobbyButton = document.getElementById('view-lobby');
+    const roundButton = document.getElementById('view-round');
+    if (lobbyButton) {
+        lobbyButton.classList.toggle('nav-active', lobbyVisible);
     }
-    document.getElementById('lobby-view').classList.toggle('hidden', phase !== 'LOBBY_WAITING');
-    document.getElementById('round-view').classList.toggle('hidden', phase !== 'ROUND_ACTIVE');
-    document.getElementById('reveal-view').classList.toggle('hidden', phase !== 'ROUND_REVEAL');
+    if (roundButton) {
+        const roundVisible = !lobbyVisible && (phase === 'ROUND_ACTIVE' || phase === 'ROUND_REVEAL');
+        roundButton.classList.toggle('nav-active', roundVisible);
+        roundButton.disabled = forceLobby;
+    }
 
     const playerList = document.getElementById('players');
     playerList.innerHTML = lobby.players.map(p => `<div class="pill ${p.is_host ? 'host' : ''}">${p.name}</div>`).join('');
@@ -451,7 +447,7 @@ function wireButtons() {
             const inviteText = inviteEl?.dataset.inviteLink || inviteEl?.textContent || '';
             if (!inviteText) return;
             try {
-                if (navigator.clipboard?.writeText) {
+                if (navigator.clipboard?.writeText && window.isSecureContext) {
                     await navigator.clipboard.writeText(inviteText);
                 } else {
                     const helper = document.createElement('textarea');
@@ -460,9 +456,12 @@ function wireButtons() {
                     helper.style.position = 'absolute';
                     helper.style.left = '-9999px';
                     document.body.appendChild(helper);
+                    helper.focus();
                     helper.select();
-                    document.execCommand('copy');
+                    helper.setSelectionRange(0, helper.value.length);
+                    const success = document.execCommand('copy');
                     document.body.removeChild(helper);
+                    if (!success) throw new Error('copy-failed');
                 }
                 const original = copyInvite.textContent;
                 copyInvite.textContent = 'Kopiert!';
@@ -495,10 +494,17 @@ function wireButtons() {
     const force = document.getElementById('force-reveal');
     if (force) force.addEventListener('click', () => apiPost('force_reveal').then(fetchState));
 
-    const stayBtn = document.getElementById('stay-in-lobby');
-    if (stayBtn) {
-        stayBtn.addEventListener('click', () => {
-            manualLobbyView = stayBtn.dataset.active !== '1';
+    const lobbyViewBtn = document.getElementById('view-lobby');
+    if (lobbyViewBtn) {
+        lobbyViewBtn.addEventListener('click', () => {
+            preferredView = 'lobby';
+            fetchState();
+        });
+    }
+    const roundViewBtn = document.getElementById('view-round');
+    if (roundViewBtn) {
+        roundViewBtn.addEventListener('click', () => {
+            preferredView = 'round';
             fetchState();
         });
     }

@@ -95,6 +95,24 @@ function anchorPoints(cardEl, containerRect) {
     return { left, right, top };
 }
 
+function optionAnchor(cardEl, choice, containerRect, edge = 'center') {
+    const option = cardEl.querySelector(`.option.${choice === 'R' ? 'right' : 'left'}`);
+    if (!option) {
+        const anchors = anchorPoints(cardEl, containerRect);
+        return choice === 'R' ? anchors.right : anchors.left;
+    }
+    const rect = option.getBoundingClientRect();
+    const y = edge === 'top'
+        ? rect.top
+        : edge === 'bottom'
+            ? rect.bottom
+            : rect.top + rect.height / 2;
+    return {
+        x: rect.left + rect.width / 2 - containerRect.left,
+        y: y - containerRect.top,
+    };
+}
+
 function pushPoint(points, point) {
     const prev = points[points.length - 1];
     if (!prev || prev.x !== point.x || prev.y !== point.y) {
@@ -124,8 +142,7 @@ function drawPathLines(container, pyramid, answersByPlayer, players = [], active
         const points = [];
         for (let i = 0; i < path.length; i++) {
             const choice = path[i];
-            const anchors = anchorPoints(currentCard, containerRect);
-            const from = choice === 'L' ? anchors.left : anchors.right;
+            const from = optionAnchor(currentCard, choice, containerRect, 'bottom');
             pushPoint(points, from);
             const { level, position } = levelPositionForIndex(idx);
             const childLevel = level + 1;
@@ -137,8 +154,7 @@ function drawPathLines(container, pyramid, answersByPlayer, players = [], active
                 pushPoint(points, { x: from.x, y: from.y + 14 });
                 break;
             }
-            const childAnchors = anchorPoints(childCard, containerRect);
-            const to = nextChoice === 'L' ? childAnchors.left : childAnchors.right;
+            const to = optionAnchor(childCard, nextChoice, containerRect, 'top');
             pushPoint(points, to);
             idx = childIdx;
             currentCard = childCard;

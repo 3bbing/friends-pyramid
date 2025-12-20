@@ -27,7 +27,7 @@ if (!$player) {
     <header>
         <h1>Gesamtpyramide</h1>
         <p>Team: <?= htmlspecialchars($lobby['team_id']); ?> · Spieler: <?= htmlspecialchars($player['name']); ?></p>
-        <p><a class="pill secondary" href="lobby.php?team=<?= urlencode($teamId); ?>">Zurück zur Lobby</a></p>
+        <p><a class="button-link secondary" href="lobby.php?team=<?= urlencode($teamId); ?>">Zurück zur Lobby</a></p>
     </header>
     <main class="card">
         <div id="round-picker" class="stack"></div>
