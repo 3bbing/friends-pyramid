@@ -440,39 +440,52 @@ function wireButtons() {
         if (!form) return [];
         return Array.from(form.querySelectorAll('input[name="pools[]"]:checked')).map(el => el.value);
     };
-    const copyInvite = document.getElementById('copy-invite');
-    if (copyInvite) {
-        copyInvite.addEventListener('click', async () => {
-            const inviteEl = document.getElementById('invite-link');
-            const inviteText = inviteEl?.dataset.inviteLink || inviteEl?.textContent || '';
-            if (!inviteText) return;
-            try {
-                if (navigator.clipboard?.writeText && window.isSecureContext) {
-                    await navigator.clipboard.writeText(inviteText);
-                } else {
-                    const helper = document.createElement('textarea');
-                    helper.value = inviteText;
-                    helper.setAttribute('readonly', 'readonly');
-                    helper.style.position = 'absolute';
-                    helper.style.left = '-9999px';
-                    document.body.appendChild(helper);
-                    helper.focus();
-                    helper.select();
-                    helper.setSelectionRange(0, helper.value.length);
-                    const success = document.execCommand('copy');
-                    document.body.removeChild(helper);
-                    if (!success) throw new Error('copy-failed');
+    const wireLinkControls = (linkId, copyId, toggleId) => {
+        const linkEl = document.getElementById(linkId);
+        const copyBtn = document.getElementById(copyId);
+        const toggleBtn = document.getElementById(toggleId);
+        if (copyBtn && linkEl) {
+            copyBtn.addEventListener('click', async () => {
+                const linkText = linkEl.dataset.link || linkEl.textContent || '';
+                if (!linkText) return;
+                try {
+                    if (navigator.clipboard?.writeText && window.isSecureContext) {
+                        await navigator.clipboard.writeText(linkText);
+                    } else {
+                        const helper = document.createElement('textarea');
+                        helper.value = linkText;
+                        helper.setAttribute('readonly', 'readonly');
+                        helper.style.position = 'absolute';
+                        helper.style.left = '-9999px';
+                        document.body.appendChild(helper);
+                        helper.focus();
+                        helper.select();
+                        helper.setSelectionRange(0, helper.value.length);
+                        const success = document.execCommand('copy');
+                        document.body.removeChild(helper);
+                        if (!success) throw new Error('copy-failed');
+                    }
+                    const original = copyBtn.textContent;
+                    copyBtn.textContent = '✓';
+                    setTimeout(() => {
+                        copyBtn.textContent = original;
+                    }, 1200);
+                } catch (err) {
+                    alert('Konnte den Link nicht kopieren.');
                 }
-                const original = copyInvite.textContent;
-                copyInvite.textContent = 'Kopiert!';
-                setTimeout(() => {
-                    copyInvite.textContent = original;
-                }, 1600);
-            } catch (err) {
-                alert('Konnte den Link nicht kopieren.');
-            }
-        });
-    }
+            });
+        }
+        if (toggleBtn && linkEl) {
+            toggleBtn.addEventListener('click', () => {
+                const visible = linkEl.dataset.visible === '1';
+                linkEl.dataset.visible = visible ? '0' : '1';
+                linkEl.textContent = visible ? '••••••••••' : (linkEl.dataset.link || '');
+                toggleBtn.textContent = visible ? '👁️' : '🙈';
+            });
+        }
+    };
+    wireLinkControls('invite-link', 'copy-invite', 'toggle-invite');
+    wireLinkControls('return-link', 'copy-return', 'toggle-return');
     const start = document.getElementById('start-game');
     if (start) start.addEventListener('click', () => {
         const depth = Number(document.getElementById('depth-select')?.value || defaultDepth);

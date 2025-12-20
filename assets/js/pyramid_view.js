@@ -137,20 +137,15 @@ function drawPathLines(container, pyramid, answersByPlayer, players = [], active
         const points = [];
         for (let i = 0; i < path.length; i++) {
             const choice = path[i];
-            const from = optionAnchor(currentCard, choice, containerRect);
-            pushPoint(points, from);
+            const point = optionAnchor(currentCard, choice, containerRect);
+            pushPoint(points, point);
+            if (i === path.length - 1) break;
             const { level, position } = levelPositionForIndex(idx);
             const childLevel = level + 1;
             const childPos = position + (choice === 'R' ? 1 : 0);
             const childIdx = ((childLevel * (childLevel + 1)) / 2) + childPos;
             const childCard = nodeEls[childIdx];
-            const nextChoice = path[i + 1];
-            if (!childCard || !nextChoice) {
-                pushPoint(points, { x: from.x, y: from.y + 14 });
-                break;
-            }
-            const to = optionAnchor(childCard, nextChoice, containerRect);
-            pushPoint(points, to);
+            if (!childCard) break;
             idx = childIdx;
             currentCard = childCard;
         }
