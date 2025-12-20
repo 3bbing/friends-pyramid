@@ -47,12 +47,16 @@ $inviteLink = sprintf('%s/join.php?team=%s&token=%s', dirname($_SERVER['REQUEST_
 <div class="page" data-team="<?= htmlspecialchars($teamId); ?>" data-player="<?= htmlspecialchars($player['player_id']); ?>" data-default-depth="<?= $defaultDepth; ?>" data-max-depth="<?= $maxDepth; ?>" data-default-timer="<?= $defaultTimer; ?>" data-timers='<?= htmlspecialchars(json_encode($timerOptions), ENT_QUOTES); ?>' data-pools='<?= htmlspecialchars(json_encode($poolInfo), ENT_QUOTES); ?>'>
     <header>
         <h1><?= htmlspecialchars($team['name']); ?> – Lobby</h1>
+        <p class="muted">Eingeloggt als: <strong><?= htmlspecialchars($player['name']); ?></strong></p>
         <div class="invite-row">
             <span>Invite-Link:</span>
             <code id="invite-link" data-invite-link="<?= htmlspecialchars($inviteLink); ?>"><?= htmlspecialchars($inviteLink); ?></code>
             <button id="copy-invite" class="secondary" type="button">In Zwischenablage kopieren</button>
         </div>
-        <button id="stay-in-lobby" class="secondary hidden" type="button">In der Lobby bleiben</button>
+        <div class="invite-row">
+            <button id="view-lobby" class="secondary" type="button">Lobby</button>
+            <button id="view-round" class="primary" type="button">Aktuelle Runde</button>
+        </div>
     </header>
     <main class="card">
         <div id="lobby-view" class="view">
@@ -93,7 +97,7 @@ $inviteLink = sprintf('%s/join.php?team=%s&token=%s', dirname($_SERVER['REQUEST_
             <div id="round-meta"></div>
             <div id="pyramid-form"></div>
             <div class="status" id="round-status"></div>
-            <p><a class="pill secondary" href="pyramid.php?team=<?= urlencode($teamId); ?>" target="_blank" rel="noopener">Gesamtpyramide in neuem Tab</a></p>
+            <p><a class="button-link secondary" href="pyramid.php?team=<?= urlencode($teamId); ?>" target="_blank" rel="noopener">Gesamtpyramide in neuem Tab</a></p>
             <?php if ($player['is_host']): ?>
                 <div class="actions">
                     <button id="force-reveal" class="secondary">Force Reveal</button>
@@ -102,7 +106,7 @@ $inviteLink = sprintf('%s/join.php?team=%s&token=%s', dirname($_SERVER['REQUEST_
         </div>
         <div id="reveal-view" class="view hidden">
             <div id="reveal-summary"></div>
-            <p><a class="pill secondary" href="pyramid.php?team=<?= urlencode($teamId); ?>" target="_blank" rel="noopener">Gesamtpyramide ansehen</a></p>
+            <p><a class="button-link secondary" href="pyramid.php?team=<?= urlencode($teamId); ?>" target="_blank" rel="noopener">Gesamtpyramide ansehen</a></p>
             <?php if ($player['is_host']): ?>
                 <form id="next-form" class="stack inline">
                     <fieldset>
