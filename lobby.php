@@ -52,13 +52,15 @@ $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlenc
         <p class="muted">Eingeloggt als: <strong><?= htmlspecialchars($player['name']); ?></strong></p>
         <div class="invite-row">
             <span>Invite-Link:</span>
-            <code id="invite-link" data-invite-link="<?= htmlspecialchars($inviteLink); ?>"><?= htmlspecialchars($inviteLink); ?></code>
-            <button id="copy-invite" class="secondary" type="button">In Zwischenablage kopieren</button>
+            <code id="invite-link" data-link="<?= htmlspecialchars($inviteLink); ?>" data-visible="0">••••••••••</code>
+            <button id="copy-invite" class="secondary icon-button" type="button" aria-label="Invite-Link kopieren">📋</button>
+            <button id="toggle-invite" class="secondary icon-button" type="button" aria-label="Invite-Link anzeigen">👁️</button>
         </div>
         <div class="invite-row">
             <span>Return-Link:</span>
-            <code id="return-link" data-return-link="<?= htmlspecialchars($returnLink); ?>"><?= htmlspecialchars($returnLink); ?></code>
-            <button id="copy-return" class="secondary" type="button">In Zwischenablage kopieren</button>
+            <code id="return-link" data-link="<?= htmlspecialchars($returnLink); ?>" data-visible="0">••••••••••</code>
+            <button id="copy-return" class="secondary icon-button" type="button" aria-label="Return-Link kopieren">📋</button>
+            <button id="toggle-return" class="secondary icon-button" type="button" aria-label="Return-Link anzeigen">👁️</button>
         </div>
         <div class="invite-row">
             <button id="view-lobby" class="secondary" type="button">Lobby</button>
