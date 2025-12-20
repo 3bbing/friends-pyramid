@@ -95,21 +95,16 @@ function anchorPoints(cardEl, containerRect) {
     return { left, right, top };
 }
 
-function optionAnchor(cardEl, choice, containerRect, edge = 'center') {
+function optionAnchor(cardEl, choice, containerRect) {
     const option = cardEl.querySelector(`.option.${choice === 'R' ? 'right' : 'left'}`);
     if (!option) {
         const anchors = anchorPoints(cardEl, containerRect);
         return choice === 'R' ? anchors.right : anchors.left;
     }
     const rect = option.getBoundingClientRect();
-    const y = edge === 'top'
-        ? rect.top
-        : edge === 'bottom'
-            ? rect.bottom
-            : rect.top + rect.height / 2;
     return {
         x: rect.left + rect.width / 2 - containerRect.left,
-        y: y - containerRect.top,
+        y: rect.top + rect.height / 2 - containerRect.top,
     };
 }
 
@@ -142,20 +137,15 @@ function drawPathLines(container, pyramid, answersByPlayer, players = [], active
         const points = [];
         for (let i = 0; i < path.length; i++) {
             const choice = path[i];
-            const from = optionAnchor(currentCard, choice, containerRect, 'bottom');
-            pushPoint(points, from);
+            const point = optionAnchor(currentCard, choice, containerRect);
+            pushPoint(points, point);
+            if (i === path.length - 1) break;
             const { level, position } = levelPositionForIndex(idx);
             const childLevel = level + 1;
             const childPos = position + (choice === 'R' ? 1 : 0);
             const childIdx = ((childLevel * (childLevel + 1)) / 2) + childPos;
             const childCard = nodeEls[childIdx];
-            const nextChoice = path[i + 1];
-            if (!childCard || !nextChoice) {
-                pushPoint(points, { x: from.x, y: from.y + 14 });
-                break;
-            }
-            const to = optionAnchor(childCard, nextChoice, containerRect, 'top');
-            pushPoint(points, to);
+            if (!childCard) break;
             idx = childIdx;
             currentCard = childCard;
         }
