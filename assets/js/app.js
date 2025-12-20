@@ -14,6 +14,7 @@ let currentPath = [];
 let currentPyramidKey = '';
 let manualLobbyView = false;
 let redirectedToPyramid = false;
+let autoNextTimer = null;
 const colorPalette = ['#ef4444', '#22c55e', '#3b82f6', '#f97316', '#a855f7', '#14b8a6', '#f59e0b', '#e11d48'];
 
 function colorForPlayer(id) {
@@ -187,7 +188,7 @@ function renderPyramidForm(pyramid, activePlayerName, existingPath = []) {
 
     function render() {
         const targetName = activePlayerName || 'die aktive Person';
-        let html = `<p class="pill info">Du antwortest gerade für ${targetName}.</p>`;
+        let html = `<p class="pill info answering-for">Du antwortest gerade für ${targetName}.</p>`;
         html += `<p class="muted">Tippe dich durch die Ebenen und denke an die Antwort der aktiven Person – und antworte so wie du denkst, dass ${targetName} antworten wird.</p>`;
         for (let level = 0; level < depth; level++) {
             if (level > path.length) break;
@@ -407,11 +408,35 @@ function updateUi(lobby) {
         const statusText = `${finished} / ${lobby.players.length} fertig${waiting.length ? ' – wartet auf: ' + waiting.join(', ') : ''}`;
         document.getElementById('round-status').innerText = statusText;
     }
+    if (phase !== 'ROUND_REVEAL' && autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+    }
     if (phase === 'ROUND_REVEAL') {
         renderReveal(lobby);
+        const allFinished = Object.keys(lobby.game_state.finished || {}).length === lobby.players.length;
+        if (playerId && lobby.players.find(p => p.player_id === playerId)?.is_host && allFinished && !autoNextTimer) {
+            autoNextTimer = setTimeout(() => {
+                startNextRound();
+            }, 15000);
+        }
     }
     renderScoreboard(lobby);
     renderRoundHistory(lobby);
+}
+
+function startNextRound() {
+    if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+    }
+    const depth = Number(document.getElementById('next-depth')?.value || defaultDepth);
+    const timer = Number(document.getElementById('next-timer')?.value || defaultTimer);
+    const pools = Array.from(document.querySelectorAll('#next-form input[name="pools[]"]:checked')).map(el => el.value);
+    apiPost('next_round', { depth, timer, 'pools[]': pools }).then(resp => {
+        if (resp.error) alert(resp.error);
+        fetchState();
+    });
 }
 
 function wireButtons() {
@@ -419,6 +444,36 @@ function wireButtons() {
         if (!form) return [];
         return Array.from(form.querySelectorAll('input[name="pools[]"]:checked')).map(el => el.value);
     };
+    const copyInvite = document.getElementById('copy-invite');
+    if (copyInvite) {
+        copyInvite.addEventListener('click', async () => {
+            const inviteEl = document.getElementById('invite-link');
+            const inviteText = inviteEl?.dataset.inviteLink || inviteEl?.textContent || '';
+            if (!inviteText) return;
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(inviteText);
+                } else {
+                    const helper = document.createElement('textarea');
+                    helper.value = inviteText;
+                    helper.setAttribute('readonly', 'readonly');
+                    helper.style.position = 'absolute';
+                    helper.style.left = '-9999px';
+                    document.body.appendChild(helper);
+                    helper.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(helper);
+                }
+                const original = copyInvite.textContent;
+                copyInvite.textContent = 'Kopiert!';
+                setTimeout(() => {
+                    copyInvite.textContent = original;
+                }, 1600);
+            } catch (err) {
+                alert('Konnte den Link nicht kopieren.');
+            }
+        });
+    }
     const start = document.getElementById('start-game');
     if (start) start.addEventListener('click', () => {
         const depth = Number(document.getElementById('depth-select')?.value || defaultDepth);
@@ -431,13 +486,11 @@ function wireButtons() {
     });
     const next = document.getElementById('next-round');
     if (next) next.addEventListener('click', () => {
-        const depth = Number(document.getElementById('next-depth')?.value || defaultDepth);
-        const timer = Number(document.getElementById('next-timer')?.value || defaultTimer);
-        const pools = getSelectedPools(document.getElementById('next-form'));
-        apiPost('next_round', { depth, timer, 'pools[]': pools }).then(resp => {
-            if (resp.error) alert(resp.error);
-            fetchState();
-        });
+        if (autoNextTimer) {
+            clearTimeout(autoNextTimer);
+            autoNextTimer = null;
+        }
+        startNextRound();
     });
     const force = document.getElementById('force-reveal');
     if (force) force.addEventListener('click', () => apiPost('force_reveal').then(fetchState));
