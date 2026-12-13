@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Friends Pyramid",
+  "short_name": "Pyramid",
+  "lang": "de",
+  "description": "Zwei Antworten. Viele Wege. Wie gut kennt ihr euch?",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#161311",
+  "background_color": "#161311",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
