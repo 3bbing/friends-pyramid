@@ -1,64 +1,37 @@
-# Pyramiden-Fragenspiel
+# Friends Pyramid
 
-Mobile-first Multiplayer-Webapp für Shared Webspace (PHP 8+, ohne SQL). Teams erstellen eine Lobby, spielen Runden mit Pyramidenfragen, tippen Pfade und vergleichen Ergebnisse.
+**Wie gut kennt ihr euch?** Ein deutschsprachiges Spiel für 2–12 Freunde. Ein Raum, ein Link, kein Account. Browser auf, losspielen. Für den gemeinsamen Spielstand braucht jede Person Internet.
 
-## Features
-- Team-/Invite-System ohne Accounts: Teamname + Passwort, Invite-Link mit Token.
-- JSON-Persistenz im Dateisystem mit Locking.
-- Runden mit rotierender aktiver Person, Pfadabgaben aller Spieler, automatische Auflösung und Scoring.
-- Optionaler Runden-Timer und kumulativer Zwischenstand über mehrere Runden.
-- Fragenpool mit alltagsnahen 2-Wege-Entscheidungen + Hinzufügen eigener Fragen (lobbyweit oder global).
-- Optional: OpenAI-gestützte Fragengenerierung (bei konfiguriertem API-Key) im Admin-Bereich.
-- Mobile UI mit großen Buttons, View-Wechsel für Lobby/Antwort/Reveal.
-- Admin-Dashboard mit Systemstatus (Schreibrechte/Pools) und Katalogverwaltung.
+## Spielen
 
-## Struktur
-```
-index.php            Landing, Team erstellen oder beitreten
-create_team.php      legt Team an
-join.php             Join-Formular per Team-ID/Invite
-lobby.php            Single-Page-Lobby & Spielansicht
-api/state.php        JSON-State-Polling
-api/action.php       Aktionen (start_game, submit_answers, next_round, ...)
-assets/css/main.css  Styles
-assets/js/app.js     Frontend-Logik
-questions/           Basisfragen (questions.json) + optionale Pools (spicy/university/couples) und Custom-Fragen
-admin.php            Rudimentärer Frageneditor (Admin-Passwort)
-includes/utils.php   Storage-, Session- und Game-Helper
-config.sample.php    Beispielkonfiguration
+1. Der Host eröffnet einen Raum und teilt den Einladungslink (oder den Raumcode). Alle treten vor Runde 1 mit Spitznamen bei.
+2. Der Host wählt Fragenstapel, Pyramidentiefe (2–6) und optional einen Timer. Eigene Fragen gelten nur in diesem Raum.
+3. Pro Runde steht eine Person im Fokus. Sie antwortet für sich. Alle anderen tippen, was sie wählen würde. Links und rechts führen zu unterschiedlichen Karten in der nächsten Ebene. Die einzelnen Wege bleiben während der Runde verdeckt.
+4. Eine gleiche Links-/Rechts-Wahl auf derselben Ebene bringt einen Punkt. Der exakt gleiche Weg bringt zusätzlich einen Bonus in Höhe der Tiefe. Beispiel bei drei Ebenen: LRL zu LRR = 2 Punkte, LRL zu LRL = 6 Punkte. Kein Tipp = 0 Punkte. Ohne Antwort der Fokusperson bleibt die Runde ohne Wertung.
+5. Sind alle fertig, wird automatisch aufgelöst. Mit Timer wird auch bei Zeitablauf aufgelöst; der Host kann abkürzen, sobald die Fokusperson abgegeben hat. Der Fokus rotiert, die Punkte laufen weiter. Der Host kann den Raum samt Spielstand löschen.
+
+## Lokal ausprobieren
+
+Benötigt **Node.js 24 LTS**, keine npm-Pakete und keinen Build.
+
+```sh
+npm test
+npm start
+# http://localhost:8080
 ```
 
-## Setup
-1. PHP 8+ Webspace ohne Build-Schritte bereitstellen.
-2. `config.sample.php` nach `config.local.php` kopieren und anpassen:
-   - `admin_password`: Zugriff auf admin.php (Kataloge verwalten & generieren).
-   - `question_pools`: Pfade/Labels der Pools, `default=true` markiert Vorbelegung.
-   - `default_timer_seconds` + `round_timer_options`: Timer-Auswahl für Hosts.
-   - `openai.api_key`: Optionaler Key zum Generieren.
-   - Pfade zu Datenordnern bei Bedarf anpassen.
-3. Schreibrechte für `data/` und `questions/custom/` vergeben (Server-Benutzer).
-4. Fragenpool liegt in `questions/questions.json` (Standard) + optionale Pools; eigene Fragen werden unter `questions/custom/` abgelegt und zählen automatisch mit.
-5. `admin.php` nutzen, um Status (Schreibrechte/Pools) zu prüfen, Karten zu editieren, neue Kataloge (auch KI-basiert) anzulegen oder Custom-Pools in den Basis-Pool zu kopieren.
-6. Site aufrufen, Team erstellen, Invite-Link teilen, Passwort an Mitspieler weitergeben.
+Ein zusätzlicher UI-Test läuft bei gestartetem Server mit `python3 test/browser.py` (Python Playwright mit installiertem Chromium). Er nutzt zwei unabhängige mobile Browserprofile.
 
-## Spielablauf
-1. Host erstellt Team, bekommt Invite-Link mit Token.
-2. Spieler treten mit Name + Passwort bei; Ersteller ist Host.
-3. Host startet Spiel: wählt die gewünschte Tiefe (sofern genug Karten vorhanden), welche Fragepools einfließen und optional einen Timer; Pyramide wird mit Zufallsfragen gebaut.
-4. Alle Spieler beantworten Pfad (L/R). Sobald alle fertig sind, der Host forced reveal oder der Timer abläuft, erfolgt Auflösung mit Pfadvergleich + Endblatt-Bonus.
-5. Host startet nächste Runde; aktive Person rotiert automatisch, kann erneut Tiefe/Timer/Pools wählen und der Zwischenstand summiert Punkte über alle Runden.
+Zum Testen mit zwei Personen: Fenster plus Inkognito-Fenster (oder zwei Browserprofile). Ein zweiter Tab im selben Profil hat absichtlich denselben Platz. Nach Neuladen bleibt der Platz im gleichen Profil erhalten. Auf einem HTTPS-Host lässt sich die App über das Browsermenü als App zum Startbildschirm hinzufügen.
 
-## Sicherheit & Persistenz
-- Keine SQL-DB, alle Daten als JSON im nicht-öffentlichen Dateisystem, geschrieben mit `flock`.
-- Team-Passwörter werden gehasht gespeichert (`password_hash`).
-- Session-Cookie merkt player_id/team_id.
-- OpenAI-API-Key gehört in `config.local.php`, nicht ins Repo.
+## Hosting
 
-## OpenAI-Generierung
-- Nur wenn `openai.api_key` gesetzt ist.
-- Zugriff nur über `admin.php` mit Admin-Passwort.
-- Rate-Limit (Default 30s) verhindert Spam.
-- Rückgabe wird auf Schema Frage/Optionen geprüft und gekürzt.
+V2 ersetzt die PHP-Webseiten. Sie läuft als einzelner Node-Prozess mit SQLite statt auf reinem PHP-Webspace. Die alten PHP-Dateien und Regeln bleiben in der Git-Historie; alte Spielstände/Links werden nicht in V2 übernommen. Die vier vorhandenen Fragenstapel sind weiter enthalten. Der frühere globale Editor und die KI-Generierung sind nicht Teil von V2.
 
-## Lizenz
-MIT
+- Eigene HTTPS-(Sub-)Domain benutzen; V2 erwartet den Wurzelpfad dieser Domain. Der Node-Port bleibt intern hinter einem Reverse Proxy.
+- Ein für den App-Benutzer beschreibbares, persistentes Verzeichnis für SQLite, **nicht** das öffentliche Verzeichnis. Datenbank, WAL und SHM zusammen behandeln; bei laufendem Betrieb die SQLite-Backup-Funktion nutzen statt die Hauptdatei einzeln zu kopieren.
+- Beispiel: `NODE_ENV=production PUBLIC_ORIGIN=https://spiel.example.org DATA_FILE=/srv/friends-pyramid/data/game.sqlite HOST=127.0.0.1 PORT=8080 npm start`. Webzugriff und Neustarts zuerst in einer Testumgebung prüfen.
+- Optional `TRUST_PROXY=1` nur wenn der Node-Port nicht öffentlich erreichbar ist und der Proxy eingehendes `X-Real-IP` **überschreibt** (z. B. Nginx mit `proxy_set_header X-Real-IP $remote_addr;`). Sonst bleibt der Zugriffsschutz am Proxy-IP gemeinsam für alle Nutzer. Für einen öffentlichen Betrieb Zugriffs-/Log-Einstellungen, Datenschutzkontakt, Aufbewahrung und Abuse-Handling des tatsächlichen Hosters ergänzen. Einladungslinks sind Zugangsdaten, keine öffentlichen Posts. Host und Gäste sind über zufällige Cookies getrennt.
+- Bei Offline-Start kann der Browser die App-Oberfläche laden, aber keine Spielstände abrufen. Keine privaten Spielstände im Service-Worker-Cache.
+
+[Android und Play Store](docs/android.md)
