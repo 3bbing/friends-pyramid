@@ -13,6 +13,6 @@ require_player($teamId);
 $lobby = load_lobby($teamId);
 apply_round_timeout($lobby);
 echo json_encode([
-    'lobby' => $lobby,
+    'lobby' => public_lobby($lobby),
     'now' => time(),
 ]);

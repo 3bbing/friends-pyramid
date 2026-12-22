@@ -28,7 +28,7 @@ function apiPost(action, body = {}) {
     form.append('team_id', teamId);
     form.append('action', action);
     Object.entries(body).forEach(([k, v]) => form.append(k, v));
-    return fetch('api/action.php', { method: 'POST', body: form }).then(r => r.json());
+    return fetch('api/action.php', { method: 'POST', body: form, headers: PlayerIdentity.headers(teamId) }).then(r => r.json());
 }
 
 function levelPositionForIndex(idx) {
@@ -437,9 +437,10 @@ function renderRound(round, lobby) {
 
 function fetchState() {
     if (!teamId) return;
-    fetch(`api/state.php?team_id=${encodeURIComponent(teamId)}`)
+    fetch(`api/state.php?team_id=${encodeURIComponent(teamId)}`, { headers: PlayerIdentity.headers(teamId) })
         .then(r => r.json())
         .then(data => {
+            if (data.error) return; // not signed in right now; the next poll tries again
             lobbyState = data.lobby || {};
             rounds = buildRounds(lobbyState);
             selectedRoundKey = pickDefaultRound(rounds);

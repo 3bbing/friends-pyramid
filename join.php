@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $teamIdentifier = trim($_POST['team_identifier'] ?? '');
     $teamIdentifier = mb_substr($teamIdentifier, 0, 60);
     $token = $_POST['token'] ?? '';
-    $team = $teamId ? load_team($teamId) : null;
+    $team = ($teamId && is_valid_team_id($teamId)) ? load_team($teamId) : null;
     if (!$team && $teamIdentifier) {
         $team = find_team_by_identifier($teamIdentifier);
         $teamId = $team['id'] ?? '';
@@ -36,42 +36,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (empty($team['invite_token']) || !$tokenValid) {
         $error = 'Invite-Link ungültig';
     } else {
-        $lobby = load_lobby($teamId);
-        $existingPlayers = $lobby['players'] ?? [];
+        // Read, check and write under one lock, on a fresh copy of the lobby, so that two
+        // players joining at the same moment do not overwrite each other here.
+        // Note: api/action.php writes the lobby without this lock.
         $choiceIsExisting = $playerChoice && $playerChoice !== 'new';
-        if ($choiceIsExisting) {
-            $existing = array_values(array_filter($existingPlayers, fn($p) => $p['player_id'] === $playerChoice));
-            if (!$existing) {
-                $error = 'Spieler nicht gefunden.';
+        $outcome = with_team_lock($teamId, function () use ($teamId, $name, $playerChoice, $choiceIsExisting) {
+            $lobby = load_lobby($teamId);
+            $existingPlayers = $lobby['players'] ?? [];
+            if ($choiceIsExisting) {
+                $existing = array_values(array_filter($existingPlayers, fn($p) => $p['player_id'] === $playerChoice));
+                if (!$existing) {
+                    return ['error' => 'Spieler nicht gefunden.'];
+                }
+                // New device or lost token: one more token for the same player (older ones stay valid).
+                $playerId = $existing[0]['player_id'];
             } else {
-                $_SESSION['player_id'] = $existing[0]['player_id'];
-                $_SESSION['team_id'] = $teamId;
-                header('Location: lobby.php?team=' . urlencode($teamId));
-                exit;
-            }
-        } else {
-            $normalizedName = mb_strtolower($name);
-            $matching = array_values(array_filter($existingPlayers, fn($p) => mb_strtolower($p['name']) === $normalizedName));
-            if ($matching && $playerChoice === 'new') {
-                $error = 'Dieser Name spielt bereits. Bitte wähle die bestehende Person aus.';
-            } elseif ($name === '') {
-                $error = 'Bitte einen Spielernamen eingeben.';
-            } else {
+                $normalizedName = mb_strtolower($name);
+                $matching = array_values(array_filter($existingPlayers, fn($p) => mb_strtolower($p['name']) === $normalizedName));
+                if ($matching && $playerChoice === 'new') {
+                    return ['error' => 'Dieser Name spielt bereits. Bitte wähle die bestehende Person aus.'];
+                }
+                if ($name === '') {
+                    return ['error' => 'Bitte einen Spielernamen eingeben.'];
+                }
                 $playerId = random_id(6);
-                $isHost = empty($existingPlayers);
-                $player = [
+                $lobby['players'][] = [
                     'player_id' => $playerId,
                     'name' => $name,
                     'joined_at' => date('c'),
-                    'is_host' => $isHost,
+                    'is_host' => empty($existingPlayers),
                 ];
-                $lobby['players'][] = $player;
-                save_lobby($lobby);
-                $_SESSION['player_id'] = $playerId;
-                $_SESSION['team_id'] = $teamId;
-                header('Location: lobby.php?team=' . urlencode($teamId));
-                exit;
             }
+            $playerToken = add_player_token($lobby, $playerId);
+            save_lobby($lobby);
+            return ['player_id' => $playerId, 'token' => $playerToken];
+        });
+        if (isset($outcome['error'])) {
+            $error = $outcome['error'];
+        } else {
+            $_SESSION['player_id'] = $outcome['player_id'];
+            $_SESSION['team_id'] = $teamId;
+            // One-shot hand-over of the plain token to the next page (lobby.php), which
+            // stores it in the browser. It is not written anywhere else.
+            $_SESSION['new_player_token'] = ['team' => $teamId, 'token' => $outcome['token']];
+            header('Location: lobby.php?team=' . urlencode($teamId));
+            exit;
         }
     }
 }
@@ -133,5 +142,9 @@ $existingPlayers = $lobby['players'] ?? [];
     </main>
     <footer><a href="index.php">Zurück</a></footer>
 </div>
+<?php if ($teamId && is_valid_team_id($teamId)): ?>
+<script src="assets/js/identity.js"></script>
+<script>PlayerIdentity.resumeFromJoinPage(<?= json_encode($teamId, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>);</script>
+<?php endif; ?>
 </body>
 </html>

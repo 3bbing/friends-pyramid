@@ -37,17 +37,36 @@ function apiPost(action, body = {}) {
             form.append(k, v);
         }
     });
-    return fetch('api/action.php', { method: 'POST', body: form }).then(r => r.json());
+    return fetch('api/action.php', { method: 'POST', body: form, headers: PlayerIdentity.headers(teamId) })
+        .then(r => r.json());
+}
+
+function showConnectionProblem(text) {
+    let el = document.getElementById('connection-problem');
+    if (!el) {
+        el = document.createElement('p');
+        el.id = 'connection-problem';
+        el.className = 'error';
+        pageEl?.prepend(el);
+    }
+    el.textContent = text || '';
+    el.classList.toggle('hidden', !text);
 }
 
 function fetchState() {
     if (!teamId) return;
-    fetch(`api/state.php?team_id=${encodeURIComponent(teamId)}`)
+    fetch(`api/state.php?team_id=${encodeURIComponent(teamId)}`, { headers: PlayerIdentity.headers(teamId) })
         .then(r => r.json())
         .then(data => {
+            if (data.error) {
+                showConnectionProblem('Du bist gerade nicht angemeldet. Öffne bitte deinen Rückkehr-Link erneut.');
+                return;
+            }
+            showConnectionProblem('');
             lastServerNow = data.now || Math.floor(Date.now() / 1000);
             updateUi(data.lobby || {});
-        });
+        })
+        .catch(() => showConnectionProblem('Keine Verbindung zum Server. Es wird weiter versucht.'));
 }
 
 function levelPositionForIndex(idx) {
@@ -556,7 +575,23 @@ function wireButtons() {
 
 }
 
+function setupPlayerIdentity() {
+    // A token handed over by the server (first join, rejoin, first token of an old lobby).
+    const fresh = pageEl?.dataset.newToken;
+    if (fresh) {
+        PlayerIdentity.store(teamId, fresh);
+        pageEl.removeAttribute('data-new-token');
+    }
+    // The return link carries the token as fragment; it is built here because the server
+    // only keeps a hash.
+    const returnEl = document.getElementById('return-link');
+    if (returnEl && teamId) {
+        returnEl.dataset.link = PlayerIdentity.returnLink(returnEl.dataset.link || '', teamId);
+    }
+}
+
 window.addEventListener('load', () => {
+    setupPlayerIdentity();
     wireButtons();
     fetchState();
     pollTimer = setInterval(fetchState, 2000);

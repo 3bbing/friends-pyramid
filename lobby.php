@@ -3,17 +3,39 @@ require __DIR__ . '/includes/utils.php';
 ensure_directories();
 ensure_session();
 $teamId = $_GET['team'] ?? ($_SESSION['team_id'] ?? '');
-if (!$teamId) {
+if (!$teamId || !is_valid_team_id($teamId)) {
     header('Location: index.php');
     exit;
 }
 $team = load_team($teamId);
-$lobby = load_lobby($teamId);
-$player = find_player($lobby, $_SESSION['player_id'] ?? '');
-if (!$team || !$player) {
+if (!$team) {
     header('Location: index.php');
     exit;
 }
+$player = authenticate_player($teamId);
+if (!$player) {
+    // No valid session: the browser may still hold the player token.
+    render_resume_page($teamId, 'lobby.php?team=' . urlencode($teamId));
+    exit;
+}
+// Hand a freshly issued token to the browser once (it exists in plain text nowhere else).
+// Players of lobbies created before tokens existed get their first token here.
+$freshToken = null;
+$flash = $_SESSION['new_player_token'] ?? null;
+unset($_SESSION['new_player_token']);
+if (is_array($flash) && ($flash['team'] ?? null) === $teamId && is_string($flash['token'] ?? null)) {
+    $freshToken = $flash['token'];
+} elseif (!player_token_hashes($player)) {
+    $freshToken = with_team_lock($teamId, function () use ($teamId, $player) {
+        $current = load_lobby($teamId);
+        $token = add_player_token($current, $player['player_id']);
+        if ($token !== null) {
+            save_lobby($current);
+        }
+        return $token;
+    });
+}
+$lobby = load_lobby($teamId);
 $poolConfig = available_question_pools();
 $defaultPools = array_keys(array_filter($poolConfig, fn($p) => !empty($p['default'])));
 $allPools = array_keys($poolConfig);
@@ -33,7 +55,9 @@ foreach ($poolConfig as $key => $pool) {
         'default' => !empty($pool['default']),
     ];
 }
-$baseUrl = dirname($_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']);
+// REQUEST_SCHEME is only set by some web servers (not by php -S); without it the links start with "://".
+$scheme = $_SERVER['REQUEST_SCHEME'] ?? ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
+$baseUrl = dirname($scheme . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']);
 $inviteLink = sprintf('%s/join.php?team=%s&token=%s', $baseUrl, urlencode($teamId), urlencode($team['invite_token']));
 $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlencode($teamId), urlencode($team['invite_token']), urlencode($player['player_id']));
 ?>
@@ -46,7 +70,7 @@ $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlenc
     <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-<div class="page" data-team="<?= htmlspecialchars($teamId); ?>" data-player="<?= htmlspecialchars($player['player_id']); ?>" data-default-depth="<?= $defaultDepth; ?>" data-max-depth="<?= $maxDepth; ?>" data-default-timer="<?= $defaultTimer; ?>" data-timers='<?= htmlspecialchars(json_encode($timerOptions), ENT_QUOTES); ?>' data-pools='<?= htmlspecialchars(json_encode($poolInfo), ENT_QUOTES); ?>'>
+<div class="page" <?= $freshToken !== null ? 'data-new-token="' . htmlspecialchars($freshToken) . '"' : ''; ?> data-team="<?= htmlspecialchars($teamId); ?>" data-player="<?= htmlspecialchars($player['player_id']); ?>" data-default-depth="<?= $defaultDepth; ?>" data-max-depth="<?= $maxDepth; ?>" data-default-timer="<?= $defaultTimer; ?>" data-timers='<?= htmlspecialchars(json_encode($timerOptions), ENT_QUOTES); ?>' data-pools='<?= htmlspecialchars(json_encode($poolInfo), ENT_QUOTES); ?>'>
     <header>
         <h1><?= htmlspecialchars($team['name']); ?> – Lobby</h1>
         <p class="muted">Eingeloggt als: <strong><?= htmlspecialchars($player['name']); ?></strong></p>
@@ -164,6 +188,7 @@ $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlenc
         </form>
     </section>
 </div>
+<script src="assets/js/identity.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -11,8 +11,10 @@ if ($teamId === '' || $action === '') {
     exit;
 }
 
-$lobby = load_lobby($teamId);
+// Authenticate first: load_lobby() creates a missing lobby file, which must not happen
+// for callers who are not part of that team.
 $player = require_player($teamId);
+$lobby = load_lobby($teamId);
 $config = load_config();
 apply_round_timeout($lobby);
 
@@ -88,7 +90,7 @@ switch ($action) {
             'started_at' => time(),
         ];
         save_lobby($lobby);
-        echo json_encode(['ok' => true, 'lobby' => $lobby]);
+        echo json_encode(['ok' => true, 'lobby' => public_lobby($lobby)]);
         break;
     case 'submit_answers':
         if ($lobby['game_state']['phase'] !== 'ROUND_ACTIVE') {
@@ -109,7 +111,7 @@ switch ($action) {
             finalize_round($lobby);
         }
         save_lobby($lobby);
-        echo json_encode(['ok' => true, 'lobby' => $lobby]);
+        echo json_encode(['ok' => true, 'lobby' => public_lobby($lobby)]);
         break;
     case 'force_reveal':
         if (!$player['is_host']) {
@@ -122,7 +124,7 @@ switch ($action) {
         }
         finalize_round($lobby);
         save_lobby($lobby);
-        echo json_encode(['ok' => true, 'lobby' => $lobby]);
+        echo json_encode(['ok' => true, 'lobby' => public_lobby($lobby)]);
         break;
     case 'next_round':
         if (!$player['is_host']) {
@@ -150,7 +152,7 @@ switch ($action) {
         $lobby['game_state']['timer_seconds'] = $timer;
         $lobby['game_state']['started_at'] = time();
         save_lobby($lobby);
-        echo json_encode(['ok' => true, 'lobby' => $lobby]);
+        echo json_encode(['ok' => true, 'lobby' => public_lobby($lobby)]);
         break;
     case 'add_question':
         $question = sanitize_text($_POST['question'] ?? '', 80);

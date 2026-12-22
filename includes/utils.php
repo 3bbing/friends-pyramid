@@ -287,22 +287,192 @@ function ensure_session(): void
     }
 }
 
+// ---------------------------------------------------------------------------
+// Player identity: session (convenient default) or player token (survives
+// session expiry). A token is a credential: it is only ever stored as a hash,
+// never logged, never echoed back in an error message.
+// ---------------------------------------------------------------------------
+
+const PLAYER_TOKEN_MAX_PER_PLAYER = 5;
+
+function is_valid_team_id(string $teamId): bool
+{
+    // Also keeps path separators and "." out of the lobby file name.
+    return (bool)preg_match('/^[A-Za-z0-9_-]{1,64}$/', $teamId);
+}
+
+function generate_player_token(): string
+{
+    // 32 random bytes, URL-safe base64 without padding (43 characters).
+    return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+}
+
+function is_well_formed_player_token(string $token): bool
+{
+    return (bool)preg_match('/^[A-Za-z0-9_-]{43}$/', $token);
+}
+
+function hash_player_token(string $token): string
+{
+    // The token is 256 bits of randomness, so a plain SHA-256 is sufficient.
+    return hash('sha256', $token);
+}
+
+/** The token sent by the client: header only, so it never ends up in a URL or access log. */
+function request_player_token(): ?string
+{
+    $token = $_SERVER['HTTP_X_PLAYER_TOKEN'] ?? '';
+    return (is_string($token) && $token !== '') ? $token : null;
+}
+
+/** Token hashes of a player. Lobbies written before tokens existed have no such field. */
+function player_token_hashes(array $player): array
+{
+    $hashes = $player['token_hashes'] ?? [];
+    return is_array($hashes) ? array_values(array_filter($hashes, 'is_string')) : [];
+}
+
+/**
+ * Finds the player a token belongs to. Walks all players and hashes without an
+ * early exit and compares in constant time, so neither a wrong token nor an
+ * unknown player can be told apart from the outside.
+ */
+function find_player_by_token(array $lobby, string $token): ?array
+{
+    if (!is_well_formed_player_token($token)) {
+        return null;
+    }
+    $hash = hash_player_token($token);
+    $found = null;
+    foreach (($lobby['players'] ?? []) as $player) {
+        foreach (player_token_hashes($player) as $stored) {
+            if (hash_equals($stored, $hash) && $found === null) {
+                $found = $player;
+            }
+        }
+    }
+    return $found;
+}
+
+/**
+ * Issues an additional token for a player (one per device; the oldest drops out
+ * after PLAYER_TOKEN_MAX_PER_PLAYER). Returns the plain token, which exists
+ * nowhere else. Caller saves the lobby.
+ */
+function add_player_token(array &$lobby, string $playerId): ?string
+{
+    foreach ($lobby['players'] as &$player) {
+        if (($player['player_id'] ?? null) === $playerId) {
+            $token = generate_player_token();
+            $hashes = player_token_hashes($player);
+            $hashes[] = hash_player_token($token);
+            $player['token_hashes'] = array_slice($hashes, -PLAYER_TOKEN_MAX_PER_PLAYER);
+            return $token;
+        }
+    }
+    return null;
+}
+
+/** Lobby as sent to clients: without credentials (token hashes). */
+function public_lobby(array $lobby): array
+{
+    foreach ($lobby['players'] ?? [] as $i => $player) {
+        unset($lobby['players'][$i]['token_hashes']);
+    }
+    return $lobby;
+}
+
+/**
+ * Serialises a read-modify-write on one lobby between *join/token requests*.
+ * It does not cover api/action.php, which writes without taking this lock.
+ */
+function with_team_lock(string $teamId, callable $fn)
+{
+    if (!is_valid_team_id($teamId)) {
+        throw new InvalidArgumentException('Invalid team id');
+    }
+    $config = load_config();
+    $fp = fopen($config['lobbies_path'] . '/' . $teamId . '.lock', 'c');
+    if (!$fp) {
+        throw new RuntimeException('Cannot open team lock');
+    }
+    flock($fp, LOCK_EX);
+    try {
+        return $fn();
+    } finally {
+        flock($fp, LOCK_UN);
+        fclose($fp);
+    }
+}
+
+/**
+ * Resolves the calling player or returns null. Accepts a valid player token
+ * (X-Player-Token header) or the session. Every failure looks the same to the
+ * caller: unknown team, unknown player, wrong token, no credentials.
+ * Never creates a lobby file.
+ */
+function authenticate_player(string $teamId): ?array
+{
+    if (!is_valid_team_id($teamId)) {
+        return null;
+    }
+    $config = load_config();
+    $lobby = read_json_file($config['lobbies_path'] . '/' . $teamId . '.json');
+    if (!is_array($lobby)) {
+        return null;
+    }
+    $token = request_player_token();
+    if ($token !== null) {
+        $player = find_player_by_token($lobby, $token);
+        if ($player) {
+            // Session is expendable but handy: bring it back.
+            ensure_session();
+            $_SESSION['player_id'] = $player['player_id'];
+            $_SESSION['team_id'] = $teamId;
+            return $player;
+        }
+    }
+    ensure_session();
+    if (!empty($_SESSION['player_id']) && !empty($_SESSION['team_id']) && $_SESSION['team_id'] === $teamId) {
+        return find_player($lobby, $_SESSION['player_id']);
+    }
+    return null;
+}
+
 function require_player(string $teamId): array
 {
-    ensure_session();
-    if (empty($_SESSION['player_id']) || empty($_SESSION['team_id']) || $_SESSION['team_id'] !== $teamId) {
+    $player = authenticate_player($teamId);
+    if (!$player) {
         http_response_code(403);
         echo json_encode(['error' => 'Not joined']);
         exit;
     }
-    $lobby = load_lobby($teamId);
-    $player = find_player($lobby, $_SESSION['player_id']);
-    if (!$player) {
-        http_response_code(403);
-        echo json_encode(['error' => 'Unknown player']);
-        exit;
-    }
     return $player;
+}
+
+/** Page shown when a page request has no session: tries to resume with the stored token. */
+function render_resume_page(string $teamId, string $target): void
+{
+    ?><!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbinde …</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<div class="page" data-resume-team="<?= htmlspecialchars($teamId); ?>" data-resume-target="<?= htmlspecialchars($target); ?>">
+    <main class="card">
+        <p id="resume-status">Verbinde dich wieder mit deinem Spiel …</p>
+        <noscript><p class="error">Bitte JavaScript aktivieren.</p></noscript>
+    </main>
+</div>
+<script src="assets/js/identity.js"></script>
+<script>PlayerIdentity.resumeFromPage();</script>
+</body>
+</html>
+<?php
 }
 
 function build_pyramid_from_cards(array $cards, int $depth): array
