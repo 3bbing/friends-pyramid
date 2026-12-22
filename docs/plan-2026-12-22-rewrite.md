@@ -61,13 +61,15 @@ Jeder bekommt seinen Test in der Aufgabe, die den Code besitzt:
 **Dateien:** neu `package.json` (Arbeitsbereiche `app/` und `server/`), `app/` (Vite + React +
 TS), `server/` (Node + TS), `.gitignore`, `README.md` ergänzen.
 
-- [ ] **Schritt 1:** Auf dem Mac prüfen: `node --version` (>= 22), `npm --version`. Fehlt Node,
+- [x] **Schritt 1:** Auf dem Mac prüfen: `node --version` (>= 22), `npm --version`. Fehlt Node,
       über Homebrew installieren. Xcode-Befehlszeilenwerkzeuge für den späteren iOS-Weg:
       `xcode-select --install`.
-- [ ] **Schritt 2:** Arbeitsbereiche anlegen, `app` mit `npm create vite@latest app -- --template react-ts`.
-- [ ] **Schritt 3:** `server` anlegen mit TypeScript, `ws`, `better-sqlite3`, `zod`, `vitest`.
-- [ ] **Schritt 4:** `npm run dev` in beiden starten, leere Seite im Browser prüfen.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 2:** Arbeitsbereiche anlegen, `app` mit `npm create vite@latest app -- --template react-ts`.
+- [x] **Schritt 3:** `server` anlegen mit TypeScript, `ws`, `better-sqlite3`, `zod`, `vitest`.
+- [x] **Schritt 4:** `npm run dev` in beiden starten, leere Seite im Browser prüfen.
+- [x] **Schritt 5:** Commit.
+
+Hinweis: Xcode wurde auf ausdrücklichen Wunsch nicht angefasst.
 
 Die PHP-Dateien bleiben vorerst liegen. Sie werden erst entfernt, wenn der Neubau spielbar ist
 — bis dahin ist die alte Fassung der Rückweg.

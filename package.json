@@ -1,0 +1,12 @@
+{
+  "name": "friends-pyramid",
+  "private": true,
+  "type": "module",
+  "workspaces": ["app", "server"],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w app\"",
+    "build": "npm run build -w app && npm run build -w server",
+    "test": "node --test test/structure.test.mjs && npm test --workspaces --if-present"
+  },
+  "devDependencies": { "concurrently": "^9.2.1" }
+}
