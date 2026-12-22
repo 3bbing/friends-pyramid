@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'vitest';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openDb } from '../src/db';
@@ -9,7 +9,9 @@ import { loadPools, drawCards, NotEnoughQuestionsError } from '../src/questions'
 const realDirectory = new URL('../../questions/', import.meta.url).pathname;
 test('jede vorhandene JSON-Datei lädt mit den drei geforderten Feldern', () => {
   const pools = loadPools(realDirectory);
-  expect([...pools.keys()].sort()).toEqual(['couples', 'spicy', 'standard', 'university']);
+  const files = readdirSync(realDirectory).filter(file => file.endsWith('.json'));
+  expect(pools.size).toBe(files.length);
+  expect([...pools.keys()]).toEqual(expect.arrayContaining(['couples', 'spicy', 'standard', 'university']));
   for (const questions of pools.values()) {
     expect(questions.length).toBeGreaterThan(0);
     for (const question of questions) expect(question).toEqual({
