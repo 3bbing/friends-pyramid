@@ -10,3 +10,6 @@ app/android/build/
 app/android/app/build/
 app/android/local.properties
 *.apk
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

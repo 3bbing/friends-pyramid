@@ -199,13 +199,13 @@ Sorgfalt.
 
 **Dateien:** neu `app/src/screens/Game.tsx`, `app/src/components/Pyramid.tsx`
 
-- [ ] **Schritt 1:** Pyramide anzeigen, aufgedeckte und verdeckte Karten unterscheidbar.
-- [ ] **Schritt 2:** Aktuelle Frage mit zwei großen Schaltflächen. Mit dem Daumen bedienbar,
+- [x] **Schritt 1:** Pyramide anzeigen, aufgedeckte und verdeckte Karten unterscheidbar.
+- [x] **Schritt 2:** Aktuelle Frage mit zwei großen Schaltflächen. Mit dem Daumen bedienbar,
       im Halbdunkel lesbar — das Spiel wird abends gespielt.
-- [ ] **Schritt 3:** Wartezustand: wer hat schon geantwortet, wer fehlt noch. Keine Namen von
+- [x] **Schritt 3:** Wartezustand: wer hat schon geantwortet, wer fehlt noch. Keine Namen von
       Antworten vor dem Aufdecken.
-- [ ] **Schritt 4:** Aufdecken: wer hat was gewählt.
-- [ ] **Schritt 5:** Auf einem echten Handy prüfen. Commit.
+- [x] **Schritt 4:** Aufdecken: wer hat was gewählt.
+- [ ] **Schritt 5:** Auf einem echten Handy prüfen. Der Gerätetest ist noch offen; der Code ist committed.
 
 ## Aufgabe 10: Client — Gastgebersteuerung
 

@@ -20,3 +20,21 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .player-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
 .player-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #2e2441; border-radius: 12px; padding: 14px 16px; }
 .tag { color: #e2baff; font-size: .82rem; }
+.pyramid { display: grid; gap: 7px; margin: 6px 0 28px; }
+.pyramid-row { display: flex; justify-content: center; gap: 7px; }
+.pyramid-card { width: clamp(42px, 13vw, 66px); height: clamp(42px, 13vw, 66px); border-radius: 12px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; }
+.pyramid-card.hidden { background: #3a2f50; border: 1px solid #6b5887; color: #b7a5ce; }
+.pyramid-card.current { background: #4a2d68; border: 3px solid #edc0ff; color: #fff; box-shadow: 0 0 18px #ae72f766; }
+.pyramid-card.revealed { background: #8c62b2; color: #170d22; }
+.question { font-size: clamp(1.7rem, 7vw, 2.45rem); margin: 0 0 20px; }
+.choices { display: grid; gap: 12px; }
+.choice { min-height: 94px; display: flex; align-items: center; gap: 18px; width: 100%; text-align: left; color: #190e25; padding: 18px; }
+.choice span { display: grid; place-items: center; width: 42px; height: 42px; flex: none; background: #0002; border-radius: 12px; }
+.choice strong { font-size: 1.2rem; line-height: 1.25; }
+.choice-a { background: #d3a9ff; }
+.choice-b { background: #88dbd0; }
+.answer-wait { background: #3c3152; border-radius: 16px; padding: 20px; line-height: 1.5; }
+.answer-progress, .reveal { margin-top: 26px; color: #d4c8e3; }
+.answer-progress h2, .reveal h2 { margin: 0 0 12px; }
+.answer-progress p { margin: 7px 0; }
+.game-panel { padding-top: 22px; }

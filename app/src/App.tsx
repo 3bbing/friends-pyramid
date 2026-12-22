@@ -5,6 +5,7 @@ import { connectGame } from './net/connection';
 import { readIdentity, returnLink, saveIdentity } from './net/identity';
 import { CreateLobby, Lobby } from './screens/Lobby';
 import { Join } from './screens/Join';
+import { Game } from './screens/Game';
 import './App.css';
 
 const initialGameId = /^\/game\/([0-9a-f-]{36})$/.exec(window.location.pathname)?.[1] ?? null;
@@ -52,7 +53,7 @@ export default function App() {
       : !token ? <Join onJoin={join} error={error} />
       : state && selfId ? state.phase === 'LOBBY_WAITING'
         ? <Lobby state={state} selfId={selfId} inviteLink={inviteLink} onStart={() => send({ action: 'start' })} />
-        : <section className="panel"><h1>Spiel läuft</h1><p>Die nächste Karte erscheint gleich.</p></section>
+        : <Game state={state} selfId={selfId} onAnswer={(cardId, choice) => send({ action: 'answer', cardId, choice })} />
       : <section className="panel"><h1>Verbindung wird aufgebaut</h1><p>Du bleibst in Deiner Partie.</p></section>}
     {gameId && token && !connected && <p className="connection-note">Verbindung unterbrochen. Wir versuchen es erneut.</p>}
     {error && gameId && token && <p role="alert" className="error">{error}</p>}

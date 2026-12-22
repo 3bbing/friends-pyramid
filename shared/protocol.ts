@@ -33,3 +33,4 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
 export type Intent = z.infer<typeof IntentSchema>;
 export type PublicState = z.infer<typeof PublicStateSchema>;
 export type ServerMessage = z.infer<typeof ServerMessageSchema>;
+export type Choice = z.infer<typeof ChoiceSchema>;
