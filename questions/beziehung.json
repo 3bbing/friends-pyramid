@@ -1,0 +1,652 @@
+[
+  {
+    "question": "Streit klären",
+    "optionA": "Sofort",
+    "optionB": "Erst darüber schlafen"
+  },
+  {
+    "question": "Nach dem Streit",
+    "optionA": "Ich entschuldige mich zuerst",
+    "optionB": "Ich warte ab"
+  },
+  {
+    "question": "Streitstil",
+    "optionA": "Laut",
+    "optionB": "Still"
+  },
+  {
+    "question": "Im Streit",
+    "optionA": "Ausreden lassen",
+    "optionB": "Dazwischenreden"
+  },
+  {
+    "question": "Versöhnung",
+    "optionA": "Umarmung",
+    "optionB": "Gespräch"
+  },
+  {
+    "question": "Wochenende zu zweit",
+    "optionA": "Alles gemeinsam",
+    "optionB": "Jeder sein Programm"
+  },
+  {
+    "question": "Zeit für sich",
+    "optionA": "Brauche ich viel",
+    "optionB": "Brauche ich wenig"
+  },
+  {
+    "question": "Liebe zeigen",
+    "optionA": "Mit Worten",
+    "optionB": "Mit Taten"
+  },
+  {
+    "question": "Liebessprache",
+    "optionA": "Gemeinsame Zeit",
+    "optionB": "Kleine Geschenke"
+  },
+  {
+    "question": "Zusammenziehen",
+    "optionA": "Früh",
+    "optionB": "Erst nach langer Zeit"
+  },
+  {
+    "question": "Wohnen als Paar",
+    "optionA": "Zusammen",
+    "optionB": "Getrennte Wohnungen"
+  },
+  {
+    "question": "Im Bett",
+    "optionA": "Eine gemeinsame Decke",
+    "optionB": "Zwei Decken"
+  },
+  {
+    "question": "Fernbedienung",
+    "optionA": "Teilen",
+    "optionB": "Meine"
+  },
+  {
+    "question": "Urlaub als Paar",
+    "optionA": "Alles durchplanen",
+    "optionB": "Treiben lassen"
+  },
+  {
+    "question": "Urlaub",
+    "optionA": "Mit Freunden",
+    "optionB": "Nur zu zweit"
+  },
+  {
+    "question": "Geburtstag",
+    "optionA": "Große Party",
+    "optionB": "Ruhiger Abend"
+  },
+  {
+    "question": "Valentinstag",
+    "optionA": "Wichtig",
+    "optionB": "Egal"
+  },
+  {
+    "question": "Hochzeit",
+    "optionA": "Groß feiern",
+    "optionB": "Klein und privat"
+  },
+  {
+    "question": "Heiraten",
+    "optionA": "Ein Traum",
+    "optionB": "Kein Muss"
+  },
+  {
+    "question": "Beziehung im Netz",
+    "optionA": "Alles posten",
+    "optionB": "Privat halten"
+  },
+  {
+    "question": "Beziehungsstatus",
+    "optionA": "Sofort online",
+    "optionB": "Lange nicht"
+  },
+  {
+    "question": "Partner vorstellen",
+    "optionA": "Schnell",
+    "optionB": "Spät"
+  },
+  {
+    "question": "Telefonieren mit dem Partner",
+    "optionA": "Täglich",
+    "optionB": "Nur wenn nötig"
+  },
+  {
+    "question": "Gute Nacht schreiben",
+    "optionA": "Immer",
+    "optionB": "Muss nicht sein"
+  },
+  {
+    "question": "Abends",
+    "optionA": "Gemeinsam einschlafen",
+    "optionB": "Wer müde ist, geht"
+  },
+  {
+    "question": "Kleine Gesten",
+    "optionA": "Zettelchen",
+    "optionB": "Umarmung aus dem Nichts"
+  },
+  {
+    "question": "Über Gefühle reden",
+    "optionA": "Offen",
+    "optionB": "Mit Humor"
+  },
+  {
+    "question": "Kritik äußern",
+    "optionA": "Direkt",
+    "optionB": "Verpackt"
+  },
+  {
+    "question": "Komplimente",
+    "optionA": "Oft machen",
+    "optionB": "Selten, aber ernst"
+  },
+  {
+    "question": "Geschenke",
+    "optionA": "Praktisch",
+    "optionB": "Romantisch"
+  },
+  {
+    "question": "Restaurantwahl",
+    "optionA": "Ich suche aus",
+    "optionB": "Ich lasse wählen"
+  },
+  {
+    "question": "Haushaltsaufgaben",
+    "optionA": "Strikt aufteilen",
+    "optionB": "Wer Zeit hat"
+  },
+  {
+    "question": "Planung zu zweit",
+    "optionA": "Kalender teilen",
+    "optionB": "Spontan sagen"
+  },
+  {
+    "question": "Nach einem Umzug",
+    "optionA": "Kontakt halten",
+    "optionB": "Neu anfangen"
+  },
+  {
+    "question": "Sorgen",
+    "optionA": "Teile ich sofort",
+    "optionB": "Verarbeite ich erst allein"
+  },
+  {
+    "question": "Trost",
+    "optionA": "Zuhören",
+    "optionB": "Ablenken"
+  },
+  {
+    "question": "Wenn ich traurig bin",
+    "optionA": "Umarmt werden",
+    "optionB": "In Ruhe gelassen werden"
+  },
+  {
+    "question": "Erkältet",
+    "optionA": "Bemuttert werden",
+    "optionB": "Allein auskurieren"
+  },
+  {
+    "question": "Beziehungsziel",
+    "optionA": "Abenteuer",
+    "optionB": "Geborgenheit"
+  },
+  {
+    "question": "Gemeinsame Hobbys",
+    "optionA": "Wichtig",
+    "optionB": "Nicht nötig"
+  },
+  {
+    "question": "Gegensätze",
+    "optionA": "Ziehen sich an",
+    "optionB": "Gleiche passen besser"
+  },
+  {
+    "question": "Beste Freunde",
+    "optionA": "Wenige enge",
+    "optionB": "Viele gute"
+  },
+  {
+    "question": "Freundschaft",
+    "optionA": "Alte Weggefährten",
+    "optionB": "Neue Bekanntschaften"
+  },
+  {
+    "question": "Freunde treffen",
+    "optionA": "Regelmäßig fest",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Freundeskontakt",
+    "optionA": "Täglich schreiben",
+    "optionB": "Selten, aber intensiv"
+  },
+  {
+    "question": "Freund in Not",
+    "optionA": "Sofort hin",
+    "optionB": "Erst anrufen"
+  },
+  {
+    "question": "Ehrlichkeit unter Freunden",
+    "optionA": "Brutal ehrlich",
+    "optionB": "Diplomatisch"
+  },
+  {
+    "question": "Neuer Partner einer Freundin",
+    "optionA": "Ich sag, wenn ich ihn nicht mag",
+    "optionB": "Lieber schweigen"
+  },
+  {
+    "question": "Freunde beschenken",
+    "optionA": "Mit Gedanken",
+    "optionB": "Gemeinsames Essen"
+  },
+  {
+    "question": "Freundes-Chat",
+    "optionA": "Ständig aktiv",
+    "optionB": "Stumm geschaltet"
+  },
+  {
+    "question": "Gastgeber sein",
+    "optionA": "Perfekt vorbereitet",
+    "optionB": "Locker lassen"
+  },
+  {
+    "question": "Als Gast",
+    "optionA": "Lange bleiben",
+    "optionB": "Früh gehen"
+  },
+  {
+    "question": "Freund anrufen",
+    "optionA": "Spontan",
+    "optionB": "Erst vorwarnen"
+  },
+  {
+    "question": "Geheimnisse von Freunden",
+    "optionA": "Fest verschlossen",
+    "optionB": "Nur dem Partner erzählt"
+  },
+  {
+    "question": "Als Freund bin ich",
+    "optionA": "Zuhörer",
+    "optionB": "Ratgeber"
+  },
+  {
+    "question": "Konflikt mit Freund",
+    "optionA": "Ansprechen",
+    "optionB": "Aussitzen"
+  },
+  {
+    "question": "Umzugshilfe",
+    "optionA": "Kartons schleppen",
+    "optionB": "Pizza ausgeben"
+  },
+  {
+    "question": "Freunde und Partner",
+    "optionA": "Alles teilen",
+    "optionB": "Getrennte Welten"
+  },
+  {
+    "question": "Freundeskreis",
+    "optionA": "Gleichaltrige",
+    "optionB": "Bunt gemischte Altersgruppen"
+  },
+  {
+    "question": "Weihnachten",
+    "optionA": "Große Familie",
+    "optionB": "Kleiner Kreis"
+  },
+  {
+    "question": "Familienfeier",
+    "optionA": "Zuerst da",
+    "optionB": "Zuletzt da"
+  },
+  {
+    "question": "Eltern anrufen",
+    "optionA": "Wöchentlich",
+    "optionB": "Seltener"
+  },
+  {
+    "question": "Familienchat",
+    "optionA": "Lese ich alles",
+    "optionB": "Stumm"
+  },
+  {
+    "question": "Wohnort",
+    "optionA": "Nah an der Familie",
+    "optionB": "Weit weg"
+  },
+  {
+    "question": "Geschwister",
+    "optionA": "Beste Freunde",
+    "optionB": "Eher Konkurrenz"
+  },
+  {
+    "question": "Kindheit",
+    "optionA": "Viel Trubel",
+    "optionB": "Ruhig"
+  },
+  {
+    "question": "Familienrolle",
+    "optionA": "Wer organisiert",
+    "optionB": "Wer unterhält"
+  },
+  {
+    "question": "Ratschlag der Eltern",
+    "optionA": "Höre ich an",
+    "optionB": "Mache ich trotzdem anders"
+  },
+  {
+    "question": "Sonntagsessen bei den Eltern",
+    "optionA": "Gern",
+    "optionB": "Nur an Feiertagen"
+  },
+  {
+    "question": "Familienurlaub",
+    "optionA": "Mit Eltern",
+    "optionB": "Ohne"
+  },
+  {
+    "question": "Eltern",
+    "optionA": "Wie Freunde",
+    "optionB": "Mit Respektabstand"
+  },
+  {
+    "question": "Familientreffen",
+    "optionA": "Fotos machen",
+    "optionB": "Fotos meiden"
+  },
+  {
+    "question": "Geburtstagsgruß",
+    "optionA": "Anrufen",
+    "optionB": "Nachricht reicht"
+  },
+  {
+    "question": "Familientradition",
+    "optionA": "Pflegen",
+    "optionB": "Neue erfinden"
+  },
+  {
+    "question": "Schwiegereltern",
+    "optionA": "Duzen",
+    "optionB": "Siezen"
+  },
+  {
+    "question": "Nähe",
+    "optionA": "Kuscheln",
+    "optionB": "Nebeneinander sitzen"
+  },
+  {
+    "question": "Alleinsein",
+    "optionA": "Lädt mich auf",
+    "optionB": "Macht mich unruhig"
+  },
+  {
+    "question": "Treffen absagen",
+    "optionA": "Erleichtert",
+    "optionB": "Enttäuscht"
+  },
+  {
+    "question": "Rückzug",
+    "optionA": "Tür zu",
+    "optionB": "Tür offen"
+  },
+  {
+    "question": "Die Wohnung ist",
+    "optionA": "Mein Reich",
+    "optionB": "Gemeinsamer Raum"
+  },
+  {
+    "question": "Beim Ausgehen",
+    "optionA": "Zusammenbleiben",
+    "optionB": "Sich verteilen"
+  },
+  {
+    "question": "Hotelzimmer auf Reisen",
+    "optionA": "Eigenes",
+    "optionB": "Zusammen"
+  },
+  {
+    "question": "Reisen",
+    "optionA": "Allein",
+    "optionB": "In der Gruppe"
+  },
+  {
+    "question": "Gesellschaft",
+    "optionA": "Immer jemand um mich",
+    "optionB": "Ruhe"
+  },
+  {
+    "question": "Ruhe",
+    "optionA": "Stille",
+    "optionB": "Hintergrundgeräusch"
+  },
+  {
+    "question": "Fernbeziehung",
+    "optionA": "Schaffe ich",
+    "optionB": "Nicht für mich"
+  },
+  {
+    "question": "Streit per",
+    "optionA": "Nachricht",
+    "optionB": "Persönlich"
+  },
+  {
+    "question": "Beim Streit",
+    "optionA": "Ich bohre nach",
+    "optionB": "Ich schweige"
+  },
+  {
+    "question": "Recht haben",
+    "optionA": "Ist mir wichtig",
+    "optionB": "Ist mir egal"
+  },
+  {
+    "question": "Streit vor Freunden",
+    "optionA": "Vermeiden",
+    "optionB": "Passiert halt"
+  },
+  {
+    "question": "Streitthemen",
+    "optionA": "Wegen Kleinkram",
+    "optionB": "Nur bei Wichtigem"
+  },
+  {
+    "question": "Konflikte",
+    "optionA": "Mit Humor",
+    "optionB": "Mit Ernst"
+  },
+  {
+    "question": "Wer sagt Ich liebe dich zuerst",
+    "optionA": "Ich",
+    "optionB": "Die andere Person"
+  },
+  {
+    "question": "Beziehungsstart",
+    "optionA": "Langsam",
+    "optionB": "Direkt volle Kraft"
+  },
+  {
+    "question": "Spontane Besuche",
+    "optionA": "Willkommen",
+    "optionB": "Bitte vorher anrufen"
+  },
+  {
+    "question": "Smalltalk",
+    "optionA": "Liebe ich",
+    "optionB": "Hasse ich"
+  },
+  {
+    "question": "Zusammen einkaufen",
+    "optionA": "Gemeinsam",
+    "optionB": "Allein"
+  },
+  {
+    "question": "Alte Freundschaft",
+    "optionA": "Pflegen",
+    "optionB": "Ausklingen lassen"
+  },
+  {
+    "question": "Gute Nachricht",
+    "optionA": "Sofort erzählen",
+    "optionB": "Erst sacken lassen"
+  },
+  {
+    "question": "Meinungsverschiedenheit",
+    "optionA": "Ich lenke ein",
+    "optionB": "Ich bleibe dabei"
+  },
+  {
+    "question": "Wiedersehen",
+    "optionA": "Große Umarmung",
+    "optionB": "Kurzes Hallo"
+  },
+  {
+    "question": "Spitznamen unter Freunden",
+    "optionA": "Peinliche Namen",
+    "optionB": "Normale Namen"
+  },
+  {
+    "question": "Hilfe annehmen",
+    "optionA": "Kein Problem",
+    "optionB": "Fällt mir schwer"
+  },
+  {
+    "question": "Hilfe anbieten",
+    "optionA": "Ungefragt",
+    "optionB": "Nur auf Bitte"
+  },
+  {
+    "question": "Lieblingsrolle in der Gruppe",
+    "optionA": "Beim Planen vorn",
+    "optionB": "Gern mitgehen"
+  },
+  {
+    "question": "Treffen mit Freunden",
+    "optionA": "Zuhause",
+    "optionB": "Auswärts"
+  },
+  {
+    "question": "Familienfoto",
+    "optionA": "Gestellt",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Quality Time",
+    "optionA": "Spiele",
+    "optionB": "Gespräche"
+  },
+  {
+    "question": "Vertrauen",
+    "optionA": "Schenke ich schnell",
+    "optionB": "Muss wachsen"
+  },
+  {
+    "question": "Große Entscheidung",
+    "optionA": "Mit Partner abstimmen",
+    "optionB": "Selbst entscheiden"
+  },
+  {
+    "question": "Freunde feiern",
+    "optionA": "Überraschungsparty",
+    "optionB": "Schlichtes Treffen"
+  },
+  {
+    "question": "Zusammen kochen",
+    "optionA": "Jeder eine Aufgabe",
+    "optionB": "Einer hat das Kommando"
+  },
+  {
+    "question": "Hochzeit als Gast",
+    "optionA": "Tanzfläche",
+    "optionB": "Buffet"
+  },
+  {
+    "question": "Beziehung und Arbeit",
+    "optionA": "Über den Job reden",
+    "optionB": "Job draußen lassen"
+  },
+  {
+    "question": "Gemeinsame Pläne",
+    "optionA": "Zukunft detailliert",
+    "optionB": "Erstmal sehen"
+  },
+  {
+    "question": "Zuneigung zeigen",
+    "optionA": "Öffentlich",
+    "optionB": "Privat"
+  },
+  {
+    "question": "Besuch von Freunden",
+    "optionA": "Gäste willkommen",
+    "optionB": "Lieber zu zweit"
+  },
+  {
+    "question": "Streit in der Familie",
+    "optionA": "Diskutieren",
+    "optionB": "Themenwechsel"
+  },
+  {
+    "question": "Familie am Telefon",
+    "optionA": "Lange quatschen",
+    "optionB": "Kurz halten"
+  },
+  {
+    "question": "Eingeschlafene Freundschaft",
+    "optionA": "Alten Kontakt melden",
+    "optionB": "Abwarten"
+  },
+  {
+    "question": "Gruppenreise",
+    "optionA": "Ich organisiere",
+    "optionB": "Ich bin dabei"
+  },
+  {
+    "question": "Gute Freundschaft heißt",
+    "optionA": "Gemeinsame Erinnerungen",
+    "optionB": "Gemeinsame Zukunft"
+  },
+  {
+    "question": "Einladung",
+    "optionA": "Sofort zusagen",
+    "optionB": "Erst offen lassen"
+  },
+  {
+    "question": "Gruppenfoto",
+    "optionA": "Immer dabei",
+    "optionB": "Lieber fotografieren"
+  },
+  {
+    "question": "Familienkonflikt",
+    "optionA": "Vermitteln",
+    "optionB": "Raushalten"
+  },
+  {
+    "question": "Kindheitsfreunde",
+    "optionA": "Noch Kontakt",
+    "optionB": "Nicht mehr"
+  },
+  {
+    "question": "Liebe im Alltag",
+    "optionA": "Rituale",
+    "optionB": "Spontanität"
+  },
+  {
+    "question": "Gemeinsamer Abend",
+    "optionA": "Zu Hause",
+    "optionB": "Auswärts"
+  },
+  {
+    "question": "Freunde in der Beziehung",
+    "optionA": "Gemeinsame Freunde",
+    "optionB": "Eigene Freunde"
+  },
+  {
+    "question": "Date-Night",
+    "optionA": "Wöchentlich fest",
+    "optionB": "Wenn es passt"
+  }
+]

@@ -1,0 +1,632 @@
+[
+  {
+    "question": "Pausenbrot",
+    "optionA": "Mit Wurst",
+    "optionB": "Mit Käse"
+  },
+  {
+    "question": "Pausenbrot-Beilage",
+    "optionA": "Apfelschnitze",
+    "optionB": "Gummibärchen"
+  },
+  {
+    "question": "Pausenhof",
+    "optionA": "Fußball",
+    "optionB": "Fangen"
+  },
+  {
+    "question": "Pausenhof-Ecke",
+    "optionA": "Mittendrin",
+    "optionB": "Am Rand"
+  },
+  {
+    "question": "Schulweg",
+    "optionA": "Zu Fuß",
+    "optionB": "Mit dem Bus"
+  },
+  {
+    "question": "Schulweg-Gesellschaft",
+    "optionA": "Allein",
+    "optionB": "Mit Freunden"
+  },
+  {
+    "question": "Schulranzen",
+    "optionA": "Ordentlich",
+    "optionB": "Chaos"
+  },
+  {
+    "question": "Federmäppchen",
+    "optionA": "Bunt vollgepackt",
+    "optionB": "Nur das Nötigste"
+  },
+  {
+    "question": "Schulfach",
+    "optionA": "Sport",
+    "optionB": "Kunst"
+  },
+  {
+    "question": "Fach-Typ",
+    "optionA": "Rechnen",
+    "optionB": "Lesen"
+  },
+  {
+    "question": "Hausaufgaben",
+    "optionA": "Gleich nach der Schule",
+    "optionB": "Auf den letzten Drücker"
+  },
+  {
+    "question": "Klassenarbeit",
+    "optionA": "Gelassen",
+    "optionB": "Nervös"
+  },
+  {
+    "question": "Zeugnistag",
+    "optionA": "Stolz nach Hause",
+    "optionB": "Schnell verstecken"
+  },
+  {
+    "question": "Schulessen",
+    "optionA": "Mensa",
+    "optionB": "Von zu Hause"
+  },
+  {
+    "question": "Sitzplatz im Klassenzimmer",
+    "optionA": "Vorne",
+    "optionB": "Hinten"
+  },
+  {
+    "question": "Meldeverhalten",
+    "optionA": "Hand oben",
+    "optionB": "Abwarten"
+  },
+  {
+    "question": "Schulsport",
+    "optionA": "Völkerball",
+    "optionB": "Turnen am Gerät"
+  },
+  {
+    "question": "Schwimmbad",
+    "optionA": "Rutsche",
+    "optionB": "Becken"
+  },
+  {
+    "question": "Sandkasten",
+    "optionA": "Burgen bauen",
+    "optionB": "Matschen"
+  },
+  {
+    "question": "Spielplatz",
+    "optionA": "Klettergerüst",
+    "optionB": "Schaukel"
+  },
+  {
+    "question": "Schaukel-Stil",
+    "optionA": "Hoch hinaus",
+    "optionB": "Gemütlich"
+  },
+  {
+    "question": "Rutsche",
+    "optionA": "Kopfüber",
+    "optionB": "Brav sitzend"
+  },
+  {
+    "question": "Kletterbaum",
+    "optionA": "Immer rauf",
+    "optionB": "Lieber unten bleiben"
+  },
+  {
+    "question": "Fahrrad lernen",
+    "optionA": "Mit Stützrädern",
+    "optionB": "Gleich ohne"
+  },
+  {
+    "question": "Erstes Fahrrad",
+    "optionA": "Neu gekauft",
+    "optionB": "Geerbt"
+  },
+  {
+    "question": "Roller",
+    "optionA": "Tretroller",
+    "optionB": "Skateboard"
+  },
+  {
+    "question": "Inliner",
+    "optionA": "Gefahren",
+    "optionB": "Nie gehabt"
+  },
+  {
+    "question": "Seilspringen",
+    "optionA": "Gummitwist",
+    "optionB": "Hüpfekästchen"
+  },
+  {
+    "question": "Murmeln",
+    "optionA": "Gesammelt",
+    "optionB": "Verschenkt"
+  },
+  {
+    "question": "Sammelbilder",
+    "optionA": "Tauschen",
+    "optionB": "Behalten"
+  },
+  {
+    "question": "Stickeralbum",
+    "optionA": "Vollständig",
+    "optionB": "Halbfertig"
+  },
+  {
+    "question": "Lieblingsspielzeug",
+    "optionA": "Lego",
+    "optionB": "Playmobil"
+  },
+  {
+    "question": "Puppenhaus oder Autobahn",
+    "optionA": "Puppenhaus",
+    "optionB": "Rennbahn"
+  },
+  {
+    "question": "Kuscheltier",
+    "optionA": "Immer dabei",
+    "optionB": "Im Bett geblieben"
+  },
+  {
+    "question": "Verkleiden",
+    "optionA": "Prinzessin oder Ritter",
+    "optionB": "Cowboy oder Indianer"
+  },
+  {
+    "question": "Kinderzimmer",
+    "optionA": "Aufgeräumt",
+    "optionB": "Spielwiese"
+  },
+  {
+    "question": "Kinderzimmertür",
+    "optionA": "Zu",
+    "optionB": "Offen"
+  },
+  {
+    "question": "Beim Streiten als Kind",
+    "optionA": "Nachgeben",
+    "optionB": "Durchhalten"
+  },
+  {
+    "question": "Wutausbruch als Kind",
+    "optionA": "Laut werden",
+    "optionB": "Trotzig schweigen"
+  },
+  {
+    "question": "Verpetzen in der Klasse",
+    "optionA": "Gleich melden",
+    "optionB": "Dichthalten"
+  },
+  {
+    "question": "Kindergeburtstag",
+    "optionA": "Topfschlagen",
+    "optionB": "Stuhltanz"
+  },
+  {
+    "question": "Geburtstagskuchen",
+    "optionA": "Schokokuchen",
+    "optionB": "Marmorkuchen"
+  },
+  {
+    "question": "Geburtstagsmotto",
+    "optionA": "Mottoparty",
+    "optionB": "Einfach Spielen"
+  },
+  {
+    "question": "Eiscreme",
+    "optionA": "Waffel",
+    "optionB": "Becher"
+  },
+  {
+    "question": "Eis-Klassiker",
+    "optionA": "Schoko",
+    "optionB": "Vanille"
+  },
+  {
+    "question": "Kiosk",
+    "optionA": "Wundertüte",
+    "optionB": "Brausepulver"
+  },
+  {
+    "question": "Kaugummi",
+    "optionA": "Blasen machen",
+    "optionB": "Einfach kauen"
+  },
+  {
+    "question": "Lieblingsbonbon",
+    "optionA": "Sauer",
+    "optionB": "Fruchtig"
+  },
+  {
+    "question": "Samstagmorgen",
+    "optionA": "Zeichentrick",
+    "optionB": "Ausschlafen"
+  },
+  {
+    "question": "Fernsehen",
+    "optionA": "Mit der Familie",
+    "optionB": "Allein"
+  },
+  {
+    "question": "Kinderserie",
+    "optionA": "Abenteuer",
+    "optionB": "Comedy"
+  },
+  {
+    "question": "Kinder-Hörspiel",
+    "optionA": "Gruselig",
+    "optionB": "Lustig"
+  },
+  {
+    "question": "Vorlesen",
+    "optionA": "Vor dem Einschlafen",
+    "optionB": "Nie nötig"
+  },
+  {
+    "question": "Bücher",
+    "optionA": "Pixi-Buch",
+    "optionB": "Bilderbuch"
+  },
+  {
+    "question": "Lieblingsmärchen",
+    "optionA": "Hänsel und Gretel",
+    "optionB": "Aschenputtel"
+  },
+  {
+    "question": "Schlafen",
+    "optionA": "Licht an",
+    "optionB": "Licht aus"
+  },
+  {
+    "question": "Einschlafen",
+    "optionA": "Mit Spieluhr",
+    "optionB": "Mit Geschichte"
+  },
+  {
+    "question": "Nachtlicht",
+    "optionA": "Gebraucht",
+    "optionB": "Nie gebraucht"
+  },
+  {
+    "question": "Albtraum",
+    "optionA": "Zu den Eltern ins Bett",
+    "optionB": "Allein durchgestanden"
+  },
+  {
+    "question": "Angst",
+    "optionA": "Dunkelheit",
+    "optionB": "Spinnen"
+  },
+  {
+    "question": "Keller",
+    "optionA": "Mutig hinunter",
+    "optionB": "Lieber oben bleiben"
+  },
+  {
+    "question": "Haustier-Wunsch",
+    "optionA": "Meerschweinchen",
+    "optionB": "Hamster"
+  },
+  {
+    "question": "Aquarium",
+    "optionA": "Goldfisch",
+    "optionB": "Wellensittich"
+  },
+  {
+    "question": "Tiere",
+    "optionA": "Zoo",
+    "optionB": "Bauernhof"
+  },
+  {
+    "question": "Zoobesuch",
+    "optionA": "Affenhaus",
+    "optionB": "Streichelzoo"
+  },
+  {
+    "question": "Ausflug",
+    "optionA": "Wald",
+    "optionB": "Freizeitpark"
+  },
+  {
+    "question": "Karussell",
+    "optionA": "Pferdchen",
+    "optionB": "Feuerwehrauto"
+  },
+  {
+    "question": "Jahrmarkt",
+    "optionA": "Zuckerwatte",
+    "optionB": "Lebkuchenherz"
+  },
+  {
+    "question": "Ferien",
+    "optionA": "Bei den Großeltern",
+    "optionB": "Mit den Eltern"
+  },
+  {
+    "question": "Sommerferien",
+    "optionA": "Zu Hause bleiben",
+    "optionB": "Verreisen"
+  },
+  {
+    "question": "Urlaubsfahrt",
+    "optionA": "Mit dem Auto",
+    "optionB": "Mit dem Zug"
+  },
+  {
+    "question": "Autofahrt",
+    "optionA": "Singen",
+    "optionB": "Schlafen"
+  },
+  {
+    "question": "Rücksitz",
+    "optionA": "Spiele spielen",
+    "optionB": "Aus dem Fenster schauen"
+  },
+  {
+    "question": "Campingplatz",
+    "optionA": "Zelt",
+    "optionB": "Wohnwagen"
+  },
+  {
+    "question": "Strand",
+    "optionA": "Sandburg",
+    "optionB": "Wellen springen"
+  },
+  {
+    "question": "Muschelsuche",
+    "optionA": "Eifrig",
+    "optionB": "Nur kurz"
+  },
+  {
+    "question": "Oma und Opa",
+    "optionA": "Großeltern-Garten",
+    "optionB": "Großeltern-Wohnung"
+  },
+  {
+    "question": "Omas Küche",
+    "optionA": "Kuchen",
+    "optionB": "Suppe"
+  },
+  {
+    "question": "Opas Werkstatt",
+    "optionA": "Zuschauen",
+    "optionB": "Mithelfen"
+  },
+  {
+    "question": "Garten",
+    "optionA": "Beete",
+    "optionB": "Wiese"
+  },
+  {
+    "question": "Im Garten helfen",
+    "optionA": "Eifrig",
+    "optionB": "Verdrückt"
+  },
+  {
+    "question": "Erdbeeren",
+    "optionA": "Selbst gepflückt",
+    "optionB": "Aus dem Laden"
+  },
+  {
+    "question": "Obstbaum",
+    "optionA": "Klettern",
+    "optionB": "Pflücken"
+  },
+  {
+    "question": "Regen",
+    "optionA": "Pfützen springen",
+    "optionB": "Drinnen bleiben"
+  },
+  {
+    "question": "Schnee",
+    "optionA": "Schneemann",
+    "optionB": "Schlitten"
+  },
+  {
+    "question": "Schlittenfahren",
+    "optionA": "Rodelberg",
+    "optionB": "Kleiner Hügel"
+  },
+  {
+    "question": "Winter",
+    "optionA": "Handschuhe verloren",
+    "optionB": "Immer dabei"
+  },
+  {
+    "question": "Weihnachten",
+    "optionA": "Geschenke auspacken",
+    "optionB": "Plätzchen backen"
+  },
+  {
+    "question": "Adventskalender",
+    "optionA": "Schokolade",
+    "optionB": "Selbst gebastelt"
+  },
+  {
+    "question": "Wunschzettel",
+    "optionA": "Lang",
+    "optionB": "Kurz"
+  },
+  {
+    "question": "Nikolaus",
+    "optionA": "Stiefel",
+    "optionB": "Teller"
+  },
+  {
+    "question": "Ostern",
+    "optionA": "Eier verstecken",
+    "optionB": "Eier suchen"
+  },
+  {
+    "question": "Faschingsfeier",
+    "optionA": "Kostüm",
+    "optionB": "Schminke"
+  },
+  {
+    "question": "Laternenumzug",
+    "optionA": "Mitlaufen",
+    "optionB": "Lieder singen"
+  },
+  {
+    "question": "Sankt Martin",
+    "optionA": "Laterne",
+    "optionB": "Weckmann"
+  },
+  {
+    "question": "Basteln",
+    "optionA": "Kleben",
+    "optionB": "Malen"
+  },
+  {
+    "question": "Malen",
+    "optionA": "Wasserfarben",
+    "optionB": "Buntstifte"
+  },
+  {
+    "question": "Knete",
+    "optionA": "Figuren",
+    "optionB": "Kugeln"
+  },
+  {
+    "question": "Verein",
+    "optionA": "Fußball",
+    "optionB": "Turnen"
+  },
+  {
+    "question": "Musikunterricht",
+    "optionA": "Blockflöte",
+    "optionB": "Klavier"
+  },
+  {
+    "question": "Schulchor",
+    "optionA": "Mitgesungen",
+    "optionB": "Nur zugehört"
+  },
+  {
+    "question": "Theater",
+    "optionA": "Hauptrolle",
+    "optionB": "Statist"
+  },
+  {
+    "question": "Schulfest",
+    "optionA": "Kuchenstand",
+    "optionB": "Spielestand"
+  },
+  {
+    "question": "Klassenfoto",
+    "optionA": "Lächeln",
+    "optionB": "Grimasse"
+  },
+  {
+    "question": "Freunde",
+    "optionA": "Eine beste Freundin oder Freund",
+    "optionB": "Große Clique"
+  },
+  {
+    "question": "Besuch",
+    "optionA": "Bei Freunden übernachten",
+    "optionB": "Zu mir einladen"
+  },
+  {
+    "question": "Übernachtung",
+    "optionA": "Schlafsack",
+    "optionB": "Gästebett"
+  },
+  {
+    "question": "Streit",
+    "optionA": "Versöhnen",
+    "optionB": "Beleidigt bleiben"
+  },
+  {
+    "question": "Kinder-Taschengeld",
+    "optionA": "Sparen",
+    "optionB": "Sofort ausgeben"
+  },
+  {
+    "question": "Sparschwein",
+    "optionA": "Gefüllt",
+    "optionB": "Leer"
+  },
+  {
+    "question": "Lieblingsplatz",
+    "optionA": "Baumhaus",
+    "optionB": "Höhle aus Decken"
+  },
+  {
+    "question": "Versteckspiel",
+    "optionA": "Verstecken",
+    "optionB": "Suchen"
+  },
+  {
+    "question": "Kissenschlacht",
+    "optionA": "Mitten im Getümmel",
+    "optionB": "Von der Seite lachen"
+  },
+  {
+    "question": "Mut",
+    "optionA": "Vom Dreier springen",
+    "optionB": "Nur vom Rand"
+  },
+  {
+    "question": "Wunde",
+    "optionA": "Pflaster mit Motiv",
+    "optionB": "Ganz tapfer"
+  },
+  {
+    "question": "Arztbesuch",
+    "optionA": "Mit Lolli",
+    "optionB": "Mit Angst"
+  },
+  {
+    "question": "Erkältung",
+    "optionA": "Hühnersuppe",
+    "optionB": "Tee mit Honig"
+  },
+  {
+    "question": "Krank sein",
+    "optionA": "Zu Hause bleiben",
+    "optionB": "Trotzdem zur Schule wollen"
+  },
+  {
+    "question": "Kindermittag",
+    "optionA": "Nudeln",
+    "optionB": "Reis"
+  },
+  {
+    "question": "Kinderteller",
+    "optionA": "Fischstäbchen",
+    "optionB": "Nudeln mit Soße"
+  },
+  {
+    "question": "Pudding",
+    "optionA": "Schokolade",
+    "optionB": "Vanille"
+  },
+  {
+    "question": "Sonntagsspaziergang",
+    "optionA": "Gerne",
+    "optionB": "Ungern"
+  },
+  {
+    "question": "Fernsehabend",
+    "optionA": "Familienshow",
+    "optionB": "Kinderfilm"
+  },
+  {
+    "question": "Vorspann",
+    "optionA": "Auswendig mitsummen",
+    "optionB": "Weiterblättern"
+  },
+  {
+    "question": "Spielkonsole",
+    "optionA": "Gamen",
+    "optionB": "Draußen spielen"
+  },
+  {
+    "question": "Mutprobe",
+    "optionA": "Klingelstreich",
+    "optionB": "Baumhaus-Sprung"
+  }
+]

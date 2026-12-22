@@ -1,0 +1,652 @@
+[
+  {
+    "question": "Brötchen",
+    "optionA": "Mit Marmelade",
+    "optionB": "Mit Wurst"
+  },
+  {
+    "question": "Frühstücksei",
+    "optionA": "Weich",
+    "optionB": "Hart"
+  },
+  {
+    "question": "Frühstücksort",
+    "optionA": "Zu Hause",
+    "optionB": "Im Café"
+  },
+  {
+    "question": "Kaffee",
+    "optionA": "Mit Milch",
+    "optionB": "Schwarz"
+  },
+  {
+    "question": "Kaffee oder Tee",
+    "optionA": "Kaffee",
+    "optionB": "Tee"
+  },
+  {
+    "question": "Kaffeekultur",
+    "optionA": "Filterkaffee",
+    "optionB": "Espresso"
+  },
+  {
+    "question": "Müsli oder Brot",
+    "optionA": "Müsli",
+    "optionB": "Brot"
+  },
+  {
+    "question": "Wochenendfrühstück",
+    "optionA": "Ausgiebig",
+    "optionB": "Schnell"
+  },
+  {
+    "question": "Ananas auf Pizza",
+    "optionA": "Ja klar",
+    "optionB": "Auf keinen Fall"
+  },
+  {
+    "question": "Pizza-Rand",
+    "optionA": "Aufessen",
+    "optionB": "Liegen lassen"
+  },
+  {
+    "question": "Pizza",
+    "optionA": "Dünner Boden",
+    "optionB": "Dicker Boden"
+  },
+  {
+    "question": "Pizza-Essen",
+    "optionA": "Mit Messer und Gabel",
+    "optionB": "Mit der Hand"
+  },
+  {
+    "question": "Pizza-Quelle",
+    "optionA": "Bestellen",
+    "optionB": "Selbst backen"
+  },
+  {
+    "question": "Nudeln",
+    "optionA": "Spaghetti",
+    "optionB": "Penne"
+  },
+  {
+    "question": "Nudelsoße",
+    "optionA": "Tomate",
+    "optionB": "Sahne"
+  },
+  {
+    "question": "Parmesan",
+    "optionA": "Reichlich drüber",
+    "optionB": "Nur ein bisschen"
+  },
+  {
+    "question": "Ketchup",
+    "optionA": "Auf Pommes",
+    "optionB": "Auf allem"
+  },
+  {
+    "question": "Pommes",
+    "optionA": "Mit Ketchup",
+    "optionB": "Mit Mayo"
+  },
+  {
+    "question": "Currywurst",
+    "optionA": "Mit Pommes",
+    "optionB": "Mit Brötchen"
+  },
+  {
+    "question": "Döner",
+    "optionA": "Mit Soße",
+    "optionB": "Ohne Soße"
+  },
+  {
+    "question": "Burger",
+    "optionA": "Klassisch",
+    "optionB": "Mit allem"
+  },
+  {
+    "question": "Kartoffeln",
+    "optionA": "Püree",
+    "optionB": "Bratkartoffeln"
+  },
+  {
+    "question": "Reis",
+    "optionA": "Gedämpft",
+    "optionB": "Gebraten"
+  },
+  {
+    "question": "Lieblingsküche",
+    "optionA": "Italienisch",
+    "optionB": "Asiatisch"
+  },
+  {
+    "question": "Asiatische Küche",
+    "optionA": "Thai",
+    "optionB": "Japanisch"
+  },
+  {
+    "question": "Restaurant",
+    "optionA": "Gemütlich",
+    "optionB": "Schick"
+  },
+  {
+    "question": "Restaurantwahl",
+    "optionA": "Bewährtes Lieblingslokal",
+    "optionB": "Neues ausprobieren"
+  },
+  {
+    "question": "Bestellen",
+    "optionA": "Immer das Gleiche",
+    "optionB": "Jedes Mal etwas Neues"
+  },
+  {
+    "question": "Speisekarte",
+    "optionA": "Lange studieren",
+    "optionB": "Sofort entscheiden"
+  },
+  {
+    "question": "Teller teilen",
+    "optionA": "Probieren lassen",
+    "optionB": "Meiner gehört mir"
+  },
+  {
+    "question": "Nachtisch",
+    "optionA": "Immer",
+    "optionB": "Nur manchmal"
+  },
+  {
+    "question": "Vorspeise",
+    "optionA": "Suppe",
+    "optionB": "Salat"
+  },
+  {
+    "question": "Hauptgericht",
+    "optionA": "Fleisch",
+    "optionB": "Fisch"
+  },
+  {
+    "question": "Fleisch oder vegetarisch",
+    "optionA": "Fleisch",
+    "optionB": "Vegetarisch"
+  },
+  {
+    "question": "Wurst",
+    "optionA": "Bratwurst",
+    "optionB": "Weißwurst"
+  },
+  {
+    "question": "Grillen",
+    "optionA": "Würstchen",
+    "optionB": "Steak"
+  },
+  {
+    "question": "Grillabend",
+    "optionA": "Am Grill stehen",
+    "optionB": "Am Tisch sitzen"
+  },
+  {
+    "question": "Salat",
+    "optionA": "Als Hauptgericht",
+    "optionB": "Als Beilage"
+  },
+  {
+    "question": "Gemüse",
+    "optionA": "Roh",
+    "optionB": "Gekocht"
+  },
+  {
+    "question": "Suppe",
+    "optionA": "Cremig",
+    "optionB": "Klar"
+  },
+  {
+    "question": "Eintopf",
+    "optionA": "Im Winter",
+    "optionB": "Das ganze Jahr"
+  },
+  {
+    "question": "Kochen",
+    "optionA": "Nach Rezept",
+    "optionB": "Nach Gefühl"
+  },
+  {
+    "question": "Küchenbesuch",
+    "optionA": "Allein am Herd",
+    "optionB": "Alle in der Küche"
+  },
+  {
+    "question": "Küche",
+    "optionA": "Aufgeräumt",
+    "optionB": "Mitten im Chaos"
+  },
+  {
+    "question": "Gewürze",
+    "optionA": "Frisch",
+    "optionB": "Aus dem Glas"
+  },
+  {
+    "question": "Würzen",
+    "optionA": "Mehr Salz",
+    "optionB": "Mehr Pfeffer"
+  },
+  {
+    "question": "Schärfe",
+    "optionA": "Mild",
+    "optionB": "Scharf"
+  },
+  {
+    "question": "Süß oder salzig",
+    "optionA": "Süß",
+    "optionB": "Salzig"
+  },
+  {
+    "question": "Snack",
+    "optionA": "Chips",
+    "optionB": "Schokolade"
+  },
+  {
+    "question": "Chips-Sorte",
+    "optionA": "Paprika",
+    "optionB": "Salz"
+  },
+  {
+    "question": "Kuchen",
+    "optionA": "Obstkuchen",
+    "optionB": "Schokokuchen"
+  },
+  {
+    "question": "Plätzchen",
+    "optionA": "Backen",
+    "optionB": "Naschen"
+  },
+  {
+    "question": "Schokolade",
+    "optionA": "Vollmilch",
+    "optionB": "Zartbitter"
+  },
+  {
+    "question": "Eis",
+    "optionA": "Kugel in der Waffel",
+    "optionB": "Becher"
+  },
+  {
+    "question": "Eissorte",
+    "optionA": "Fruchtig",
+    "optionB": "Cremig"
+  },
+  {
+    "question": "Obst",
+    "optionA": "Äpfel",
+    "optionB": "Bananen"
+  },
+  {
+    "question": "Nüsse",
+    "optionA": "Pur",
+    "optionB": "Gesalzen"
+  },
+  {
+    "question": "Käse",
+    "optionA": "Mild",
+    "optionB": "Kräftig"
+  },
+  {
+    "question": "Brot",
+    "optionA": "Vollkorn",
+    "optionB": "Weißbrot"
+  },
+  {
+    "question": "Butter oder Margarine",
+    "optionA": "Butter",
+    "optionB": "Margarine"
+  },
+  {
+    "question": "Abendbrot",
+    "optionA": "Kalt",
+    "optionB": "Warm"
+  },
+  {
+    "question": "Lieferdienst",
+    "optionA": "Gern",
+    "optionB": "Selten"
+  },
+  {
+    "question": "Supermarkt",
+    "optionA": "Großer Wocheneinkauf",
+    "optionB": "Kleine Einkäufe"
+  },
+  {
+    "question": "Wochenmarkt",
+    "optionA": "Gern",
+    "optionB": "Lieber Supermarkt"
+  },
+  {
+    "question": "Einkaufszettel",
+    "optionA": "Immer",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Einkaufsstätte",
+    "optionA": "Discounter",
+    "optionB": "Supermarkt um die Ecke"
+  },
+  {
+    "question": "Getränk zum Essen",
+    "optionA": "Wasser",
+    "optionB": "Saftschorle"
+  },
+  {
+    "question": "Wasser",
+    "optionA": "Mit Kohlensäure",
+    "optionB": "Still"
+  },
+  {
+    "question": "Saft",
+    "optionA": "Apfelsaft",
+    "optionB": "Orangensaft"
+  },
+  {
+    "question": "Limo",
+    "optionA": "Cola",
+    "optionB": "Fanta"
+  },
+  {
+    "question": "Bier",
+    "optionA": "Helles",
+    "optionB": "Pils"
+  },
+  {
+    "question": "Wein",
+    "optionA": "Rot",
+    "optionB": "Weiß"
+  },
+  {
+    "question": "Sekt",
+    "optionA": "Zum Anstoßen",
+    "optionB": "Nur an Silvester"
+  },
+  {
+    "question": "Cocktail",
+    "optionA": "Fruchtig",
+    "optionB": "Herb"
+  },
+  {
+    "question": "Aperitif",
+    "optionA": "Aperol",
+    "optionB": "Gin Tonic"
+  },
+  {
+    "question": "Kneipe",
+    "optionA": "Stammlokal",
+    "optionB": "Immer neue"
+  },
+  {
+    "question": "Café",
+    "optionA": "Draußen sitzen",
+    "optionB": "Drinnen sitzen"
+  },
+  {
+    "question": "Urlaubsart",
+    "optionA": "Aktiv",
+    "optionB": "Faul"
+  },
+  {
+    "question": "Urlaubsziel",
+    "optionA": "Meer",
+    "optionB": "Berge"
+  },
+  {
+    "question": "Hotel oder Ferienwohnung",
+    "optionA": "Hotel",
+    "optionB": "Ferienwohnung"
+  },
+  {
+    "question": "Unterkunft",
+    "optionA": "Mit Frühstück",
+    "optionB": "Selbstversorger"
+  },
+  {
+    "question": "All inclusive",
+    "optionA": "Buffet",
+    "optionB": "Auswärts essen"
+  },
+  {
+    "question": "Camping",
+    "optionA": "Zelt",
+    "optionB": "Wohnmobil"
+  },
+  {
+    "question": "Ferienhaus",
+    "optionA": "Am See",
+    "optionB": "Im Wald"
+  },
+  {
+    "question": "Berge",
+    "optionA": "Wandern",
+    "optionB": "Skifahren"
+  },
+  {
+    "question": "Winterurlaub",
+    "optionA": "Schnee",
+    "optionB": "Sonne"
+  },
+  {
+    "question": "Sommerurlaub",
+    "optionA": "Am Meer",
+    "optionB": "Im Süden"
+  },
+  {
+    "question": "Reiseziel",
+    "optionA": "Inland",
+    "optionB": "Ausland"
+  },
+  {
+    "question": "Anreise",
+    "optionA": "Flugzeug",
+    "optionB": "Bahn"
+  },
+  {
+    "question": "Flugzeug",
+    "optionA": "Fensterplatz",
+    "optionB": "Gangplatz"
+  },
+  {
+    "question": "Flughafen",
+    "optionA": "Lieber zu früh",
+    "optionB": "Auf den letzten Drücker"
+  },
+  {
+    "question": "Flug",
+    "optionA": "Schlafen",
+    "optionB": "Film schauen"
+  },
+  {
+    "question": "Koffer packen",
+    "optionA": "Am Vortag",
+    "optionB": "Am selben Tag"
+  },
+  {
+    "question": "Koffer",
+    "optionA": "Voll",
+    "optionB": "Leicht"
+  },
+  {
+    "question": "Handgepäck",
+    "optionA": "Nur Handgepäck",
+    "optionB": "Großer Koffer"
+  },
+  {
+    "question": "Packen",
+    "optionA": "Mit Liste",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Kleidung im Urlaub",
+    "optionA": "Von allem etwas zu viel",
+    "optionB": "Weniger ist mehr"
+  },
+  {
+    "question": "Reiseführer",
+    "optionA": "Buch",
+    "optionB": "Online"
+  },
+  {
+    "question": "Urlaubsplanung",
+    "optionA": "Genau geplant",
+    "optionB": "Treiben lassen"
+  },
+  {
+    "question": "Reise buchen",
+    "optionA": "Weit im Voraus",
+    "optionB": "Last Minute"
+  },
+  {
+    "question": "Tagesablauf im Urlaub",
+    "optionA": "Fester Plan",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Sightseeing",
+    "optionA": "Viel besichtigen",
+    "optionB": "Nur bummeln"
+  },
+  {
+    "question": "Museum",
+    "optionA": "Gerne",
+    "optionB": "Eher nicht"
+  },
+  {
+    "question": "Stadtbesichtigung",
+    "optionA": "Zu Fuß erkunden",
+    "optionB": "Hop-on-hop-off-Bus"
+  },
+  {
+    "question": "Andenken",
+    "optionA": "Magnet",
+    "optionB": "Postkarte"
+  },
+  {
+    "question": "Postkarte",
+    "optionA": "Schreiben",
+    "optionB": "Nur Foto"
+  },
+  {
+    "question": "Urlaubsfotos",
+    "optionA": "Viele",
+    "optionB": "Wenige"
+  },
+  {
+    "question": "Reisebegleitung",
+    "optionA": "Zu zweit",
+    "optionB": "Mit der Gruppe"
+  },
+  {
+    "question": "Urlaub",
+    "optionA": "Immer dasselbe Ziel",
+    "optionB": "Jedes Jahr ein neues"
+  },
+  {
+    "question": "Lieblingsland",
+    "optionA": "Italien",
+    "optionB": "Spanien"
+  },
+  {
+    "question": "Städtereise",
+    "optionA": "Rom",
+    "optionB": "Paris"
+  },
+  {
+    "question": "Meer",
+    "optionA": "Nordsee",
+    "optionB": "Ostsee"
+  },
+  {
+    "question": "Sonne",
+    "optionA": "Im Schatten",
+    "optionB": "In der Sonne"
+  },
+  {
+    "question": "Sonnenbaden",
+    "optionA": "Stundenlang",
+    "optionB": "Kurz"
+  },
+  {
+    "question": "Wasser im Urlaub",
+    "optionA": "Schwimmen",
+    "optionB": "Zuschauen"
+  },
+  {
+    "question": "Abendessen im Urlaub",
+    "optionA": "Im Restaurant",
+    "optionB": "Selbst kochen"
+  },
+  {
+    "question": "Frühstück im Urlaub",
+    "optionA": "Buffet",
+    "optionB": "Bestellen"
+  },
+  {
+    "question": "Souvenir",
+    "optionA": "Essen",
+    "optionB": "Kleidung"
+  },
+  {
+    "question": "Verspätung",
+    "optionA": "Ruhig bleiben",
+    "optionB": "Ärgern"
+  },
+  {
+    "question": "Jetlag",
+    "optionA": "Schnell weg",
+    "optionB": "Lange müde"
+  },
+  {
+    "question": "Rückreise",
+    "optionA": "Traurig",
+    "optionB": "Erleichtert"
+  },
+  {
+    "question": "Zuhause nach Urlaub",
+    "optionA": "Alles auspacken",
+    "optionB": "Koffer stehen lassen"
+  },
+  {
+    "question": "Wanderung",
+    "optionA": "Gipfel",
+    "optionB": "Seeufer"
+  },
+  {
+    "question": "Fahrradtour",
+    "optionA": "Flachland",
+    "optionB": "Berge"
+  },
+  {
+    "question": "Roadtrip",
+    "optionA": "Spontan",
+    "optionB": "Geplant"
+  },
+  {
+    "question": "Seilbahn",
+    "optionA": "Rauf mit der Bahn",
+    "optionB": "Zu Fuß"
+  },
+  {
+    "question": "Zelten",
+    "optionA": "Wildcampen",
+    "optionB": "Zeltplatz"
+  },
+  {
+    "question": "Wellness",
+    "optionA": "Massage",
+    "optionB": "Schwimmbad"
+  },
+  {
+    "question": "Zimmer im Hotel",
+    "optionA": "Mit Ausblick",
+    "optionB": "Ruhig"
+  },
+  {
+    "question": "Hotelbuffet",
+    "optionA": "Kaffee zuerst",
+    "optionB": "Essen zuerst"
+  }
+]

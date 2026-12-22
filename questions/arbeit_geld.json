@@ -1,0 +1,697 @@
+[
+  {
+    "question": "Arbeitsweg",
+    "optionA": "Mit dem Rad",
+    "optionB": "Mit dem Auto"
+  },
+  {
+    "question": "Arbeitsweg-Dauer",
+    "optionA": "Kurz",
+    "optionB": "Lieber länger mit Podcast"
+  },
+  {
+    "question": "Meeting-Ankunft",
+    "optionA": "Fünf Minuten früher",
+    "optionB": "Auf den Punkt"
+  },
+  {
+    "question": "Arbeitsbeginn",
+    "optionA": "Früh anfangen",
+    "optionB": "Spät anfangen"
+  },
+  {
+    "question": "Arbeitszeit",
+    "optionA": "Feste Zeiten",
+    "optionB": "Gleitzeit"
+  },
+  {
+    "question": "Arbeitstag",
+    "optionA": "Früh Feierabend",
+    "optionB": "Lieber lange durchziehen"
+  },
+  {
+    "question": "Pause",
+    "optionA": "Draußen",
+    "optionB": "Am Schreibtisch"
+  },
+  {
+    "question": "Mittagspause",
+    "optionA": "Mit Kollegen",
+    "optionB": "Allein"
+  },
+  {
+    "question": "Kaffeeküche",
+    "optionA": "Kurz Smalltalk",
+    "optionB": "Schnell wieder weg"
+  },
+  {
+    "question": "Büro-Snack",
+    "optionA": "Obstkorb",
+    "optionB": "Süßigkeitenschale"
+  },
+  {
+    "question": "Kaffee im Büro",
+    "optionA": "Eigener Becher",
+    "optionB": "Wegwerfbecher"
+  },
+  {
+    "question": "Schreibtisch",
+    "optionA": "Aufgeräumt",
+    "optionB": "Kreatives Chaos"
+  },
+  {
+    "question": "Schreibtisch-Deko",
+    "optionA": "Pflanze",
+    "optionB": "Fotos"
+  },
+  {
+    "question": "Büro-Pflanze",
+    "optionA": "Gießen",
+    "optionB": "Vergessen"
+  },
+  {
+    "question": "Arbeitsplatz-Musik",
+    "optionA": "Kopfhörer",
+    "optionB": "Stille"
+  },
+  {
+    "question": "Radio im Büro",
+    "optionA": "Läuft",
+    "optionB": "Aus"
+  },
+  {
+    "question": "Meeting oder Mail",
+    "optionA": "Meeting",
+    "optionB": "Mail"
+  },
+  {
+    "question": "Besprechung",
+    "optionA": "Stehend",
+    "optionB": "Sitzend"
+  },
+  {
+    "question": "Videocall",
+    "optionA": "Kamera an",
+    "optionB": "Kamera aus"
+  },
+  {
+    "question": "Anruf oder Nachricht",
+    "optionA": "Anruf",
+    "optionB": "Nachricht"
+  },
+  {
+    "question": "Nachricht",
+    "optionA": "Kurz und knapp",
+    "optionB": "Ausführlich"
+  },
+  {
+    "question": "Mailstil",
+    "optionA": "Mit Grußformel",
+    "optionB": "Direkt zur Sache"
+  },
+  {
+    "question": "Mail-Postfach",
+    "optionA": "Leer",
+    "optionB": "Voller Ungelesenes"
+  },
+  {
+    "question": "To-do-Liste",
+    "optionA": "Papier",
+    "optionB": "App"
+  },
+  {
+    "question": "Planung",
+    "optionA": "Kalender",
+    "optionB": "Im Kopf"
+  },
+  {
+    "question": "Meeting-Notizen",
+    "optionA": "Handschriftlich",
+    "optionB": "Am Rechner"
+  },
+  {
+    "question": "Aufgaben",
+    "optionA": "Eins nach dem anderen",
+    "optionB": "Mehreres gleichzeitig"
+  },
+  {
+    "question": "Fristen",
+    "optionA": "Früh fertig",
+    "optionB": "Auf den letzten Drücker"
+  },
+  {
+    "question": "Arbeitsstil",
+    "optionA": "Strukturiert",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Arbeitsrhythmus",
+    "optionA": "Konzentriert am Stück",
+    "optionB": "In kleinen Häppchen"
+  },
+  {
+    "question": "Arbeitsumgebung",
+    "optionA": "Ruhe",
+    "optionB": "Trubel"
+  },
+  {
+    "question": "Teamarbeit",
+    "optionA": "Allein arbeiten",
+    "optionB": "Im Team"
+  },
+  {
+    "question": "Entscheidungen",
+    "optionA": "Allein treffen",
+    "optionB": "Absprechen"
+  },
+  {
+    "question": "Präsentation",
+    "optionA": "Vorne stehen",
+    "optionB": "Zuarbeiten"
+  },
+  {
+    "question": "Aufzug-Smalltalk",
+    "optionA": "Plaudern",
+    "optionB": "Schweigen"
+  },
+  {
+    "question": "Kollegen",
+    "optionA": "Auch privat treffen",
+    "optionB": "Nur im Büro"
+  },
+  {
+    "question": "Betriebsfeier",
+    "optionA": "Bis zum Schluss",
+    "optionB": "Früh verabschieden"
+  },
+  {
+    "question": "Weihnachtsfeier",
+    "optionA": "Gern",
+    "optionB": "Eher lästig"
+  },
+  {
+    "question": "Feierabendbier",
+    "optionA": "Dabei",
+    "optionB": "Direkt nach Hause"
+  },
+  {
+    "question": "Chef",
+    "optionA": "Duzen",
+    "optionB": "Siezen"
+  },
+  {
+    "question": "Anrede",
+    "optionA": "Per Du",
+    "optionB": "Per Sie"
+  },
+  {
+    "question": "Führung",
+    "optionA": "Locker",
+    "optionB": "Klare Ansagen"
+  },
+  {
+    "question": "Feedback",
+    "optionA": "Sofort sagen",
+    "optionB": "Später in Ruhe"
+  },
+  {
+    "question": "Lob",
+    "optionA": "Öffentlich",
+    "optionB": "Unter vier Augen"
+  },
+  {
+    "question": "Kritik",
+    "optionA": "Direkt",
+    "optionB": "Diplomatisch"
+  },
+  {
+    "question": "Hierarchie",
+    "optionA": "Flach",
+    "optionB": "Klar geregelt"
+  },
+  {
+    "question": "Rolle im Team",
+    "optionA": "Planer",
+    "optionB": "Macher"
+  },
+  {
+    "question": "Beruf",
+    "optionA": "Sicher",
+    "optionB": "Spannend"
+  },
+  {
+    "question": "Berufswahl",
+    "optionA": "Leidenschaft",
+    "optionB": "Vernunft"
+  },
+  {
+    "question": "Karriere",
+    "optionA": "Aufsteigen",
+    "optionB": "Beim Gleichen bleiben"
+  },
+  {
+    "question": "Verantwortung",
+    "optionA": "Gern übernehmen",
+    "optionB": "Lieber abgeben"
+  },
+  {
+    "question": "Überstunden",
+    "optionA": "Abbummeln",
+    "optionB": "Auszahlen lassen"
+  },
+  {
+    "question": "Wochenende",
+    "optionA": "Arbeitsfrei",
+    "optionB": "Mal ein bisschen arbeiten"
+  },
+  {
+    "question": "Urlaubstage",
+    "optionA": "Am Stück",
+    "optionB": "Verteilt"
+  },
+  {
+    "question": "Urlaub einreichen",
+    "optionA": "Früh planen",
+    "optionB": "Kurzfristig"
+  },
+  {
+    "question": "Erreichbarkeit im Urlaub",
+    "optionA": "Handy aus",
+    "optionB": "Kurz nachsehen"
+  },
+  {
+    "question": "Krankheit",
+    "optionA": "Auskurieren",
+    "optionB": "Trotzdem arbeiten"
+  },
+  {
+    "question": "Arbeit und Freizeit",
+    "optionA": "Strikt getrennt",
+    "optionB": "Fließend"
+  },
+  {
+    "question": "Homeoffice",
+    "optionA": "Im Wohnzimmer",
+    "optionB": "Am Schreibtisch"
+  },
+  {
+    "question": "Homeoffice-Outfit",
+    "optionA": "Wie im Büro",
+    "optionB": "Bequem"
+  },
+  {
+    "question": "Büro-Outfit",
+    "optionA": "Schick",
+    "optionB": "Locker"
+  },
+  {
+    "question": "Dresscode",
+    "optionA": "Anzug",
+    "optionB": "Jeans"
+  },
+  {
+    "question": "Hemd oder T-Shirt",
+    "optionA": "Hemd",
+    "optionB": "T-Shirt"
+  },
+  {
+    "question": "Arbeitsplatz-Standort",
+    "optionA": "Stadt",
+    "optionB": "Land"
+  },
+  {
+    "question": "Pendeln",
+    "optionA": "Ja",
+    "optionB": "Lieber nicht"
+  },
+  {
+    "question": "Dienstreise",
+    "optionA": "Zug",
+    "optionB": "Auto"
+  },
+  {
+    "question": "Hotel auf Dienstreise",
+    "optionA": "Zentral",
+    "optionB": "Ruhig"
+  },
+  {
+    "question": "Konferenz",
+    "optionA": "Vorträge",
+    "optionB": "Gespräche in der Pause"
+  },
+  {
+    "question": "Weiterbildung",
+    "optionA": "Seminar",
+    "optionB": "Selbststudium"
+  },
+  {
+    "question": "Fachbuch",
+    "optionA": "Papier",
+    "optionB": "Digital"
+  },
+  {
+    "question": "Lernen",
+    "optionA": "Aus Büchern",
+    "optionB": "Aus Videos"
+  },
+  {
+    "question": "Arbeitsmaterial",
+    "optionA": "Stift und Papier",
+    "optionB": "Alles digital"
+  },
+  {
+    "question": "Tastatur",
+    "optionA": "Leise",
+    "optionB": "Klackernd"
+  },
+  {
+    "question": "Bildschirm",
+    "optionA": "Groß",
+    "optionB": "Zwei kleine"
+  },
+  {
+    "question": "Stuhl",
+    "optionA": "Bürostuhl",
+    "optionB": "Stehpult"
+  },
+  {
+    "question": "Müdigkeit",
+    "optionA": "Kaffee",
+    "optionB": "Frische Luft"
+  },
+  {
+    "question": "Stress",
+    "optionA": "Weitermachen",
+    "optionB": "Pause machen"
+  },
+  {
+    "question": "Montagmorgen",
+    "optionA": "Gut gelaunt",
+    "optionB": "Schwierig"
+  },
+  {
+    "question": "Freitagnachmittag",
+    "optionA": "Noch produktiv",
+    "optionB": "Schon Feierabend im Kopf"
+  },
+  {
+    "question": "Sparen",
+    "optionA": "Regelmäßig",
+    "optionB": "Wenn etwas übrig ist"
+  },
+  {
+    "question": "Geldausgeben",
+    "optionA": "Planvoll",
+    "optionB": "Spontan"
+  },
+  {
+    "question": "Einkaufen",
+    "optionA": "Mit Liste",
+    "optionB": "Nach Lust"
+  },
+  {
+    "question": "Markenware",
+    "optionA": "Marke",
+    "optionB": "Ohne Marke"
+  },
+  {
+    "question": "Preisvergleich",
+    "optionA": "Mehrere Shops",
+    "optionB": "Erstbestes"
+  },
+  {
+    "question": "Schnäppchen",
+    "optionA": "Gern jagen",
+    "optionB": "Lieber gleich kaufen"
+  },
+  {
+    "question": "Sonderangebote",
+    "optionA": "Zugreifen",
+    "optionB": "Ignorieren"
+  },
+  {
+    "question": "Qualität oder Preis",
+    "optionA": "Qualität",
+    "optionB": "Preis"
+  },
+  {
+    "question": "Kaufen oder leihen",
+    "optionA": "Kaufen",
+    "optionB": "Leihen"
+  },
+  {
+    "question": "Neu oder gebraucht",
+    "optionA": "Neu",
+    "optionB": "Gebraucht"
+  },
+  {
+    "question": "Flohmarkt",
+    "optionA": "Stöbern",
+    "optionB": "Verkaufen"
+  },
+  {
+    "question": "Shopping",
+    "optionA": "Online",
+    "optionB": "Im Laden"
+  },
+  {
+    "question": "Einkaufsbummel",
+    "optionA": "Allein",
+    "optionB": "Mit Begleitung"
+  },
+  {
+    "question": "Spontankauf",
+    "optionA": "Sofort mitnehmen",
+    "optionB": "Eine Nacht drüber schlafen"
+  },
+  {
+    "question": "Fehlkauf",
+    "optionA": "Zurückschicken",
+    "optionB": "Behalten"
+  },
+  {
+    "question": "Quittung",
+    "optionA": "Aufheben",
+    "optionB": "Wegwerfen"
+  },
+  {
+    "question": "Bargeld",
+    "optionA": "Bar zahlen",
+    "optionB": "Karte"
+  },
+  {
+    "question": "Portemonnaie",
+    "optionA": "Prall gefüllt",
+    "optionB": "Fast leer"
+  },
+  {
+    "question": "Kleingeld",
+    "optionA": "Sammeln",
+    "optionB": "Weggeben"
+  },
+  {
+    "question": "Trinkgeld",
+    "optionA": "Großzügig",
+    "optionB": "Knapp"
+  },
+  {
+    "question": "Restaurantrechnung",
+    "optionA": "Teilen",
+    "optionB": "Eine Person zahlt"
+  },
+  {
+    "question": "Geschenk",
+    "optionA": "Selbst gemacht",
+    "optionB": "Gekauft"
+  },
+  {
+    "question": "Geschenke",
+    "optionA": "Lange aussuchen",
+    "optionB": "Schnell finden"
+  },
+  {
+    "question": "Geschenkpapier",
+    "optionA": "Aufwändig",
+    "optionB": "Einfach"
+  },
+  {
+    "question": "Gutschein",
+    "optionA": "Gern verschenken",
+    "optionB": "Lieber ein Geschenk"
+  },
+  {
+    "question": "Geldanlage",
+    "optionA": "Sicher",
+    "optionB": "Mutig"
+  },
+  {
+    "question": "Sparen für",
+    "optionA": "Reisen",
+    "optionB": "Wohnen"
+  },
+  {
+    "question": "Luxus",
+    "optionA": "Gönnen",
+    "optionB": "Verzichten"
+  },
+  {
+    "question": "Haushaltsbuch",
+    "optionA": "Führen",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Preise",
+    "optionA": "Genau kennen",
+    "optionB": "Egal"
+  },
+  {
+    "question": "Rabatt",
+    "optionA": "Treuepunkte sammeln",
+    "optionB": "Nicht beachten"
+  },
+  {
+    "question": "Autokauf",
+    "optionA": "Probefahrt",
+    "optionB": "Gleich entscheiden"
+  },
+  {
+    "question": "Handwerker",
+    "optionA": "Selbst machen",
+    "optionB": "Beauftragen"
+  },
+  {
+    "question": "Aufbauanleitung",
+    "optionA": "Genau lesen",
+    "optionB": "Einfach loslegen"
+  },
+  {
+    "question": "Vertragsabschluss",
+    "optionA": "Genau lesen",
+    "optionB": "Überfliegen"
+  },
+  {
+    "question": "Versicherung",
+    "optionA": "Immer prüfen",
+    "optionB": "Einmal abschließen"
+  },
+  {
+    "question": "Steuererklärung",
+    "optionA": "Früh",
+    "optionB": "Spät"
+  },
+  {
+    "question": "Papierkram",
+    "optionA": "Sofort erledigen",
+    "optionB": "Liegen lassen"
+  },
+  {
+    "question": "Ordnung",
+    "optionA": "Ordner",
+    "optionB": "Stapel"
+  },
+  {
+    "question": "Terminvorbereitung",
+    "optionA": "Alles vorab lesen",
+    "optionB": "Spontan reinkommen"
+  },
+  {
+    "question": "Kollegen-Geburtstag",
+    "optionA": "Kuchen mitbringen",
+    "optionB": "Kuchen mitessen"
+  },
+  {
+    "question": "Großraumbüro",
+    "optionA": "Mittendrin",
+    "optionB": "Ecke am Fenster"
+  },
+  {
+    "question": "Wecker unter der Woche",
+    "optionA": "Ein Wecker",
+    "optionB": "Mehrere Wecker"
+  },
+  {
+    "question": "Büro-Eingang",
+    "optionA": "Treppe",
+    "optionB": "Aufzug"
+  },
+  {
+    "question": "Feierabend-Ritual",
+    "optionA": "Schreibtisch aufräumen",
+    "optionB": "Laptop zuklappen"
+  },
+  {
+    "question": "Zugfahrt zur Arbeit",
+    "optionA": "Lesen",
+    "optionB": "Aus dem Fenster schauen"
+  },
+  {
+    "question": "Berufsstart",
+    "optionA": "Neue Firma",
+    "optionB": "Altes Team"
+  },
+  {
+    "question": "Chef-Mail",
+    "optionA": "Sofort antworten",
+    "optionB": "Später antworten"
+  },
+  {
+    "question": "Teamessen",
+    "optionA": "Kantine",
+    "optionB": "Lieferdienst"
+  },
+  {
+    "question": "Gehaltsverhandlung-Typ",
+    "optionA": "Mutig fragen",
+    "optionB": "Abwarten"
+  },
+  {
+    "question": "Notgroschen",
+    "optionA": "Auf dem Konto",
+    "optionB": "Im Sparschwein"
+  },
+  {
+    "question": "Kreditkarte",
+    "optionA": "Immer dabei",
+    "optionB": "Zu Hause lassen"
+  },
+  {
+    "question": "Preis-Gefühl",
+    "optionA": "Schnell erkennen",
+    "optionB": "Nie nachgerechnet"
+  },
+  {
+    "question": "Urlaubsbudget",
+    "optionA": "Großzügig",
+    "optionB": "Sparsam"
+  },
+  {
+    "question": "Einkaufswagen",
+    "optionA": "Voll",
+    "optionB": "Nur das Nötige"
+  },
+  {
+    "question": "Kaffee unterwegs",
+    "optionA": "To go",
+    "optionB": "Am Tisch"
+  },
+  {
+    "question": "Markenkleidung",
+    "optionA": "Auffallen",
+    "optionB": "Dezent"
+  },
+  {
+    "question": "Arbeitszeitgefühl",
+    "optionA": "Morgenmensch",
+    "optionB": "Spätarbeiter"
+  },
+  {
+    "question": "Schreibkram",
+    "optionA": "Digital",
+    "optionB": "Auf Papier"
+  },
+  {
+    "question": "Pausenklingel",
+    "optionA": "Rausgehen",
+    "optionB": "Sitzenbleiben"
+  }
+]

@@ -30,6 +30,41 @@ return [
             'path' => __DIR__ . '/questions/couples.json',
             'default' => false,
         ],
+        'juicy' => [
+            'label' => 'Juicy',
+            'path' => __DIR__ . '/questions/juicy.json',
+            'default' => false,
+        ],
+        'beziehung' => [
+            'label' => 'Beziehung & Freundschaft',
+            'path' => __DIR__ . '/questions/beziehung.json',
+            'default' => false,
+        ],
+        'alltag' => [
+            'label' => 'Alltag & Macken',
+            'path' => __DIR__ . '/questions/alltag.json',
+            'default' => false,
+        ],
+        'kindheit' => [
+            'label' => 'Kindheit',
+            'path' => __DIR__ . '/questions/kindheit.json',
+            'default' => false,
+        ],
+        'jugend' => [
+            'label' => 'Jugend',
+            'path' => __DIR__ . '/questions/jugend.json',
+            'default' => false,
+        ],
+        'essen_reisen' => [
+            'label' => 'Essen & Reisen',
+            'path' => __DIR__ . '/questions/essen_reisen.json',
+            'default' => false,
+        ],
+        'arbeit_geld' => [
+            'label' => 'Arbeit & Geld',
+            'path' => __DIR__ . '/questions/arbeit_geld.json',
+            'default' => false,
+        ],
     ],
     'openai' => [
         'api_key' => '',
