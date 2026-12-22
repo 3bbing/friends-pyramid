@@ -98,17 +98,17 @@ Tabellen: `games` (Id, Pool, Tiefe, Timer, Phase, Rundenindex, Gastgeber, erstel
 
 **Dateien:** neu `server/src/http.ts`, `server/src/identity.ts`, Test `server/test/join.test.ts`
 
-- [ ] **Schritt 1:** Tests schreiben: (a) Beitreten liefert ein Token; (b) dasselbe Token
+- [x] **Schritt 1:** Tests schreiben: (a) Beitreten liefert ein Token; (b) dasselbe Token
       erkennt denselben Spieler wieder; (c) ein falsches Token und ein unbekannter Spieler
       liefern **dieselbe** Antwort; (d) zwei Partien gleichzeitig sehen einander nicht
       (Prüfschwerpunkt 5).
-- [ ] **Schritt 2:** Fehlschlag sehen.
-- [ ] **Schritt 3:** `POST /api/games` (anlegen, liefert Spiel-Id und Gastgeber-Token),
+- [x] **Schritt 2:** Fehlschlag sehen.
+- [x] **Schritt 3:** `POST /api/games` (anlegen, liefert Spiel-Id und Gastgeber-Token),
       `POST /api/games/:id/join` (Name, liefert Spieler-Token). Token erzeugen mit
       `crypto.randomBytes(32)`, Base64-URL; speichern als SHA-256; vergleichen mit
       `crypto.timingSafeEqual`.
-- [ ] **Schritt 4:** Tests grün.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 4:** Tests grün.
+- [x] **Schritt 5:** Commit.
 
 ## Aufgabe 4: WebSocket und Wiederverbinden
 
