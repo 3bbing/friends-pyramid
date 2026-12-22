@@ -114,17 +114,17 @@ Tabellen: `games` (Id, Pool, Tiefe, Timer, Phase, Rundenindex, Gastgeber, erstel
 
 **Dateien:** neu `server/src/ws.ts`, Test `server/test/reconnect.test.ts`
 
-- [ ] **Schritt 1:** Tests schreiben: (a) Eine Verbindung mit gültigem Token bekommt sofort
+- [x] **Schritt 1:** Tests schreiben: (a) Eine Verbindung mit gültigem Token bekommt sofort
       den vollständigen Zustand; (b) **ein Spieler verbindet sich während `ROUND_REVEAL` neu
       und sieht dieselbe Phase und dieselben aufgedeckten Antworten wie die anderen**
       (Prüfschwerpunkt 1); (c) eine Verbindung ohne gültiges Token wird geschlossen, ohne zu
       verraten, warum.
-- [ ] **Schritt 2:** Fehlschlag sehen.
-- [ ] **Schritt 3:** Umsetzen. Nachricht `hello {gameId, token}` → `state {...}`. Jede
+- [x] **Schritt 2:** Fehlschlag sehen.
+- [x] **Schritt 3:** Umsetzen. Nachricht `hello {gameId, token}` → `state {...}`. Jede
       Zustandsänderung sendet `state` an alle Verbundenen der Partie. Ein Spieler darf
       mehrfach verbunden sein; alle seine Verbindungen bekommen denselben Stand.
-- [ ] **Schritt 4:** Tests grün.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 4:** Tests grün.
+- [x] **Schritt 5:** Commit.
 
 **Liefert:** Nachrichtentypen `hello`, `state`, `intent`, `error` — in `shared/protocol.ts`
 als Zod-Schemata, die Client und Server gemeinsam nutzen.

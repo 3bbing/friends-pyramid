@@ -18,3 +18,16 @@ export function authenticate(db: Database.Database, input: { gameId: string; pla
     .run(Date.now(), input.gameId, input.playerId);
   return valid;
 }
+
+export function authenticateByToken(db: Database.Database, gameId: string, token: string): string | null {
+  const rows = db.prepare('SELECT id, token_hash FROM players WHERE game_id = ?')
+    .all(gameId) as { id: string; token_hash: string }[];
+  const actual = Buffer.from(hashToken(token), 'hex');
+  let playerId: string | null = null;
+  for (const row of rows) {
+    if (timingSafeEqual(actual, Buffer.from(row.token_hash, 'hex'))) playerId = row.id;
+  }
+  if (playerId) db.prepare('UPDATE players SET last_seen = ? WHERE game_id = ? AND id = ?')
+    .run(Date.now(), gameId, playerId);
+  return playerId;
+}
