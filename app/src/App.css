@@ -1,3 +1,22 @@
-:root { font-family: system-ui, sans-serif; color: #f8f6ff; background: #171322; }
-body { margin: 0; }
-main { padding: 2rem; }
+#root { min-height: 100dvh; }
+.shell { width: min(100%, 560px); margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 18px max(36px, env(safe-area-inset-bottom)); }
+.panel { background: #211a31; border: 1px solid #3b3151; border-radius: 28px; padding: 26px 20px; box-shadow: 0 20px 60px #0005; }
+.eyebrow { color: #d3a9ff; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.08; margin: 0 0 16px; }
+h2 { font-size: 1.25rem; margin: 32px 0 14px; }
+.lead { color: #c9c0da; line-height: 1.5; margin: 0 0 26px; }
+.form-stack { display: grid; gap: 18px; }
+label { display: grid; gap: 8px; font-size: .95rem; font-weight: 700; }
+input, select { width: 100%; min-height: 54px; background: #120f1c; color: #fff; border: 1px solid #635377; border-radius: 14px; padding: 12px 14px; }
+input:focus, select:focus, button:focus-visible { outline: 3px solid #db9aff; outline-offset: 2px; }
+button { min-height: 58px; border: 0; border-radius: 16px; padding: 13px 18px; font-weight: 800; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { width: 100%; background: #d6a5ff; color: #160c20; margin-top: 10px; }
+.secondary { width: 100%; color: #f3e8ff; background: #43335c; margin-top: 12px; }
+.error { color: #ffc0c0; background: #4a202b; border-radius: 12px; padding: 12px; }
+.hint, .connection-note { color: #bbaccd; text-align: center; }
+.connection-note { margin: 18px; }
+.qr-box { width: fit-content; margin: 0 auto 24px; padding: 15px; border-radius: 18px; background: white; }
+.player-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+.player-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #2e2441; border-radius: 12px; padding: 14px 16px; }
+.tag { color: #e2baff; font-size: .82rem; }

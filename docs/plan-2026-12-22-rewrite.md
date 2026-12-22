@@ -188,12 +188,12 @@ Sorgfalt.
 
 **Dateien:** neu `app/src/screens/Lobby.tsx`, `app/src/screens/Join.tsx`
 
-- [ ] **Schritt 1:** Partie anlegen: Pool wählen, Tiefe, Timer. Gastgeber sieht den Einladungs-
+- [x] **Schritt 1:** Partie anlegen: Pool wählen, Tiefe, Timer. Gastgeber sieht den Einladungs-
       link und einen QR-Code dazu — im selben Raum ist das der schnellste Weg.
-- [ ] **Schritt 2:** Beitreten: Name eingeben, fertig. Kein Konto, kein Passwort.
-- [ ] **Schritt 3:** Spielerliste, die sich von selbst aktualisiert.
-- [ ] **Schritt 4:** Von Hand auf einem Handy prüfen, nicht nur im Schreibtischbrowser.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 2:** Beitreten: Name eingeben, fertig. Kein Konto, kein Passwort.
+- [x] **Schritt 3:** Spielerliste, die sich von selbst aktualisiert.
+- [ ] **Schritt 4:** Von Hand auf einem Handy prüfen, nicht nur im Schreibtischbrowser. Das angeschlossene Pixel ist derzeit gesperrt; Browser-Test nach Entsperrung nachholen.
+- [x] **Schritt 5:** Commit.
 
 ## Aufgabe 9: Client — Spielbildschirm
 

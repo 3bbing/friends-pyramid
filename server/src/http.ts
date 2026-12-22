@@ -1,10 +1,12 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
 import type Database from 'better-sqlite3';
 import { addCards, addPlayer, createGame, loadGameState, setHost } from './db';
 import { drawCards, loadPools, NotEnoughQuestionsError, type Pools } from './questions';
 import { authenticate, generateToken, hashToken } from './identity';
 
-export type HttpOptions = { onGameChange?: (gameId: string) => void; pools?: Pools };
+export type HttpOptions = { onGameChange?: (gameId: string) => void; pools?: Pools; staticDir?: string };
 const invalidIdentity = { error: 'Zugang ungültig' };
 function send(response: ServerResponse, status: number, body: unknown) {
   response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' });
@@ -92,6 +94,17 @@ export function createHttpServer(db: Database.Database, options: HttpOptions = {
         }
         send(response, 200, { playerId: body.playerId, state: loadGameState(db, gameId) });
         return;
+      }
+      if (request.method === 'GET' && options.staticDir && !path.startsWith('/api/')) {
+        const root = resolve(options.staticDir);
+        const file = path === '/' || /^\/game\/[0-9a-f-]{36}$/.test(path) ? resolve(root, 'index.html') : resolve(root, '.' + path);
+        if ((file === root || file.startsWith(root + sep)) && existsSync(file)) {
+          const type = file.endsWith('.html') ? 'text/html' : file.endsWith('.js') ? 'text/javascript'
+            : file.endsWith('.css') ? 'text/css' : file.endsWith('.svg') ? 'image/svg+xml' : 'application/octet-stream';
+          response.writeHead(200, { 'content-type': type + '; charset=utf-8' });
+          response.end(readFileSync(file));
+          return;
+        }
       }
       send(response, 404, { error: 'Nicht gefunden' });
     } catch {
