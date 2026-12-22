@@ -146,6 +146,41 @@ try {
     $joinPage = (new Browser($base))->request('GET', '/join.php?team=' . $teamId . '&token=' . $invite);
     check(preg_match('/value="' . preg_quote($annaId, '/') . '"[^>]*disabled/', $joinPage['body']) === 1, 'Beitrittsformular: Gastgeber nicht auswählbar');
 
+    echo "\nGastgeber-Notweg: erst nach 10 Minuten ohne Lebenszeichen\n";
+    $setHostSeen = function (int $secondsAgo) use ($lobbyFile) {
+        $l = json_decode(file_get_contents($lobbyFile), true);
+        $l['players'][0]['last_seen'] = time() - $secondsAgo;
+        file_put_contents($lobbyFile, json_encode($l));
+    };
+    $setHostSeen(9 * 60);
+    $r = $join(new Browser($base), ['player_choice' => $annaId]);
+    check($r['status'] === 200 && $r['location'] === null, 'Gastgeber vor 9 Minuten gesehen: Rejoin per Passwort wird abgelehnt');
+    $setHostSeen(11 * 60);
+    $joinPage = (new Browser($base))->request('GET', '/join.php?team=' . $teamId . '&token=' . $invite);
+    check(preg_match('/value="' . preg_quote($annaId, '/') . '"[^>]*disabled/', $joinPage['body']) === 0, 'Beitrittsformular: nach 11 Minuten ist der Gastgeber wählbar');
+    $annaNew = new Browser($base);
+    $r = $join($annaNew, ['player_choice' => $annaId, 'team_password' => 'falsch']);
+    check($r['status'] === 200 && $r['location'] === null, 'mit falschem Teampasswort auch dann nicht');
+    $r = $join($annaNew, ['player_choice' => $annaId]);
+    check($r['status'] === 302, 'Gastgeber vor 11 Minuten gesehen: Rejoin mit Teampasswort geht');
+    $r = $annaNew->request('GET', '/lobby.php?team=' . $teamId);
+    preg_match('/data-new-token="([^"]*)"/', $r['body'], $m);
+    $annaToken2 = $m[1] ?? '';
+    check($annaToken2 !== '' && $annaToken2 !== $annaToken, 'Gastgeber bekommt ein neues Token');
+    $r = (new Browser($base))->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $annaToken]);
+    check($r['status'] === 403, 'das alte Gastgeber-Token ist entwertet');
+    $r = $anna->request('GET', '/api/state.php?team_id=' . $teamId);
+    check($r['status'] === 403, 'die alte Gastgeber-Session ist entwertet');
+    $r = (new Browser($base))->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $annaToken2]);
+    $st = json_decode($r['body'], true);
+    $names = array_column($st['lobby']['notices'] ?? [], 'name');
+    check($r['status'] === 200 && in_array('Anna', $names, true), 'Ankündigung „Anna ist neu beigetreten“ steht in der Lobby');
+    check(($st['lobby']['players'][0]['is_host'] ?? false) === true, 'Anna ist weiterhin Gastgeber');
+    // being seen closes the seat again
+    $annaNew->request('GET', '/api/state.php?team_id=' . $teamId);
+    $r = $join(new Browser($base), ['player_choice' => $annaId]);
+    check($r['status'] === 200 && $r['location'] === null, 'sobald der Gastgeber wieder auftaucht, ist sein Platz wieder zu');
+
     echo "\nAlte Lobby ohne Token-Feld\n";
     $legacyTeam = '1111222233334444';
     file_put_contents($work . "/data/teams/$legacyTeam.json", json_encode([
@@ -221,10 +256,23 @@ try {
     $ignore = file_exists($root . '/.gitignore') ? file($root . '/.gitignore', FILE_IGNORE_NEW_LINES) : [];
     check(in_array('data/', $ignore, true) && in_array('config.local.php', $ignore, true), '.gitignore schließt data/ und config.local.php aus');
 
+
+    echo "\nSpielernamen sind Text\n";
+    $namesBrowser = new Browser($app['base']);
+    $joinT2 = fn(string $name) => $namesBrowser->request('POST', "/join.php?team=$t2&token=$inv2", ['team_id' => $t2, 'token' => $inv2,
+        'team_password' => 'geheim1', 'player_choice' => 'new', 'player_name' => $name]);
+    $joinT2("Ev\x00e\x07\u{202E}  x<b>");
+    $joinT2(str_repeat('ä', 100));
+    $joinT2("\x00\x01 \u{200B}");
+    $stored = array_column(json_decode(file_get_contents("$lobbyDir/$t2.json"), true)['players'], 'name');
+    check(in_array('Ev e x<b>', $stored, true), 'Steuer- und Formatzeichen (NUL, BEL, Richtungsumschalter) werden entfernt, Mehrfach-Leerzeichen zusammengefasst');
+    check(in_array(str_repeat('ä', 40), $stored, true), 'Namen sind auf 40 Zeichen begrenzt (nicht Bytes)');
+    check(count($stored) === 10, 'ein Name, der nur aus Steuerzeichen besteht, wird nicht angelegt');
+
     echo "\nGeheimhaltung\n";
-    $allTokens = [$annaToken, $phoneToken, $benToken, $wellFormedWrong];
+    $allTokens = [$annaToken, $annaToken2, $phoneToken, $benToken, $wellFormedWrong];
     $leak = false;
-    foreach ($allTokens as $t) {
+    foreach (array_filter($allTokens) as $t) {
         $leak = $leak || tree_contains($work . '/data', $t) || strpos((string)file_get_contents($log), $t) !== false;
     }
     check(!$leak, 'kein Klartext-Token in Datendateien oder Server-Log');

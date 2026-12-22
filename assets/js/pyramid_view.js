@@ -111,10 +111,6 @@ function pathLabel(path, empty = '—') {
     return path && path.length ? path.join(' / ') : empty;
 }
 
-function displayName(lobby, playerId) {
-    return (lobby?.players || []).find(p => p.player_id === playerId)?.name || 'Unbekannt';
-}
-
 function groupByLevel(pyramid) {
     const levels = [];
     const depth = pyramid.depth || 0;
@@ -227,7 +223,7 @@ function legendHtml(players = [], answersByPlayer = {}, highlightPlayerId = null
         const color = isTruth ? 'var(--accent)' : colorForPlayer(p.player_id);
         const choiceLabel = pathLabel(answersByPlayer[p.player_id] || []);
         const tag = isTruth ? ' (aktiv)' : '';
-        return `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><strong>${p.name}${tag}</strong><span class="muted">${choiceLabel}</span></div>`;
+        return `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><strong>${SafeText.nameSlot(p.player_id)}${tag}</strong><span class="muted">${choiceLabel}</span></div>`;
     }).join('')}</div>`;
 }
 
@@ -237,13 +233,13 @@ function roundScoresHtml(round, lobby) {
     if (!Object.keys(scores).length) {
         return '<p class="muted">Noch keine Punkte vergeben.</p>';
     }
-    const activeCard = `<div class="score-card truth"><div class="label">Aktive Person</div><strong>${displayName(lobby, round.active_player_id)}</strong><span class="muted">Keine Punkte</span></div>`;
+    const activeCard = `<div class="score-card truth"><div class="label">Aktive Person</div><strong>${SafeText.nameSlot(round.active_player_id)}</strong><span class="muted">Keine Punkte</span></div>`;
     const scoreCards = players
         .filter(p => p.player_id !== round.active_player_id)
         .map(p => {
             const score = scores[p.player_id] || { matches: 0, leaf: false, points: 0 };
             const detail = `${score.matches} Treffer${score.leaf ? ' · Blatt getroffen' : ''}`;
-            return `<div class="score-card"><div class="label">${p.name}</div><strong>${score.points} Punkte</strong><span class="muted">${detail}</span></div>`;
+            return `<div class="score-card"><div class="label">${SafeText.nameSlot(p.player_id)}</div><strong>${score.points} Punkte</strong><span class="muted">${detail}</span></div>`;
         });
     return `<div class="round-scores">${[activeCard, ...scoreCards].join('')}</div>`;
 }
@@ -328,14 +324,14 @@ function renderRoundPicker(list) {
         return;
     }
     const buttons = list.map(r => {
-        const activeName = displayName(lobbyState, r.active_player_id);
-        const subtitle = [roundStatusLabel(r), activeName ? `Aktiv: ${activeName}` : null].filter(Boolean).join(' · ');
+        const subtitle = [roundStatusLabel(r), r.active_player_id ? `Aktiv: ${SafeText.nameSlot(r.active_player_id)}` : null].filter(Boolean).join(' · ');
         return `<button class="round-btn ${r.key === selectedRoundKey ? 'active' : ''}" data-round="${r.key}">
             <strong>Runde ${Number(r.round_index ?? 0) + 1}</strong>
             <span>${subtitle}</span>
         </button>`;
     }).join('');
     roundPickerEl.innerHTML = `<h2>Runden</h2><p class="muted">Alle bisherigen Runden dieses Teams.</p><div class="round-list">${buttons}</div>`;
+    SafeText.fillNames(roundPickerEl, lobbyState?.players);
     roundPickerEl.querySelectorAll('.round-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             selectedRoundKey = btn.dataset.round;
@@ -356,12 +352,11 @@ function renderOverview(round, lobby) {
     const grid = buildPyramidGrid(pyramid);
     const answers = visibleAnswers(round);
     const players = lobby?.players || [];
-    const activeName = displayName(lobby, round.active_player_id);
     const statusLine = round.phase === 'ROUND_ACTIVE'
         ? 'Nur dein eigener Pfad wird angezeigt. Alle anderen erscheinen nach Abschluss.'
         : 'Alle Pfade werden angezeigt.';
     overviewEl.innerHTML = `<h2>Pyramide Runde ${round.round_index + 1}</h2>
-        <p class="muted">Aktive Person: <strong>${activeName}</strong></p>
+        <p class="muted">Aktive Person: <strong>${SafeText.nameSlot(round.active_player_id)}</strong></p>
         <p class="muted">${statusLine}</p>
         <div class="pyramid-visual">
             <div class="pyramid-grid">${grid}</div>
@@ -370,6 +365,7 @@ function renderOverview(round, lobby) {
         ${legendHtml(players, answers, round.active_player_id)}
         <h3>Rundenergebnis</h3>
         ${roundScoresHtml(round, lobby)}`;
+    SafeText.fillNames(overviewEl, players);
     requestAnimationFrame(() => {
         const visual = overviewEl.querySelector('.pyramid-visual');
         drawPathLines(visual, pyramid, answers, players, round.active_player_id);
@@ -427,6 +423,7 @@ function renderPathEditor(round, lobby) {
         }
     } else {
         editorEl.innerHTML = `<h2>Pfad-Legende</h2><p class="muted">Pfad der aktiven Person wird hervorgehoben.</p>${legendHtml(players, round.answers_by_player || {}, round.active_player_id)}`;
+        SafeText.fillNames(editorEl, players);
     }
 }
 

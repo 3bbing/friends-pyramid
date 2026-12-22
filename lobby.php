@@ -190,6 +190,7 @@ $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlenc
     </section>
 </div>
 <script src="assets/js/identity.js"></script>
+<script src="assets/js/text.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

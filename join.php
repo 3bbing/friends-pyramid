@@ -24,8 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $team = find_team_by_identifier($teamIdentifier);
         $teamId = $team['id'] ?? '';
     }
-    $name = trim($_POST['player_name'] ?? '');
-    $name = mb_substr($name, 0, 40);
+    $name = sanitize_player_name((string)($_POST['player_name'] ?? ''));
     $playerChoice = $_POST['player_choice'] ?? 'new';
     $password = $_POST['team_password'] ?? '';
     $tokenValid = $team && !empty($team['invite_token']) && $token === $team['invite_token'];
@@ -48,9 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!$existing) {
                     return ['error' => 'Spieler nicht gefunden.'];
                 }
-                // The host seat can only be taken over with the host's own token (return link).
-                if (!empty($existing[0]['is_host'])) {
-                    return ['error' => 'Der Gastgeber kann nur mit seinem Rückkehr-Link zurückkehren.'];
+                // A host who is still around can only come back with his own token (return link).
+                // After 10 minutes without a sign of life the team password is enough.
+                if (!rejoin_allowed($existing[0])) {
+                    return ['error' => 'Der Gastgeber ist noch aktiv und kann nur mit seinem Rückkehr-Link zurückkehren. Ist er länger als 10 Minuten nicht gesehen worden, geht es hier mit dem Teampasswort.'];
                 }
                 $playerId = $existing[0]['player_id'];
             } else {
@@ -68,6 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'name' => $name,
                     'joined_at' => date('c'),
                     'is_host' => empty($existingPlayers),
+                    'last_seen' => time(),
                 ];
             }
             if ($choiceIsExisting) {
@@ -100,8 +101,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $lobby = ($team && $tokenValid) ? load_lobby($teamId) : null;
 $existingPlayers = $lobby['players'] ?? [];
 foreach ($existingPlayers as $candidate) {
-    if (!empty($candidate['is_host']) && $playerChoice === $candidate['player_id']) {
-        $playerChoice = 'new'; // the host seat is not selectable here
+    if (!rejoin_allowed($candidate) && $playerChoice === $candidate['player_id']) {
+        $playerChoice = 'new'; // an active host's seat is not selectable here
     }
 }
 ?>
@@ -144,8 +145,8 @@ foreach ($existingPlayers as $candidate) {
                         </label>
                         <?php foreach ($existingPlayers as $existing): ?>
                             <label>
-                                <input type="radio" name="player_choice" value="<?= htmlspecialchars($existing['player_id']); ?>" <?= $playerChoice === $existing['player_id'] ? 'checked' : ''; ?><?= !empty($existing['is_host']) ? ' disabled' : ''; ?>>
-                                Ich bin <?= htmlspecialchars($existing['name']); ?><?= !empty($existing['is_host']) ? ' (Gastgeber: nur per Rückkehr-Link)' : ''; ?>
+                                <input type="radio" name="player_choice" value="<?= htmlspecialchars($existing['player_id']); ?>" <?= $playerChoice === $existing['player_id'] ? 'checked' : ''; ?><?= !rejoin_allowed($existing) ? ' disabled' : ''; ?>>
+                                Ich bin <?= htmlspecialchars($existing['name']); ?><?= !rejoin_allowed($existing) ? ' (Gastgeber ist aktiv: nur per Rückkehr-Link)' : ''; ?>
                             </label>
                         <?php endforeach; ?>
                     </fieldset>

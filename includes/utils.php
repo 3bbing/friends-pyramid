@@ -386,6 +386,10 @@ function ensure_session(): void
 // ---------------------------------------------------------------------------
 
 const PLAYER_TOKEN_MAX_PER_PLAYER = 5;
+// The host seat can be taken over with the team password only after the host has not been
+// seen for this long (see join.php). "Seen" = any authenticated API request, noted at most once a minute.
+const HOST_REJOIN_AFTER_SECONDS = 600;
+const LAST_SEEN_RESOLUTION_SECONDS = 60;
 
 function is_valid_team_id(string $teamId): bool
 {
@@ -473,12 +477,44 @@ function rejoin_player(array &$lobby, string $playerId): ?array
             $token = generate_player_token();
             $player['token_hashes'] = [hash_player_token($token)];
             $player['auth_epoch'] = player_epoch($player) + 1;
+            $player['last_seen'] = time();
             $lobby['notices'][] = ['type' => 'rejoin', 'player_id' => $playerId, 'name' => $player['name'] ?? '', 'at' => time()];
             $lobby['notices'] = array_slice($lobby['notices'], -20);
             return ['token' => $token, 'epoch' => $player['auth_epoch']];
         }
     }
     return null;
+}
+
+function player_recently_seen(array $player): bool
+{
+    return time() - (int)($player['last_seen'] ?? 0) < HOST_REJOIN_AFTER_SECONDS;
+}
+
+/** Whether "Ich bin <player>" with the team password is allowed: always, except for a host who is still around. */
+function rejoin_allowed(array $player): bool
+{
+    return empty($player['is_host']) || !player_recently_seen($player);
+}
+
+/** Notes that the player is around. A lobby write at most once per minute and player, not one per poll. */
+function touch_player_seen(string $teamId, array $player): void
+{
+    if (time() - (int)($player['last_seen'] ?? 0) < LAST_SEEN_RESOLUTION_SECONDS) {
+        return;
+    }
+    with_team_lock($teamId, function () use ($teamId, $player) {
+        $lobby = load_lobby($teamId);
+        foreach ($lobby['players'] as &$p) {
+            if (($p['player_id'] ?? null) === $player['player_id']) {
+                if (time() - (int)($p['last_seen'] ?? 0) >= LAST_SEEN_RESOLUTION_SECONDS) {
+                    $p['last_seen'] = time();
+                    save_lobby($lobby);
+                }
+                return;
+            }
+        }
+    });
 }
 
 /** Counts how often the player's earlier logins were revoked; a session is only valid for the epoch it was created in. */
@@ -491,7 +527,7 @@ function player_epoch(array $player): int
 function public_lobby(array $lobby): array
 {
     foreach ($lobby['players'] ?? [] as $i => $player) {
-        unset($lobby['players'][$i]['token_hashes']);
+        unset($lobby['players'][$i]['token_hashes'], $lobby['players'][$i]['last_seen']);
     }
     return $lobby;
 }
@@ -543,6 +579,7 @@ function require_player(string $teamId): array
         echo json_encode(['error' => 'Not joined']);
         exit;
     }
+    touch_player_seen($teamId, $player);
     return $player;
 }
 
@@ -682,6 +719,19 @@ function current_player_rotation(array $lobby): ?string
     }
     $index = $lobby['game_state']['round_index'] % count($players);
     return $players[$index]['player_id'];
+}
+
+/**
+ * Player names are plain text. Stored without control and format characters (including
+ * invisible direction overrides), single-spaced, at most 40 characters. The pages show them
+ * as text (textContent / htmlspecialchars); this limits what can be stored in the first place.
+ */
+function sanitize_player_name(string $name): string
+{
+    $name = mb_scrub($name, 'UTF-8');
+    $name = preg_replace('/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/u', ' ', $name) ?? '';
+    $name = preg_replace('/\s+/u', ' ', $name) ?? '';
+    return mb_substr(trim($name), 0, 40);
 }
 
 function sanitize_text(string $value, int $max): string

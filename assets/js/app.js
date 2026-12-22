@@ -211,11 +211,11 @@ function legendHtml(players = [], answersByPlayer = {}, highlightPlayerId = null
         const color = p.player_id === highlightPlayerId ? 'var(--accent)' : colorForPlayer(p.player_id);
         const choiceLabel = pathLabel(answersByPlayer[p.player_id] || []);
         const tag = p.player_id === highlightPlayerId ? ' (Wahrheit)' : '';
-        return `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><strong>${p.name}${tag}</strong><span class="muted">${choiceLabel}</span></div>`;
+        return `<div class="legend-item"><span class="legend-dot" style="background:${color}"></span><strong>${SafeText.nameSlot(p.player_id)}${tag}</strong><span class="muted">${choiceLabel}</span></div>`;
     }).join('')}</div>`;
 }
 
-function renderPyramidForm(pyramid, activePlayerName, existingPath = []) {
+function renderPyramidForm(pyramid, activePlayerId, existingPath = [], players = []) {
     const container = document.getElementById('pyramid-form');
     if (!pyramid) { container.innerHTML = '<p>Keine Pyramide geladen.</p>'; return; }
     const depth = pyramid.depth;
@@ -229,7 +229,7 @@ function renderPyramidForm(pyramid, activePlayerName, existingPath = []) {
     let path = submittedPath.length ? [...submittedPath] : [...currentPath];
 
     function render() {
-        const targetName = activePlayerName || 'die aktive Person';
+        const targetName = activePlayerId ? SafeText.nameSlot(activePlayerId) : 'die aktive Person';
         let html = `<p class="pill info answering-for">Du antwortest gerade für ${targetName}.</p>`;
         html += `<p class="muted">Tippe dich durch die Ebenen und denke an die Antwort der aktiven Person – und antworte so wie du denkst, dass ${targetName} antworten wird.</p>`;
         for (let level = 0; level < depth; level++) {
@@ -246,6 +246,7 @@ function renderPyramidForm(pyramid, activePlayerName, existingPath = []) {
         }
         const pathLabel = path.length ? `Aktueller Pfad: ${path.join(' / ')}` : 'Noch keine Auswahl';
         container.innerHTML = html + `<div class="status muted">${pathLabel}</div><button id="submit-path" class="primary full">Antworten abschicken</button>`;
+        SafeText.fillNames(container, players);
         if (!submittedPath.length) {
             container.querySelectorAll('.choice').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -282,7 +283,7 @@ function renderReveal(lobby) {
     const answers = state.answers_by_player || {};
     const grid = buildPyramidGrid(pyramid);
     let html = `<h2>Auflösung</h2>`;
-    html += `<p>Aktive Person: ${displayName(lobby, state.active_player_id)}</p>`;
+    html += `<p>Aktive Person: ${SafeText.nameSlot(state.active_player_id)}</p>`;
     html += `<p class="muted">Wahrheitspfad: ${pathLabel(truth, 'keine Angabe')} (${truth.length}/${depth})</p>`;
     html += `<div class="pyramid-visual"><div class="pyramid-grid">${grid}</div><svg class="pyramid-lines"></svg></div>`;
     html += legendHtml(players, answers, state.active_player_id);
@@ -300,14 +301,14 @@ function renderReveal(lobby) {
             const choice = path[level];
             const label = choice === 'L' ? card.optionA : choice === 'R' ? card.optionB : 'Offen';
             const same = choice === truthChoice;
-            html += `<div class="pill guess ${same ? 'match' : 'miss'}">${p.name}: ${label || '—'}</div>`;
+            html += `<div class="pill guess ${same ? 'match' : 'miss'}">${SafeText.nameSlot(p.player_id)}: ${label || '—'}</div>`;
         });
         html += '</div></div>';
     }
     html += '</div>';
     html += '<div class="scores">';
     Object.entries(state.scores || {}).forEach(([pid, score]) => {
-        html += `<div class="score-card"><div>${displayName(lobby, pid)}</div>`;
+        html += `<div class="score-card"><div>${SafeText.nameSlot(pid)}</div>`;
         const path = answers[pid] || [];
         html += `<div>Pfad: ${pathLabel(path)}</div>`;
         html += `<div>Übereinstimmungen: ${score.matches} / ${depth}</div>`;
@@ -316,6 +317,7 @@ function renderReveal(lobby) {
     });
     html += '</div>';
     wrap.innerHTML = html;
+    SafeText.fillNames(wrap, players);
     requestAnimationFrame(() => drawPathLines(wrap.querySelector('.pyramid-visual'), pyramid, answers, state.active_player_id));
 }
 
@@ -332,11 +334,8 @@ function renderScoreboard(lobby) {
     const rows = Object.entries(totals)
         .map(([pid, points]) => ({ pid, points }))
         .sort((a, b) => b.points - a.points);
-    wrap.innerHTML = rows.map(r => `<div class="score-row"><span>${displayName(lobby, r.pid)}</span><strong>${r.points} Punkte</strong></div>`).join('');
-}
-
-function displayName(lobby, playerId) {
-    return lobby.players.find(p => p.player_id === playerId)?.name || 'Unbekannt';
+    wrap.innerHTML = rows.map(r => `<div class="score-row"><span>${SafeText.nameSlot(r.pid)}</span><strong>${r.points} Punkte</strong></div>`).join('');
+    SafeText.fillNames(wrap, lobby.players);
 }
 
 function buildRoundHistory(lobby) {
@@ -388,11 +387,10 @@ function renderRoundHistory(lobby) {
     }
     const items = rounds.map(round => {
         const status = roundPhaseLabel(round);
-        const activeName = displayName(lobby, round.active_player_id);
         return `<div class="history-row ${round.phase === 'ROUND_ACTIVE' ? 'ongoing' : ''}">
             <div>
                 <strong>Runde ${round.round_index + 1}</strong>
-                <div class="muted">${status}${activeName ? ' · Aktiv: ' + activeName : ''}</div>
+                <div class="muted">${status}${round.active_player_id ? ' · Aktiv: ' + SafeText.nameSlot(round.active_player_id) : ''}</div>
             </div>
             <div class="actions">
                 <a class="button-link secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}&round=${round.round_index}">Ansehen</a>
@@ -400,6 +398,7 @@ function renderRoundHistory(lobby) {
         </div>`;
     }).join('');
     roundHistoryEl.innerHTML = `<p class="muted">${introParts.join(' ')}</p>${items}<p><a class="button-link secondary" href="pyramid.php?team=${encodeURIComponent(teamId)}">Gesamtpyramide öffnen</a></p>`;
+    SafeText.fillNames(roundHistoryEl, lobby.players);
 }
 
 function selectedPoolLabels(pools) {
@@ -445,7 +444,8 @@ function updateUi(lobby) {
     }
 
     const playerList = document.getElementById('players');
-    playerList.innerHTML = lobby.players.map(p => `<div class="pill ${p.is_host ? 'host' : ''}">${p.name}</div>`).join('');
+    playerList.innerHTML = lobby.players.map(p => `<div class="pill ${p.is_host ? 'host' : ''}">${SafeText.nameSlot(p.player_id)}</div>`).join('');
+    SafeText.fillNames(playerList, lobby.players);
 
     if (phase === 'ROUND_ACTIVE') {
         const meta = document.getElementById('round-meta');
@@ -453,10 +453,11 @@ function updateUi(lobby) {
         const startedAt = Number(lobby.game_state.started_at || 0);
         const remaining = timer ? Math.max(0, timer - (lastServerNow - startedAt)) : null;
         const timerLabel = timer ? `${remaining}s verbleibend` : 'Kein Timer aktiv';
-        const activeName = displayName(lobby, lobby.game_state.active_player_id);
-        meta.innerHTML = `<h2>Runde ${lobby.game_state.round_index + 1}</h2><p>Aktiv: ${activeName}</p><p class="muted">Alle tippen gleichzeitig, niemand sieht die anderen bis zur Auflösung.</p><p class="muted">Pools: ${selectedPoolLabels(lobby.game_state.selected_pools)}</p><p class="pill timer">${timerLabel}</p>`;
+        const activeId = lobby.game_state.active_player_id;
+        meta.innerHTML = `<h2>Runde ${lobby.game_state.round_index + 1}</h2><p>Aktiv: ${SafeText.nameSlot(activeId)}</p><p class="muted">Alle tippen gleichzeitig, niemand sieht die anderen bis zur Auflösung.</p><p class="muted">Pools: ${selectedPoolLabels(lobby.game_state.selected_pools)}</p><p class="pill timer">${timerLabel}</p>`;
+        SafeText.fillNames(meta, lobby.players);
         const existingPath = lobby.game_state.answers_by_player[playerId] || [];
-        renderPyramidForm(lobby.game_state.pyramid, activeName, existingPath);
+        renderPyramidForm(lobby.game_state.pyramid, activeId, existingPath, lobby.players);
         const finishedIds = Object.keys(lobby.game_state.finished || {});
         const waiting = lobby.players.filter(p => !finishedIds.includes(p.player_id)).map(p => p.name);
         const finished = finishedIds.length;
