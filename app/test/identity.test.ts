@@ -52,3 +52,12 @@ test('nach Abbruch wird mit wachsendem Abstand unbegrenzt neu verbunden', () => 
   connection.stop();
   vi.useRealTimers();
 });
+
+test('native App findet nach Neustart die letzte Partie wieder', async () => {
+  const { saveIdentity, readLastGameId } = await import('../src/net/identity');
+  const values = new Map<string, string>();
+  const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+  saveIdentity(gameId, token, storage);
+  expect(readLastGameId(storage)).toBe(gameId);
+  expect(readIdentity(gameId, '', storage)).toBe(token);
+});

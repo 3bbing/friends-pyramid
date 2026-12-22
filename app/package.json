@@ -11,12 +11,15 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -24,7 +27,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^29.1.1",
     "oxlint": "^1.98.0",
-    "typescript": "~7.1.2",
+    "typescript": "~5.9.3",
     "vite": "^8.4.5",
     "vitest": "^4.1.6"
   }

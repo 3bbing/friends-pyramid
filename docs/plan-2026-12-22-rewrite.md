@@ -222,9 +222,9 @@ Sorgfalt.
 **Dateien:** neu `app/capacitor.config.ts`, `app/android/` (von Capacitor erzeugt)
 
 - [ ] **Schritt 1:** Auf dem Mac: Android Studio installieren (bringt SDK und `adb` mit).
-- [ ] **Schritt 2:** `npm i @capacitor/core @capacitor/cli`, `npx cap init`,
+- [x] **Schritt 2:** `npm i @capacitor/core @capacitor/cli`, `npx cap init`,
       `npx cap add android`.
-- [ ] **Schritt 3:** `server`-Adresse konfigurieren. **Die App zeigt nicht die Website in
+- [x] **Schritt 3:** `server`-Adresse konfigurieren. **Die App zeigt nicht die Website in
       einem Fenster an** — sie enthält den gebauten Client und spricht über HTTPS mit dem
       Server. Das ist der Unterschied, der sie auch bei schlechtem Netz brauchbar macht.
 - [ ] **Schritt 4:** `npx cap run android` auf dem angeschlossenen Pixel.
@@ -232,6 +232,8 @@ Sorgfalt.
       später keine Aktualisierung derselben App ausliefern.
 - [ ] **Schritt 6:** APK auf einem zweiten Gerät installieren und eine ganze Partie spielen.
 - [ ] **Schritt 7:** Commit (ohne Schlüssel und ohne APK im Repository).
+
+Zusatz dieses Laufs: Debug-APK mit `./gradlew assembleDebug` gebaut. Keine Installation auf einem Gerät, keine Release-APK.
 
 ## Aufgabe 12: Hosting
 

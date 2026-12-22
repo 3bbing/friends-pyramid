@@ -30,6 +30,16 @@ npm test
 
 Der Befehl prüft beide Arbeitsbereiche. Die Fragenpools liegen unter `questions/*.json` und werden beim Serverstart eingelesen. Neue Dateien brauchen keinen Client-Build.
 
-## Android
+## Android-Debug-APK
 
-Der Android-Build wird in Aufgabe 11 eingerichtet. Es wird kein Signierschlüssel ins Repository gelegt.
+Die Android-Hülle enthält den gebauten Client. Für einen LAN-Test muss die Serveradresse beim Build gesetzt werden. Ersetze die IP durch die aktuelle LAN-IP des Macs.
+
+```sh
+VITE_API_BASE_URL=http://192.168.0.167:3000 npm run build -w app
+cd app
+VITE_API_BASE_URL=http://192.168.0.167:3000 npx cap sync android
+cd android
+ANDROID_HOME="$HOME/Library/Android/sdk" ./gradlew assembleDebug
+```
+
+Für Gradle ist JDK 21 oder neuer nötig. Die Debug-APK liegt unter `app/android/app/build/outputs/apk/debug/app-debug.apk`. Das Android-Debug-Manifest erlaubt HTTP zum LAN-Server. Mit einer HTTPS-Serveradresse wird diese Ausnahme in der Capacitor-Konfiguration nicht aktiviert. Der Client wird lokal aus dem APK geladen; `server.url` ist nicht gesetzt. Es wurde keine Release-APK erstellt und kein Release-Signierschlüssel eingerichtet.

@@ -10,18 +10,29 @@ export function readIdentity(gameId: string, hash: string, storage?: StorageLike
   const fromUrl = new URLSearchParams(hash.replace(/^#/, '')).get('token');
   const local = availableStorage(storage);
   if (fromUrl) {
-    try { local?.setItem(key(gameId), fromUrl); } catch { /* URL-Token reicht aus */ }
+    saveIdentity(gameId, fromUrl, local);
     return fromUrl;
   }
   try { return local?.getItem(key(gameId)) || null; } catch { return null; }
 }
 
 export function saveIdentity(gameId: string, token: string, storage?: StorageLike): void {
-  try { availableStorage(storage)?.setItem(key(gameId), token); } catch { /* Rückkehr-Link bleibt nutzbar */ }
+  try {
+    const local = availableStorage(storage);
+    local?.setItem(key(gameId), token);
+    local?.setItem('friends-pyramid:last-game', gameId);
+  } catch { /* Rückkehr-Link bleibt nutzbar */ }
 }
 
 export function returnLink(origin: string, gameId: string, token: string): string {
   const url = new URL(`/game/${encodeURIComponent(gameId)}`, origin);
   url.hash = new URLSearchParams({ token }).toString();
   return url.toString();
+}
+
+export function readLastGameId(storage?: StorageLike): string | null {
+  try {
+    const id = availableStorage(storage)?.getItem('friends-pyramid:last-game');
+    return id && /^[0-9a-f-]{36}$/.test(id) ? id : null;
+  } catch { return null; }
 }

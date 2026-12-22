@@ -1,14 +1,16 @@
+import { Capacitor } from '@capacitor/core';
 import { useEffect, useRef, useState } from 'react';
 import type { Intent, PublicState } from '../../shared/protocol';
 import { apiBaseUrl, createGame, getPools, joinGame, type Credentials, type CreateInput, type PoolInfo } from './net/api';
 import { connectGame } from './net/connection';
-import { readIdentity, returnLink, saveIdentity } from './net/identity';
+import { readIdentity, readLastGameId, returnLink, saveIdentity } from './net/identity';
 import { CreateLobby, Lobby } from './screens/Lobby';
 import { Join } from './screens/Join';
 import { Game } from './screens/Game';
 import './App.css';
 
-const initialGameId = /^\/game\/([0-9a-f-]{36})$/.exec(window.location.pathname)?.[1] ?? null;
+const initialGameId = /^\/game\/([0-9a-f-]{36})$/.exec(window.location.pathname)?.[1]
+  ?? (Capacitor.isNativePlatform() ? readLastGameId() : null);
 
 export default function App() {
   const [gameId, setGameId] = useState<string | null>(initialGameId);
