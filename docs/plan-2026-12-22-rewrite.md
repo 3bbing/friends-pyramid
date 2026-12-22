@@ -153,18 +153,17 @@ vorhandene `questions/*.json` übernehmen.
 
 Die Pools liegen schon im Repository und werden unverändert weiterverwendet:
 `questions.json` (Standard), `spicy.json`, `university.json`, `couples.json`, dazu die neuen
-`juicy.json`, `beziehung.json`, `alltag.json`, `kindheit.json`, `jugend.json`,
-`essen_reisen.json`, `arbeit_geld.json`. Format je Eintrag:
+später eventuell weitere `*.json`-Dateien. Aktuell existieren nur die vier oben genannten Dateien. Format je Eintrag:
 `{"question": "...", "optionA": "...", "optionB": "..."}`.
 
-- [ ] **Schritt 1:** Tests schreiben: (a) jede Datei im Verzeichnis lädt und hat die drei
+- [x] **Schritt 1:** Tests schreiben: (a) jede Datei im Verzeichnis lädt und hat die drei
       Felder; (b) **ein Pool mit weniger Karten als `d(d+1)/2` wird beim Anlegen mit einer
       benannten Fehlermeldung abgewiesen, nicht stillschweigend gekürzt** (Prüfschwerpunkt 4);
       (c) die gezogenen Karten sind gemischt und ohne Wiederholung.
-- [ ] **Schritt 2:** Fehlschlag sehen.
-- [ ] **Schritt 3:** Umsetzen. Pools beim Start einlesen, Auswahl beim Anlegen der Partie.
-- [ ] **Schritt 4:** Tests grün.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 2:** Fehlschlag sehen.
+- [x] **Schritt 3:** Umsetzen. Pools beim Start einlesen, Auswahl beim Anlegen der Partie.
+- [x] **Schritt 4:** Tests grün.
+- [x] **Schritt 5:** Commit.
 
 ## Aufgabe 7: Client — Verbindung, Token, Wiederkehr
 
