@@ -173,16 +173,16 @@ Test `app/test/identity.test.ts`
 **Das ist die Aufgabe, an der das alte Spiel gescheitert ist.** Sie verdient die meiste
 Sorgfalt.
 
-- [ ] **Schritt 1:** Tests schreiben: (a) Token aus der URL wird gelesen und in den lokalen
+- [x] **Schritt 1:** Tests schreiben: (a) Token aus der URL wird gelesen und in den lokalen
       Speicher übernommen; (b) fehlt es in der URL, kommt es aus dem lokalen Speicher;
       (c) ist der lokale Speicher nicht verfügbar (privates Fenster), funktioniert das Spiel
       über die URL weiter; (d) nach einem Verbindungsabbruch wird mit wachsendem Abstand neu
       verbunden, und zwar unbegrenzt oft.
-- [ ] **Schritt 2:** Fehlschlag sehen.
-- [ ] **Schritt 3:** Umsetzen. Jeder Zugriff auf den lokalen Speicher in `try/catch` — er
+- [x] **Schritt 2:** Fehlschlag sehen.
+- [x] **Schritt 3:** Umsetzen. Jeder Zugriff auf den lokalen Speicher in `try/catch` — er
       kann werfen oder leer zurückkommen, und das Spiel muss trotzdem laufen.
-- [ ] **Schritt 4:** Tests grün.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 4:** Tests grün.
+- [x] **Schritt 5:** Commit.
 
 ## Aufgabe 8: Client — Lobby
 
