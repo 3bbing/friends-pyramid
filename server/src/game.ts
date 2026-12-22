@@ -77,13 +77,23 @@ export class GameEngine {
     for (const row of rows) this.scheduleTimer(row.id, row.reveal_at);
   }
 
-  hostDisconnected(gameId: string, playerId: string) {
+  hostDisconnected(gameId: string, playerId: string, onlinePlayerIds: ReadonlySet<string>) {
     const state = loadGameState(this.db, gameId);
     if (!state || state.hostPlayerId !== playerId) return;
-    const successor = state.players.find(player => player.id !== playerId);
+    const successor = state.players.find(player => player.id !== playerId && onlinePlayerIds.has(player.id));
     if (!successor) return;
     this.db.prepare('UPDATE games SET host_player_id = ? WHERE id = ? AND host_player_id = ?')
       .run(successor.id, gameId, playerId);
+    this.broadcast(gameId);
+  }
+
+  reconcileHost(gameId: string, onlinePlayerIds: ReadonlySet<string>) {
+    const state = loadGameState(this.db, gameId);
+    if (!state || (state.hostPlayerId && onlinePlayerIds.has(state.hostPlayerId))) return;
+    const successor = state.players.find(player => onlinePlayerIds.has(player.id));
+    if (!successor) return;
+    this.db.prepare('UPDATE games SET host_player_id = ? WHERE id = ? AND host_player_id = ?')
+      .run(successor.id, gameId, state.hostPlayerId);
     this.broadcast(gameId);
   }
 

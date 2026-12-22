@@ -59,13 +59,13 @@ test('Timer deckt auch ohne Gastgeberverbindung selbst auf', () => {
   vi.useFakeTimers();
   db.prepare('UPDATE games SET timer_seconds = 60 WHERE id = ?').run(gameId);
   engine.handleIntent(gameId, hostId, { action: 'start' });
-  engine.hostDisconnected(gameId, hostId);
+  engine.hostDisconnected(gameId, hostId, new Set([guestId]));
   vi.advanceTimersByTime(60_000);
   expect(state().phase).toBe('ROUND_REVEAL');
 });
 
 test('ohne Timer übernimmt ein anderer Spieler, wenn der Gastgeber weg ist', () => {
-  engine.hostDisconnected(gameId, hostId);
+  engine.hostDisconnected(gameId, hostId, new Set([guestId]));
   expect(state().hostPlayerId).toBe(guestId);
   engine.handleIntent(gameId, guestId, { action: 'start' });
   expect(state().phase).toBe('ROUND_ACTIVE');

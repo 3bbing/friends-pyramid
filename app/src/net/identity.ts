@@ -36,3 +36,8 @@ export function readLastGameId(storage?: StorageLike): string | null {
     return id && /^[0-9a-f-]{36}$/.test(id) ? id : null;
   } catch { return null; }
 }
+
+export function clearLastGameId(storage?: StorageLike): void {
+  try { availableStorage(storage)?.setItem('friends-pyramid:last-game', ''); }
+  catch { /* Der Rückkehr-Link bleibt nutzbar. */ }
+}

@@ -48,3 +48,10 @@ test('nach dem Aufdecken sieht jeder, wer was gewählt hat', () => {
   expect(screen.getByText('Tobi: Bier')).toBeTruthy();
   expect(screen.getByText('Anna: Wein')).toBeTruthy();
 });
+
+test('nach Spielende kann eine neue Partie begonnen werden', () => {
+  const onNewGame = vi.fn();
+  render(<Game state={state('GAME_FINISHED')} selfId={hostId} onAnswer={vi.fn()} onNewGame={onNewGame} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Neue Partie' }));
+  expect(onNewGame).toHaveBeenCalledOnce();
+});

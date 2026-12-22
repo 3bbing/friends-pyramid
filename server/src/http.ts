@@ -33,16 +33,16 @@ export function createHttpServer(db: Database.Database, options: HttpOptions = {
       response.end();
       return;
     }
-    const path = new URL(request.url ?? '/', 'http://localhost').pathname;
-    if (request.method === 'GET' && path === '/api/pools') {
-      send(response, 200, { pools: [...pools].map(([id, questions]) => ({ id, label: id === 'standard' ? 'Standard' : id[0].toUpperCase() + id.slice(1), count: questions.length })) });
-      return;
-    }
-    if (request.method === 'GET' && path === '/api/health') {
-      send(response, 200, { ok: true });
-      return;
-    }
     try {
+      const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      if (request.method === 'GET' && path === '/api/pools') {
+        send(response, 200, { pools: [...pools].map(([id, questions]) => ({ id, label: id === 'standard' ? 'Standard' : id[0].toUpperCase() + id.slice(1), count: questions.length })) });
+        return;
+      }
+      if (request.method === 'GET' && path === '/api/health') {
+        send(response, 200, { ok: true });
+        return;
+      }
       if (request.method === 'POST' && path === '/api/games') {
         const body = await readJson(request);
         if (!validName(body.name) || typeof body.pool !== 'string' || !Number.isInteger(body.depth)

@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import type { Choice, PublicState } from '../../../shared/protocol';
 import { Pyramid } from '../components/Pyramid';
 
-export function Game({ state, selfId, onAnswer, onForceReveal, onNextRound }: {
+export function Game({ state, selfId, onAnswer, onForceReveal, onNextRound, onNewGame }: {
   state: PublicState; selfId: string; onAnswer: (cardId: string, choice: Choice) => void;
-  onForceReveal?: () => void; onNextRound?: () => void;
+  onForceReveal?: () => void; onNextRound?: () => void; onNewGame?: () => void;
 }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -22,7 +22,8 @@ export function Game({ state, selfId, onAnswer, onForceReveal, onNextRound }: {
     <p className="eyebrow">{state.phase === 'GAME_FINISHED' ? 'Geschafft' : `Karte ${state.roundIndex + 1} von ${state.cards.length}`}</p>
     <Pyramid state={state} />
     {state.phase === 'ROUND_ACTIVE' && state.revealAt && <p className="timer" role="timer">{Math.max(0, Math.ceil((state.revealAt - now) / 1_000))} Sekunden</p>}
-    {state.phase === 'GAME_FINISHED' ? <><h1>Die Pyramide ist fertig</h1><p className="lead">Danke fürs Mitspielen.</p></> : <>
+    {state.phase === 'GAME_FINISHED' ? <><h1>Die Pyramide ist fertig</h1><p className="lead">Danke fürs Mitspielen.</p>
+      {onNewGame && <button className="primary" type="button" onClick={onNewGame}>Neue Partie</button>}</> : <>
       <h1 className="question">{card?.question ?? 'Frage wird geladen'}</h1>
       {state.phase === 'ROUND_ACTIVE' ? <>
         {answered ? <p className="answer-wait">Du hast geantwortet. Warte auf die anderen.</p>

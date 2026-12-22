@@ -61,3 +61,17 @@ export function Lobby({ state, selfId, inviteLink, onStart }: {
       : <p className="hint">Der Gastgeber startet gleich das Spiel.</p>}
   </section>;
 }
+
+export function RecoveryLink({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try { await navigator.clipboard.writeText(url); setCopied(true); }
+    catch { setCopied(false); }
+  }
+  return <section className="panel recovery-panel">
+    <h2>Dein Rückkehr-Link</h2>
+    <p>Mit diesem Link kannst Du auf einem anderen Gerät als derselbe Spieler weitermachen. Teile diesen Link nicht mit anderen.</p>
+    <label>Dein persönlicher Rückkehr-Link<input readOnly value={url} onFocus={event => event.currentTarget.select()} /></label>
+    <button className="secondary" type="button" onClick={copy}>{copied ? 'Link kopiert' : 'Rückkehr-Link kopieren'}</button>
+  </section>;
+}

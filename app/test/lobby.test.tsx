@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { CreateLobby, Lobby } from '../src/screens/Lobby';
+import { CreateLobby, Lobby, RecoveryLink } from '../src/screens/Lobby';
 import { Join } from '../src/screens/Join';
 import type { PublicState } from '../../shared/protocol';
 afterEach(cleanup);
@@ -40,4 +40,11 @@ test('Lobby zeigt Einladungslink, QR-Code und aktualisierte Spielerliste', () =>
   expect(screen.getByText('Tobi')).toBeTruthy();
   rerender(<Lobby state={{ ...state, players: [...state.players, { id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', name: 'Anna', joinedAt: 2 }] }} selfId={state.hostPlayerId!} inviteLink={inviteLink} onStart={vi.fn()} />);
   expect(screen.getByText('Anna')).toBeTruthy();
+});
+
+test('persönlicher Rückkehr-Link ist vom Einladungslink getrennt und nutzt die Serveradresse', () => {
+  const personal = 'http://192.168.0.1:3000/game/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa#token=geheim';
+  render(<RecoveryLink url={personal} />);
+  expect(screen.getByLabelText('Dein persönlicher Rückkehr-Link')).toHaveProperty('value', personal);
+  expect(screen.getByText(/Teile diesen Link nicht mit anderen/)).toBeTruthy();
 });

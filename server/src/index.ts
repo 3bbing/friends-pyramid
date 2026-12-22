@@ -15,7 +15,8 @@ const staticDir = fileURLToPath(new URL('../../app/dist/', import.meta.url));
 const server = createHttpServer(db, { staticDir, onGameChange: gameId => broadcast(gameId) });
 const bridge = attachWebSocket(server, db,
   (gameId, playerId, intent) => engine.handleIntent(gameId, playerId, intent),
-  (gameId, playerId) => engine.hostDisconnected(gameId, playerId));
+  (gameId, playerId, online) => engine.hostDisconnected(gameId, playerId, online),
+  (gameId, online) => engine.reconcileHost(gameId, online));
 broadcast = bridge.broadcast;
 engine.resumeTimers();
 const port = Number(process.env.PORT ?? 3000);

@@ -24,9 +24,33 @@ export function projectState(state: GameState): PublicState {
 
 type Client = { socket: WebSocket; gameId: string; playerId: string };
 export function attachWebSocket(server: Server, db: Database.Database, onIntent?: (gameId: string, playerId: string, intent: Intent) => void,
-  onDisconnect?: (gameId: string, playerId: string) => void) {
-  const wss = new WebSocketServer({ server, path: '/ws' });
+  onDisconnect?: (gameId: string, playerId: string, onlinePlayerIds: ReadonlySet<string>) => void,
+  onConnect?: (gameId: string, onlinePlayerIds: ReadonlySet<string>) => void,
+  options: { heartbeatIntervalMs?: number; hostGraceMs?: number } = {}) {
+  const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 16_384 });
   const clients = new Set<Client>();
+  const alive = new WeakMap<WebSocket, boolean>();
+  const graceTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  const disconnectTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  const presenceKey = (gameId: string, playerId: string) => `${gameId}/${playerId}`;
+  const onlinePlayers = (gameId: string) => new Set([...clients].filter(client => client.gameId === gameId).map(client => client.playerId));
+  const heartbeat = setInterval(() => {
+    for (const socket of wss.clients) {
+      if (socket.readyState !== WebSocket.OPEN) continue;
+      if (!alive.get(socket)) { socket.terminate(); continue; }
+      alive.set(socket, false);
+      socket.ping();
+      if ([...clients].some(client => client.socket === socket)) socket.send('{"type":"heartbeat"}');
+    }
+  }, options.heartbeatIntervalMs ?? 15_000);
+  heartbeat.unref();
+  wss.on('close', () => {
+    clearInterval(heartbeat);
+    for (const timer of graceTimers.values()) clearTimeout(timer);
+    graceTimers.clear();
+    for (const timer of disconnectTimers.values()) clearTimeout(timer);
+    disconnectTimers.clear();
+  });
   const sendState = (client: Client) => {
     const state = loadGameState(db, client.gameId);
     if (state && client.socket.readyState === WebSocket.OPEN) {
@@ -38,6 +62,9 @@ export function attachWebSocket(server: Server, db: Database.Database, onIntent?
   };
   wss.on('connection', socket => {
     let client: Client | null = null;
+    alive.set(socket, true);
+    socket.on('pong', () => { alive.set(socket, true); });
+    socket.on('error', () => socket.terminate());
     socket.on('message', raw => {
       let input: unknown;
       try { input = JSON.parse(raw.toString()); } catch { socket.close(1008); return; }
@@ -49,7 +76,19 @@ export function attachWebSocket(server: Server, db: Database.Database, onIntent?
         if (!playerId) { socket.close(1008); return; }
         client = { socket, gameId: parsed.data.gameId, playerId };
         clients.add(client);
+        const key = presenceKey(client.gameId, client.playerId);
+        const pendingDeparture = disconnectTimers.get(key);
+        if (pendingDeparture) clearTimeout(pendingDeparture);
+        disconnectTimers.delete(key);
         sendState(client);
+        // Eine kurze Frist schützt den ursprünglichen Gastgeber beim ersten Verbindungsaufbau.
+        const old = graceTimers.get(client.gameId);
+        if (old) clearTimeout(old);
+        const joinedGameId = client.gameId;
+        graceTimers.set(joinedGameId, setTimeout(() => {
+          graceTimers.delete(joinedGameId);
+          onConnect?.(joinedGameId, onlinePlayers(joinedGameId));
+        }, options.hostGraceMs ?? 3_000));
         return;
       }
       if (parsed.data.type !== 'intent') { socket.close(1008); return; }
@@ -62,8 +101,15 @@ export function attachWebSocket(server: Server, db: Database.Database, onIntent?
       if (!client) return;
       clients.delete(client);
       const departed = client;
-      if (![...clients].some(other => other.gameId === departed.gameId && other.playerId === departed.playerId)) {
-        onDisconnect?.(departed.gameId, departed.playerId);
+      const online = onlinePlayers(departed.gameId);
+      if (!online.has(departed.playerId)) {
+        // Ein kurzer Netzwechsel soll die Gastgeberrolle nicht sofort übertragen.
+        const key = presenceKey(departed.gameId, departed.playerId);
+        disconnectTimers.set(key, setTimeout(() => {
+          disconnectTimers.delete(key);
+          const currentOnline = onlinePlayers(departed.gameId);
+          if (!currentOnline.has(departed.playerId)) onDisconnect?.(departed.gameId, departed.playerId, currentOnline);
+        }, options.hostGraceMs ?? 3_000));
       }
     });
   });

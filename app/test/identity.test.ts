@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { readIdentity, returnLink } from '../src/net/identity';
+import { clearLastGameId, readIdentity, readLastGameId, returnLink } from '../src/net/identity';
 import { connectGame, nextReconnectDelay } from '../src/net/connection';
 
 const gameId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -60,4 +60,41 @@ test('native App findet nach Neustart die letzte Partie wieder', async () => {
   saveIdentity(gameId, token, storage);
   expect(readLastGameId(storage)).toBe(gameId);
   expect(readIdentity(gameId, '', storage)).toBe(token);
+});
+
+test('neue Partie löscht nur den letzten Verweis, nicht das alte Token', () => {
+  const values = new Map<string, string>();
+  const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+  storage.setItem(`friends-pyramid:${gameId}`, token);
+  storage.setItem('friends-pyramid:last-game', gameId);
+  clearLastGameId(storage);
+  expect(readLastGameId(storage)).toBeNull();
+  expect(readIdentity(gameId, '', storage)).toBe(token);
+});
+
+test('ohne Nachrichten wird eine scheinbar offene Verbindung neu aufgebaut', () => {
+  vi.useFakeTimers();
+  const sockets: { readyState: number; onopen: (() => void) | null; onclose: (() => void) | null;
+    onmessage: ((event: { data: string }) => void) | null; send: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn> }[] = [];
+  const connection = connectGame({ gameId, token, baseUrl: 'http://localhost:3000', onState: vi.fn(),
+    socketFactory: () => { const socket = { readyState: 1, onopen: null, onclose: null, onmessage: null,
+      send: vi.fn(), close: vi.fn() }; sockets.push(socket); return socket; } });
+  sockets[0].onopen?.();
+  vi.advanceTimersByTime(46_000);
+  expect(sockets[0].close).toHaveBeenCalled();
+  expect(sockets).toHaveLength(2);
+  connection.stop(); vi.useRealTimers();
+});
+
+test('bei Rückkehr in den Vordergrund wird die Verbindung geprüft', () => {
+  const resumeTarget = new EventTarget();
+  const sockets: { readyState: number; onopen: (() => void) | null; onclose: (() => void) | null;
+    onmessage: ((event: { data: string }) => void) | null; send: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn> }[] = [];
+  const connection = connectGame({ gameId, token, baseUrl: 'http://localhost:3000', onState: vi.fn(), resumeTarget,
+    socketFactory: () => { const socket = { readyState: 1, onopen: null, onclose: null, onmessage: null,
+      send: vi.fn(), close: vi.fn() }; sockets.push(socket); return socket; } });
+  resumeTarget.dispatchEvent(new Event('resume'));
+  expect(sockets[0].close).toHaveBeenCalled();
+  expect(sockets).toHaveLength(2);
+  connection.stop();
 });

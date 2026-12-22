@@ -29,6 +29,7 @@ export const PublicStateSchema = z.object({
 export const ServerMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('state'), selfId: z.uuid(), state: PublicStateSchema }),
   z.object({ type: z.literal('error'), message: z.string() }),
+  z.object({ type: z.literal('heartbeat') }),
 ]);
 export type Intent = z.infer<typeof IntentSchema>;
 export type PublicState = z.infer<typeof PublicStateSchema>;

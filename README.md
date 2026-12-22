@@ -1,6 +1,6 @@
 # Friends Pyramid
 
-Friends Pyramid ist ein Partyspiel für mehrere Handys. Der neue React-Client läuft im Browser und später in einer Android-Hülle. Der Node-Server hält Partien in SQLite und verteilt Änderungen per WebSocket. Die alte PHP-Fassung bleibt vorerst im Repository.
+Friends Pyramid ist ein Partyspiel für mehrere Handys. Der React-Client läuft im Browser und in einer Android-Hülle. Der Node-Server hält Partien in SQLite und verteilt Änderungen per WebSocket. Die alte PHP-Fassung bleibt vorerst im Repository.
 
 ## Entwicklung
 
@@ -21,6 +21,8 @@ npm run start -w server
 ```
 
 Danach `http://<LAN-IP-des-Macs>:3000` auf dem Handy öffnen. Der Server liefert den gebauten Client, die API und WebSocket über denselben Port aus. Die IP des Macs lässt sich auf macOS mit `ifconfig en0` prüfen. `PORT` setzt den Server-Port, `DB_PATH` den Pfad zur SQLite-Datei. Standard ist `server/data/games.sqlite`. Die Datenbank liegt nicht im Webverzeichnis. Für Gäste außerhalb des LAN ist später HTTPS-Hosting nötig.
+
+Im Spiel gibt es einen Einladungslink für Gäste und einen persönlichen Rückkehr-Link mit dem Spieler-Token. Der persönliche Link stellt denselben Spieler auch auf einem anderen Gerät wieder her. Gib ihn nicht an andere weiter.
 
 ## Tests
 
