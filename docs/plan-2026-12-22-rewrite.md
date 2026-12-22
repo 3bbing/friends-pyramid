@@ -83,13 +83,13 @@ Tabellen: `games` (Id, Pool, Tiefe, Timer, Phase, Rundenindex, Gastgeber, erstel
 `cards` (Id, Spiel, Position, Frage, Option A, Option B),
 `answers` (Spiel, Karte, Spieler, Wahl) mit eindeutigem Schlüssel über die ersten drei.
 
-- [ ] **Schritt 1:** Test schreiben: Ein Spiel anlegen, zwei Spieler hinzufügen, eine Antwort
+- [x] **Schritt 1:** Test schreiben: Ein Spiel anlegen, zwei Spieler hinzufügen, eine Antwort
       zweimal für denselben Spieler und dieselbe Karte speichern — die zweite ersetzt die
       erste, es entstehen keine zwei Zeilen.
-- [ ] **Schritt 2:** Test laufen lassen, Fehlschlag sehen.
-- [ ] **Schritt 3:** Schema und Zugriffsschicht schreiben. SQLite im WAL-Modus.
-- [ ] **Schritt 4:** Tests grün.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 2:** Test laufen lassen, Fehlschlag sehen.
+- [x] **Schritt 3:** Schema und Zugriffsschicht schreiben. SQLite im WAL-Modus.
+- [x] **Schritt 4:** Tests grün.
+- [x] **Schritt 5:** Commit.
 
 **Liefert:** `openDb(path)`, `createGame(...)`, `addPlayer(...)`, `setAnswer(...)`,
 `loadGameState(gameId)`.
