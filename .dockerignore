@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+.git
+app/android
+server/data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.php
+api
+includes
+assets

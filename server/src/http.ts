@@ -7,6 +7,8 @@ import { drawCards, loadPools, NotEnoughQuestionsError, type Pools } from './que
 import { authenticate, generateToken, hashToken } from './identity';
 import { projectState } from './ws';
 
+const poolLabel = (id: string) => id.split('_').map(part => part[0].toUpperCase() + part.slice(1)).join(' & ');
+
 export type HttpOptions = { onGameChange?: (gameId: string) => void; pools?: Pools; staticDir?: string };
 const invalidIdentity = { error: 'Zugang ungültig' };
 function send(response: ServerResponse, status: number, body: unknown) {
@@ -36,7 +38,7 @@ export function createHttpServer(db: Database.Database, options: HttpOptions = {
     try {
       const path = new URL(request.url ?? '/', 'http://localhost').pathname;
       if (request.method === 'GET' && path === '/api/pools') {
-        send(response, 200, { pools: [...pools].map(([id, questions]) => ({ id, label: id === 'standard' ? 'Standard' : id[0].toUpperCase() + id.slice(1), count: questions.length })) });
+        send(response, 200, { pools: [...pools].map(([id, questions]) => ({ id, label: poolLabel(id), count: questions.length })) });
         return;
       }
       if (request.method === 'GET' && path === '/api/health') {

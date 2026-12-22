@@ -1,0 +1,8 @@
+pyramid.duogo.de {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8750
+}
