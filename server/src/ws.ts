@@ -23,7 +23,8 @@ export function projectState(state: GameState): PublicState {
 }
 
 type Client = { socket: WebSocket; gameId: string; playerId: string };
-export function attachWebSocket(server: Server, db: Database.Database, onIntent?: (gameId: string, playerId: string, intent: Intent) => void) {
+export function attachWebSocket(server: Server, db: Database.Database, onIntent?: (gameId: string, playerId: string, intent: Intent) => void,
+  onDisconnect?: (gameId: string, playerId: string) => void) {
   const wss = new WebSocketServer({ server, path: '/ws' });
   const clients = new Set<Client>();
   const sendState = (client: Client) => {
@@ -57,7 +58,14 @@ export function attachWebSocket(server: Server, db: Database.Database, onIntent?
         socket.send(JSON.stringify({ type: 'error', message: error instanceof Error ? error.message : 'Aktion fehlgeschlagen' }));
       }
     });
-    socket.on('close', () => { if (client) clients.delete(client); });
+    socket.on('close', () => {
+      if (!client) return;
+      clients.delete(client);
+      const departed = client;
+      if (![...clients].some(other => other.gameId === departed.gameId && other.playerId === departed.playerId)) {
+        onDisconnect?.(departed.gameId, departed.playerId);
+      }
+    });
   });
   return { broadcast, wss };
 }

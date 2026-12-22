@@ -136,15 +136,15 @@ als Zod-Schemata, die Client und Server gemeinsam nutzen.
 Phasen `LOBBY_WAITING` → `ROUND_ACTIVE` → `ROUND_REVEAL` → nächste Karte. Absichten:
 `start`, `answer {cardId, choice}`, `force_reveal`, `next_round`.
 
-- [ ] **Schritt 1:** Tests schreiben: (a) **zwei Spieler antworten gleichzeitig auf dieselbe
+- [x] **Schritt 1:** Tests schreiben: (a) **zwei Spieler antworten gleichzeitig auf dieselbe
       Karte, beide Antworten zählen** (Prüfschwerpunkt 2); (b) `answer` in falscher Phase wird
       abgewiesen; (c) `force_reveal` und `next_round` nur vom Gastgeber; (d) **ist der
       Gastgeber weg und läuft ein Timer, deckt der Server selbst auf** (Prüfschwerpunkt 3);
       (e) haben alle geantwortet, wird sofort aufgedeckt.
-- [ ] **Schritt 2:** Fehlschlag sehen.
-- [ ] **Schritt 3:** Umsetzen. Alle Übergänge serverseitig; der Client erzwingt nichts.
-- [ ] **Schritt 4:** Tests grün.
-- [ ] **Schritt 5:** Commit.
+- [x] **Schritt 2:** Fehlschlag sehen.
+- [x] **Schritt 3:** Umsetzen. Alle Übergänge serverseitig; der Client erzwingt nichts.
+- [x] **Schritt 4:** Tests grün.
+- [x] **Schritt 5:** Commit.
 
 ## Aufgabe 6: Fragenpools
 
