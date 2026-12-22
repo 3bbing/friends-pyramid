@@ -8,134 +8,15 @@
 // starts `php -S` there and plays through: join, receive token, throw the session away,
 // continue with the token, be refused with a wrong one. Exit code 0 = all checks passed.
 
-error_reporting(E_ALL);
+require __DIR__ . '/testlib.php';
+
 $root = dirname(__DIR__);
-$work = sys_get_temp_dir() . '/pyramid-token-test-' . bin2hex(random_bytes(4));
-$log = $work . '.server.log';
+$app = make_app($root, [], true, 4);
+$work = $app['work'];
+$log = $app['log'];
+$port = $app['port'];
 
-$checks = 0;
-$failures = [];
-
-function check(bool $ok, string $label): void
-{
-    global $checks, $failures;
-    $checks++;
-    echo ($ok ? '  ok    ' : '  FAIL  ') . $label . "\n";
-    if (!$ok) {
-        $failures[] = $label;
-    }
-}
-
-function copy_tree(string $from, string $to): void
-{
-    mkdir($to, 0775, true);
-    foreach (scandir($from) as $e) {
-        if (in_array($e, ['.', '..', '.git', 'data', 'tools'], true)) {
-            continue;
-        }
-        is_dir("$from/$e") ? copy_tree("$from/$e", "$to/$e") : copy("$from/$e", "$to/$e");
-    }
-}
-
-function remove_tree(string $dir): void
-{
-    if ($dir === '' || $dir === '/' || strpos($dir, sys_get_temp_dir() . '/pyramid-token-test-') !== 0 || !is_dir($dir)) {
-        return;
-    }
-    foreach (scandir($dir) as $e) {
-        if ($e === '.' || $e === '..') {
-            continue;
-        }
-        is_dir("$dir/$e") ? remove_tree("$dir/$e") : unlink("$dir/$e");
-    }
-    rmdir($dir);
-}
-
-/** Minimal HTTP client with its own cookie jar (= one "browser"). Does not follow redirects. */
-class Browser
-{
-    public array $cookies = [];
-    public function __construct(private string $base) {}
-
-    public function request(string $method, string $path, array $form = [], array $headers = []): array
-    {
-        $h = $headers;
-        if ($this->cookies) {
-            $h[] = 'Cookie: ' . implode('; ', array_map(fn($k, $v) => "$k=$v", array_keys($this->cookies), $this->cookies));
-        }
-        $opts = ['method' => $method, 'ignore_errors' => true, 'follow_location' => 0, 'timeout' => 10];
-        if ($method === 'POST') {
-            $h[] = 'Content-Type: application/x-www-form-urlencoded';
-            $opts['content'] = http_build_query($form);
-        }
-        $opts['header'] = implode("\r\n", $h);
-        $body = file_get_contents($this->base . $path, false, stream_context_create(['http' => $opts]));
-        $status = 0;
-        $location = null;
-        $setCookie = false;
-        foreach ($http_response_header ?? [] as $line) {
-            if (preg_match('#^HTTP/\S+ (\d+)#', $line, $m)) {
-                $status = (int)$m[1];
-            } elseif (stripos($line, 'Location:') === 0) {
-                $location = trim(substr($line, 9));
-            } elseif (stripos($line, 'Set-Cookie:') === 0) {
-                $setCookie = true;
-                [$kv] = explode(';', trim(substr($line, 11)), 2);
-                [$k, $v] = explode('=', $kv, 2);
-                $this->cookies[$k] = $v;
-            }
-        }
-        return ['status' => $status, 'body' => (string)$body, 'location' => $location, 'set_cookie' => $setCookie];
-    }
-
-    public function forgetSession(): void
-    {
-        $this->cookies = [];
-    }
-}
-
-function tree_contains(string $dir, string $needle): bool
-{
-    foreach (scandir($dir) as $e) {
-        if ($e === '.' || $e === '..') {
-            continue;
-        }
-        $p = "$dir/$e";
-        if (is_dir($p) ? tree_contains($p, $needle) : strpos((string)file_get_contents($p), $needle) !== false) {
-            return true;
-        }
-    }
-    return false;
-}
-
-copy_tree($root, $work . '/app');
-mkdir($work . '/data', 0775, true);
-file_put_contents($work . '/app/config.local.php', "<?php\nreturn [\n"
-    . "'data_path' => " . var_export($work . '/data', true) . ",\n"
-    . "'teams_path' => " . var_export($work . '/data/teams', true) . ",\n"
-    . "'lobbies_path' => " . var_export($work . '/data/lobbies', true) . ",\n"
-    . "'custom_questions_path' => " . var_export($work . '/data/custom', true) . ",\n];\n");
-
-$sock = stream_socket_server('tcp://127.0.0.1:0');
-$port = (int)explode(':', stream_socket_get_name($sock, false))[1];
-fclose($sock);
-$proc = proc_open(
-    ['php', '-S', "127.0.0.1:$port", '-t', $work . '/app'],
-    [0 => ['file', '/dev/null', 'r'], 1 => ['file', $log, 'w'], 2 => ['file', $log, 'a']],
-    $pipes,
-    null,
-    ['PHP_CLI_SERVER_WORKERS' => '4', 'PATH' => getenv('PATH')]
-);
-for ($i = 0; $i < 50; $i++) {
-    $c = @fsockopen('127.0.0.1', $port, $en, $es, 0.2);
-    if ($c) {
-        fclose($c);
-        break;
-    }
-    usleep(100000);
-}
-
-$base = "http://127.0.0.1:$port";
+$base = $app['base'];
 $lobbyDir = $work . '/data/lobbies';
 $NOT_JOINED = '{"error":"Not joined"}';
 
@@ -224,27 +105,46 @@ try {
     check($r['status'] === 403 && $r['body'] === $NOT_JOINED && !$r['set_cookie'], 'resume.php mit falschem Token: 403, keine Session');
     check(!str_contains($r['body'], $wellFormedWrong), 'Fehlermeldung enthält das übergebene Token nicht');
 
-    echo "\nZweites Gerät (bestehender Spieler per Passwort), zweiter Spieler\n";
-    $annaPhone = new Browser($base);
-    $r = $join($annaPhone, ['player_choice' => $annaId]);
-    check($r['status'] === 302, 'Rejoin per Auswahl + Teampasswort funktioniert weiter');
-    $r = $annaPhone->request('GET', '/lobby.php?team=' . $teamId);
-    preg_match('/data-new-token="([^"]*)"/', $r['body'], $m);
-    $phoneToken = $m[1] ?? '';
-    check($phoneToken !== '' && $phoneToken !== $annaToken, 'Rejoin liefert ein eigenes, neues Token');
-    $r = $stranger->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $annaToken]);
-    check($r['status'] === 200, 'altes Token (erstes Gerät) bleibt gültig');
-    $r = (new Browser($base))->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $phoneToken]);
-    check($r['status'] === 200, 'neues Token gültig');
-
+    echo "\nRejoin per Auswahl + Teampasswort (leerer Akku, geliehenes Gerät)\n";
     $ben = new Browser($base);
     $join($ben, ['player_name' => 'Ben']);
     $r = $ben->request('GET', '/lobby.php?team=' . $teamId);
     preg_match('/data-new-token="([^"]*)"/', $r['body'], $m);
     $benToken = $m[1] ?? '';
-    $ben->forgetSession();
+    $benId = json_decode(file_get_contents($lobbyFile), true)['players'][1]['player_id'] ?? '';
+    $ben2 = new Browser($base);
+    $ben2->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $benToken]); // Ben's first device is in
     $r = $ben->request('POST', '/api/action.php', ['team_id' => $teamId, 'action' => 'start_game', 'depth' => 2], ['X-Player-Token: ' . $benToken]);
-    check(($r['status'] === 200) && (json_decode($r['body'], true)['error'] ?? '') === 'Only host', 'Ben (nur Token) ist erkannt, aber nicht Host');
+    check($r['status'] === 200 && (json_decode($r['body'], true)['error'] ?? '') === 'Only host', 'Ben (nur Token) ist erkannt, aber nicht Host');
+
+    $r = $join(new Browser($base), ['player_choice' => $annaId]);
+    check($r['status'] === 200 && $r['location'] === null && strpos($r['body'], 'Rückkehr-Link') !== false, 'Rejoin des Gastgebers per Passwort wird abgelehnt (Hinweis auf Rückkehr-Link)');
+    check(count(json_decode(file_get_contents($lobbyFile), true)['players'][0]['token_hashes']) === 1, 'Ablehnung hat die Token des Gastgebers nicht angefasst');
+    $r = $stranger->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $annaToken]);
+    check($r['status'] === 200, 'Gastgeber-Token gilt weiter');
+
+    $benPhone = new Browser($base);
+    $r = $join($benPhone, ['player_choice' => $benId]);
+    check($r['status'] === 302, 'Rejoin eines normalen Spielers funktioniert');
+    $r = $benPhone->request('GET', '/lobby.php?team=' . $teamId);
+    preg_match('/data-new-token="([^"]*)"/', $r['body'], $m);
+    $phoneToken = $m[1] ?? '';
+    check($phoneToken !== '' && $phoneToken !== $benToken, 'Rejoin liefert ein neues Token');
+    $r = (new Browser($base))->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $benToken]);
+    check($r['status'] === 403 && $r['body'] === $NOT_JOINED, 'das alte Token ist entwertet');
+    $r = $ben->request('GET', '/api/state.php?team_id=' . $teamId);
+    check($r['status'] === 403 && $r['body'] === $NOT_JOINED, 'auch die alte Session des Spielers ist entwertet');
+    $r = $ben2->request('GET', '/api/state.php?team_id=' . $teamId);
+    check($r['status'] === 403, 'ebenso jede weitere alte Session');
+    $r = (new Browser($base))->request('GET', '/api/state.php?team_id=' . $teamId, [], ['X-Player-Token: ' . $phoneToken]);
+    $state = json_decode($r['body'], true);
+    check($r['status'] === 200, 'das neue Token gilt');
+    $notices = $state['lobby']['notices'] ?? [];
+    check(count($notices) === 1 && $notices[0]['type'] === 'rejoin' && $notices[0]['name'] === 'Ben', 'Rejoin ist für alle sichtbar: Hinweis „Ben ist neu beigetreten“ in der Lobby');
+    $r = $anna->request('GET', '/api/state.php?team_id=' . $teamId);
+    check(strpos($r['body'], '"notices"') !== false && strpos($r['body'], $benToken) === false, 'andere Spieler sehen den Hinweis');
+    $joinPage = (new Browser($base))->request('GET', '/join.php?team=' . $teamId . '&token=' . $invite);
+    check(preg_match('/value="' . preg_quote($annaId, '/') . '"[^>]*disabled/', $joinPage['body']) === 1, 'Beitrittsformular: Gastgeber nicht auswählbar');
 
     echo "\nAlte Lobby ohne Token-Feld\n";
     $legacyTeam = '1111222233334444';
@@ -258,14 +158,11 @@ try {
             'answers_by_player' => [], 'finished' => [], 'scores' => [], 'totals' => [], 'timer_seconds' => 0, 'started_at' => null],
     ]));
     $olga = new Browser($base);
-    // A session as an old deployment would have created it: join by choice, open the lobby once
-    // (this consumes the one-shot token hand-over), then remove the token fields again.
-    $olga->request('POST', '/join.php?team=' . $legacyTeam . '&token=abc123', [
-        'team_id' => $legacyTeam, 'token' => 'abc123', 'team_password' => 'altes', 'player_choice' => 'oldplayer01', 'player_name' => '']);
-    $olga->request('GET', '/lobby.php?team=' . $legacyTeam);
-    $legacy = json_decode(file_get_contents("$lobbyDir/$legacyTeam.json"), true);
-    unset($legacy['players'][0]['token_hashes']);
-    file_put_contents("$lobbyDir/$legacyTeam.json", json_encode($legacy));
+    // A session exactly as the old code wrote it: player_id and team_id, no epoch.
+    $sid = 'legacysession' . bin2hex(random_bytes(6));
+    $dir = ini_get('session.save_path') ?: sys_get_temp_dir();
+    file_put_contents("$dir/sess_$sid", 'player_id|s:11:"oldplayer01";team_id|s:' . strlen($legacyTeam) . ':"' . $legacyTeam . '";');
+    $olga->cookies['PHPSESSID'] = $sid;
     $r = $olga->request('GET', '/api/state.php?team_id=' . $legacyTeam);
     check($r['status'] === 200 && is_array(json_decode($r['body'], true)), 'Lobby ohne token_hashes: state.php per Session ohne Fehler/Warnung');
     $r = $stranger->request('GET', '/api/state.php?team_id=' . $legacyTeam, [], ['X-Player-Token: ' . $annaToken]);
@@ -301,6 +198,29 @@ try {
     check(count(array_filter($par['players'], fn($p) => !empty($p['is_host']))) === 1, 'genau ein Host');
     check(count(array_filter($par['players'], fn($p) => count($p['token_hashes'] ?? []) === 1)) === count($par['players']), 'jeder Spieler hat genau ein Token');
 
+    echo "\nTeam-IDs und Admin\n";
+    $r = (new Browser($base))->request('GET', '/join.php?team=' . urlencode('../teams/' . $teamId) . '&token=' . $invite);
+    check(strpos($r['body'], 'Testteam') === false, 'join.php (GET): Team-ID mit Pfadanteilen liest keine Teamdatei');
+    $r = (new Browser($base))->request('POST', '/join.php', ['team_id' => '../teams/' . $teamId, 'token' => $invite, 'team_password' => 'geheim1', 'player_choice' => 'new', 'player_name' => 'X']);
+    check($r['status'] === 200 && strpos($r['body'], 'Team nicht gefunden') !== false, 'join.php (POST): Team-ID mit Pfadanteilen wird abgewiesen');
+    $r = (new Browser($base))->request('POST', '/join.php', ['team_id' => '', 'team_identifier' => '../teams/' . $teamId, 'token' => $invite, 'team_password' => 'geheim1', 'player_choice' => 'new', 'player_name' => 'X']);
+    check(strpos($r['body'], 'Testteam') === false, 'join.php (POST): auch über team_identifier kein Pfad');
+
+    $admin = new Browser($base);
+    $r = $admin->request('POST', '/admin.php', ['action' => 'login', 'admin_password' => 'change-me-admin']);
+    check(strpos($r['body'], 'Admin-Login erfolgreich') === false && strpos($r['body'], 'Fragenkatalog') === false, 'Admin-Login mit dem Beispielpasswort „change-me-admin“ wird verweigert');
+    check(strpos($r['body'], 'config.local.php') !== false, 'Hinweis nennt config.local.php');
+    $app2 = make_app($root, ['admin_password' => 'ein-langes-eigenes-passwort'], true, 2);
+    $admin2 = new Browser($app2['base']);
+    $r = $admin2->request('POST', '/admin.php', ['action' => 'login', 'admin_password' => 'change-me-admin']);
+    check(strpos($r['body'], 'Admin-Login erfolgreich') === false, 'mit eigenem Passwort: das Beispielpasswort geht nicht');
+    $r = $admin2->request('POST', '/admin.php', ['action' => 'login', 'admin_password' => 'ein-langes-eigenes-passwort']);
+    check(strpos($r['body'], 'Admin-Login erfolgreich') !== false, 'mit eigenem Passwort: Login geht');
+    stop_app($app2);
+
+    $ignore = file_exists($root . '/.gitignore') ? file($root . '/.gitignore', FILE_IGNORE_NEW_LINES) : [];
+    check(in_array('data/', $ignore, true) && in_array('config.local.php', $ignore, true), '.gitignore schließt data/ und config.local.php aus');
+
     echo "\nGeheimhaltung\n";
     $allTokens = [$annaToken, $phoneToken, $benToken, $wellFormedWrong];
     $leak = false;
@@ -310,16 +230,7 @@ try {
     check(!$leak, 'kein Klartext-Token in Datendateien oder Server-Log');
     check(strpos((string)file_get_contents($log), 'Warning') === false && strpos((string)file_get_contents($log), 'Fatal') === false, 'keine PHP-Warnungen im Server-Log');
 } finally {
-    proc_terminate($proc);
-    proc_close($proc);
-    remove_tree($work);
-    @unlink($log);
+    stop_app($app);
 }
 
-$code = $failures ? 1 : 0;
-echo "\n" . ($code === 0 ? "ERGEBNIS: OK" : "ERGEBNIS: FEHLGESCHLAGEN") . " ($checks Prüfungen, " . count($failures) . " Fehler)\n";
-foreach ($failures as $f) {
-    echo " - $f\n";
-}
-echo "exit-code: $code\n";
-exit($code);
+finish();

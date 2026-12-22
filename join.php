@@ -6,7 +6,7 @@ ensure_session();
 $teamId = $_GET['team'] ?? '';
 $token = $_GET['token'] ?? '';
 $prefillPlayer = $_GET['player'] ?? '';
-$team = $teamId ? load_team($teamId) : null;
+$team = $teamId ? load_team($teamId) : null; // load_team() refuses ids that are not plain identifiers
 $teamIdentifier = '';
 $tokenValid = $team && !empty($team['invite_token']) && $token === $team['invite_token'];
 $needsInvite = !$teamId || !$team || !$tokenValid;
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $teamIdentifier = trim($_POST['team_identifier'] ?? '');
     $teamIdentifier = mb_substr($teamIdentifier, 0, 60);
     $token = $_POST['token'] ?? '';
-    $team = ($teamId && is_valid_team_id($teamId)) ? load_team($teamId) : null;
+    $team = $teamId ? load_team($teamId) : null;
     if (!$team && $teamIdentifier) {
         $team = find_team_by_identifier($teamIdentifier);
         $teamId = $team['id'] ?? '';
@@ -48,7 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!$existing) {
                     return ['error' => 'Spieler nicht gefunden.'];
                 }
-                // New device or lost token: one more token for the same player (older ones stay valid).
+                // The host seat can only be taken over with the host's own token (return link).
+                if (!empty($existing[0]['is_host'])) {
+                    return ['error' => 'Der Gastgeber kann nur mit seinem Rückkehr-Link zurückkehren.'];
+                }
                 $playerId = $existing[0]['player_id'];
             } else {
                 $normalizedName = mb_strtolower($name);
@@ -67,15 +70,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'is_host' => empty($existingPlayers),
                 ];
             }
-            $playerToken = add_player_token($lobby, $playerId);
+            if ($choiceIsExisting) {
+                // Rejoin by team password: earlier tokens and sessions of this player stop working,
+                // and the lobby shows "<name> ist neu beigetreten" to everyone.
+                $issued = rejoin_player($lobby, $playerId);
+                $playerToken = $issued['token'];
+                $epoch = $issued['epoch'];
+            } else {
+                $playerToken = add_player_token($lobby, $playerId);
+                $epoch = 0;
+            }
             save_lobby($lobby);
-            return ['player_id' => $playerId, 'token' => $playerToken];
+            return ['player_id' => $playerId, 'token' => $playerToken, 'epoch' => $epoch];
         });
         if (isset($outcome['error'])) {
             $error = $outcome['error'];
         } else {
             $_SESSION['player_id'] = $outcome['player_id'];
             $_SESSION['team_id'] = $teamId;
+            $_SESSION['player_epoch'] = $outcome['epoch'];
             // One-shot hand-over of the plain token to the next page (lobby.php), which
             // stores it in the browser. It is not written anywhere else.
             $_SESSION['new_player_token'] = ['team' => $teamId, 'token' => $outcome['token']];
@@ -86,6 +99,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $lobby = ($team && $tokenValid) ? load_lobby($teamId) : null;
 $existingPlayers = $lobby['players'] ?? [];
+foreach ($existingPlayers as $candidate) {
+    if (!empty($candidate['is_host']) && $playerChoice === $candidate['player_id']) {
+        $playerChoice = 'new'; // the host seat is not selectable here
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="de">
@@ -126,8 +144,8 @@ $existingPlayers = $lobby['players'] ?? [];
                         </label>
                         <?php foreach ($existingPlayers as $existing): ?>
                             <label>
-                                <input type="radio" name="player_choice" value="<?= htmlspecialchars($existing['player_id']); ?>" <?= $playerChoice === $existing['player_id'] ? 'checked' : ''; ?>>
-                                Ich bin <?= htmlspecialchars($existing['name']); ?>
+                                <input type="radio" name="player_choice" value="<?= htmlspecialchars($existing['player_id']); ?>" <?= $playerChoice === $existing['player_id'] ? 'checked' : ''; ?><?= !empty($existing['is_host']) ? ' disabled' : ''; ?>>
+                                Ich bin <?= htmlspecialchars($existing['name']); ?><?= !empty($existing['is_host']) ? ' (Gastgeber: nur per Rückkehr-Link)' : ''; ?>
                             </label>
                         <?php endforeach; ?>
                     </fieldset>

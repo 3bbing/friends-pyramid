@@ -407,8 +407,25 @@ function selectedPoolLabels(pools) {
     return pools.map(k => poolLabelMap[k] || k).join(', ');
 }
 
+// Someone who comes back with the team password (e.g. on a borrowed phone) is announced to
+// everybody for a while, so a takeover cannot go unnoticed. Names are set as text, not HTML.
+const NOTICE_SECONDS = 15 * 60;
+
+function renderNotices(lobby) {
+    const el = document.getElementById('notices');
+    if (!el) return;
+    const recent = (lobby.notices || []).filter(n => n.type === 'rejoin' && lastServerNow - n.at < NOTICE_SECONDS);
+    el.replaceChildren(...recent.map(n => {
+        const p = document.createElement('p');
+        p.className = 'pill';
+        p.textContent = `${n.name} ist neu beigetreten`;
+        return p;
+    }));
+}
+
 function updateUi(lobby) {
     if (!lobby || !lobby.game_state) return;
+    renderNotices(lobby);
     const phase = lobby.game_state.phase;
     const forceLobby = phase === 'LOBBY_WAITING';
     const lobbyVisible = forceLobby || preferredView === 'lobby';

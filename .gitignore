@@ -1,0 +1,6 @@
+# Game state and local configuration: never commit (the repository is public)
+data/
+config.local.php
+questions/custom/
+*.tmp
+*.lock

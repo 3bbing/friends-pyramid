@@ -14,6 +14,9 @@ if ($teamId === '' || $action === '') {
 // Authenticate first: load_lobby() creates a missing lobby file, which must not happen
 // for callers who are not part of that team.
 $player = require_player($teamId);
+// From here to the end of the request this team's lobby is ours: load, change and save are one
+// step, so simultaneous answers cannot overwrite each other. Released when the script ends.
+hold_team_lock($teamId);
 $lobby = load_lobby($teamId);
 $config = load_config();
 apply_round_timeout($lobby);
@@ -55,9 +58,12 @@ function save_custom_question(string $teamId, array $card, bool $global): void
         mkdir($dir, 0775, true);
     }
     $file = $global ? $dir . '/global.json' : $dir . '/' . $teamId . '.json';
-    $existing = read_json_file($file) ?? [];
-    $existing[] = $card;
-    write_json_file($file, $existing);
+    // global.json is shared by all teams, so the team lock does not cover it.
+    with_lock($file . '.lock', function () use ($file, $card) {
+        $existing = read_json_file($file) ?? [];
+        $existing[] = $card;
+        write_json_file($file, $existing);
+    });
 }
 
 switch ($action) {

@@ -3,7 +3,11 @@ require __DIR__ . '/includes/utils.php';
 ensure_directories();
 ensure_session();
 $config = load_config();
-$authorized = $_SESSION['is_admin'] ?? false;
+// The sample configuration ships a well-known admin password. The repository is public, so
+// that value (or an empty one) must never open the admin area.
+$configuredAdminPassword = (string)($config['admin_password'] ?? '');
+$adminUsable = $configuredAdminPassword !== '' && $configuredAdminPassword !== 'change-me-admin';
+$authorized = $adminUsable && ($_SESSION['is_admin'] ?? false);
 $message = '';
 $error = '';
 $generated = [];
@@ -12,9 +16,11 @@ $selectedPoolKey = $_GET['pool'] ?? ($_POST['pool'] ?? '');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $password = $_POST['admin_password'] ?? '';
-    $passOk = $password === ($config['admin_password'] ?? '');
+    $passOk = $adminUsable && is_string($password) && hash_equals($configuredAdminPassword, $password);
 
-    if (!$authorized && $action === 'login') {
+    if (!$adminUsable) {
+        $error = 'Admin-Zugang gesperrt: In config.local.php ist kein eigenes admin_password gesetzt (das Beispielpasswort aus config.sample.php gilt nicht).';
+    } elseif (!$authorized && $action === 'login') {
         if ($passOk) {
             $authorized = true;
             $_SESSION['is_admin'] = true;
@@ -32,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 switch ($action) {
                     case 'promote_pool':
                         $source = $_POST['source'] ?? '';
-                        if ($source && file_exists($source)) {
+                        if ($source && is_custom_question_file($source)) {
                             $cards = read_json_file($source) ?? [];
                             append_to_base_pool($cards);
                             $message = 'Fragen übernommen.';
@@ -41,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     case 'promote_single':
                         $source = $_POST['source'] ?? '';
                         $index = (int)($_POST['index'] ?? -1);
-                        if ($source && file_exists($source)) {
+                        if ($source && is_custom_question_file($source)) {
                             $cards = read_json_file($source) ?? [];
                             if (isset($cards[$index])) {
                                 append_to_base_pool([$cards[$index]]);
@@ -212,6 +218,7 @@ $statusChecks = system_status();
 
     <?php if (!$authorized): ?>
         <div class="card">
+            <?php if (!$adminUsable && !$error): ?><p class="pill error">Admin-Zugang gesperrt: In config.local.php ist kein eigenes admin_password gesetzt.</p><?php endif; ?>
             <form method="post" class="stack">
                 <input type="hidden" name="action" value="login">
                 <label>Admin-Passwort<input type="password" name="admin_password" required></label>

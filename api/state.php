@@ -11,7 +11,14 @@ if ($teamId === '') {
 ensure_session();
 require_player($teamId);
 $lobby = load_lobby($teamId);
-apply_round_timeout($lobby);
+if (round_timeout_due($lobby)) {
+    // Only one of the many polling players may end the round; re-read under the lock.
+    with_team_lock($teamId, function () use ($teamId) {
+        $current = load_lobby($teamId);
+        apply_round_timeout($current);
+    });
+    $lobby = load_lobby($teamId);
+}
 echo json_encode([
     'lobby' => public_lobby($lobby),
     'now' => time(),

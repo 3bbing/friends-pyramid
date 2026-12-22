@@ -105,26 +105,107 @@ function read_json_file(string $path): ?array
     return is_array($data) ? $data : null;
 }
 
+/**
+ * Writes a JSON file atomically: into a temporary file in the same directory, then rename().
+ * A concurrent reader sees either the old or the new content, never a half-written file.
+ * (The previous version truncated the target and wrote into it, so a reader in between got
+ * an empty file.) Callers that read-modify-write must hold a lock, see with_lock().
+ */
 function write_json_file(string $path, array $data): void
 {
     $dir = dirname($path);
     if (!is_dir($dir)) {
         mkdir($dir, 0775, true);
     }
-    $fp = fopen($path, 'c+');
+    $tmp = $dir . '/.' . basename($path) . '.' . bin2hex(random_bytes(6)) . '.tmp';
+    $fp = fopen($tmp, 'xb');
     if (!$fp) {
         throw new RuntimeException('Cannot open ' . $path);
     }
-    flock($fp, LOCK_EX);
-    ftruncate($fp, 0);
-    fwrite($fp, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-    fflush($fp);
-    flock($fp, LOCK_UN);
+    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    $ok = $json !== false && fwrite($fp, $json) === strlen($json) && fflush($fp);
+    if ($ok && function_exists('fsync')) {
+        fsync($fp);
+    }
     fclose($fp);
+    if (!$ok) {
+        @unlink($tmp);
+        throw new RuntimeException('Cannot write ' . $path);
+    }
+    @chmod($tmp, file_exists($path) ? (fileperms($path) & 0777) : 0664);
+    if (!rename($tmp, $path)) {
+        @unlink($tmp);
+        throw new RuntimeException('Cannot replace ' . $path);
+    }
+}
+
+/** Runs $fn while holding an exclusive lock on $lockFile. Re-entrant within one request. */
+function with_lock(string $lockFile, callable $fn)
+{
+    $held = &lock_registry();
+    if (isset($held[$lockFile])) {
+        return $fn();
+    }
+    $fp = fopen($lockFile, 'c');
+    if (!$fp) {
+        throw new RuntimeException('Cannot open lock');
+    }
+    flock($fp, LOCK_EX);
+    $held[$lockFile] = $fp;
+    try {
+        return $fn();
+    } finally {
+        unset($held[$lockFile]);
+        flock($fp, LOCK_UN);
+        fclose($fp);
+    }
+}
+
+/** Locks taken in this request (path => handle). */
+function &lock_registry(): array
+{
+    static $held = [];
+    return $held;
+}
+
+function team_lock_path(string $teamId): string
+{
+    if (!is_valid_team_id($teamId)) {
+        throw new InvalidArgumentException('Invalid team id');
+    }
+    return load_config()['lobbies_path'] . '/' . $teamId . '.lock';
+}
+
+/** Serialises every read-modify-write on one lobby. */
+function with_team_lock(string $teamId, callable $fn)
+{
+    return with_lock(team_lock_path($teamId), $fn);
+}
+
+/**
+ * Takes the lobby lock for the rest of the request (released when the script ends, also on
+ * exit). api/action.php uses it so that load, change and save of a lobby are one step.
+ */
+function hold_team_lock(string $teamId): void
+{
+    $held = &lock_registry();
+    $path = team_lock_path($teamId);
+    if (isset($held[$path])) {
+        return;
+    }
+    $fp = fopen($path, 'c');
+    if (!$fp) {
+        throw new RuntimeException('Cannot open lock');
+    }
+    flock($fp, LOCK_EX);
+    $held[$path] = $fp;
 }
 
 function load_team(string $teamId): ?array
 {
+    if (!is_valid_team_id($teamId)) {
+        return null; // the id becomes part of a file name
+    }
     $config = load_config();
     $file = $config['teams_path'] . '/' . $teamId . '.json';
     return read_json_file($file);
@@ -158,29 +239,40 @@ function find_team_by_identifier(string $identifier): ?array
 
 function load_lobby(string $teamId): array
 {
+    if (!is_valid_team_id($teamId)) {
+        throw new InvalidArgumentException('Invalid team id');
+    }
     $config = load_config();
     $file = $config['lobbies_path'] . '/' . $teamId . '.json';
+    if (!file_exists($file)) {
+        // Create under the lock and only if still missing, so two first requests cannot overwrite each other.
+        with_team_lock($teamId, function () use ($file, $teamId) {
+            if (!file_exists($file)) {
+                write_json_file($file, [
+                    'team_id' => $teamId,
+                    'lobby_id' => $teamId,
+                    'players' => [],
+                    'round_history' => [],
+                    'game_state' => [
+                        'phase' => 'LOBBY_WAITING',
+                        'round_index' => 0,
+                        'active_player_id' => null,
+                        'pyramid' => null,
+                        'answers_by_player' => [],
+                        'finished' => [],
+                        'scores' => [],
+                        'totals' => [],
+                        'timer_seconds' => 0,
+                        'started_at' => null,
+                    ],
+                ]);
+            }
+        });
+    }
     $data = read_json_file($file);
     if ($data === null) {
-        $data = [
-            'team_id' => $teamId,
-            'lobby_id' => $teamId,
-            'players' => [],
-            'round_history' => [],
-            'game_state' => [
-                'phase' => 'LOBBY_WAITING',
-                'round_index' => 0,
-                'active_player_id' => null,
-                'pyramid' => null,
-                'answers_by_player' => [],
-                'finished' => [],
-                'scores' => [],
-                'totals' => [],
-                'timer_seconds' => 0,
-                'started_at' => null,
-            ],
-        ];
-        write_json_file($file, $data);
+        // The file exists but cannot be read. Never "repair" that by writing an empty lobby over it.
+        throw new RuntimeException('Lobby file unreadable');
     }
     if (!isset($data['round_history']) || !is_array($data['round_history'])) {
         $data['round_history'] = [];
@@ -373,6 +465,28 @@ function add_player_token(array &$lobby, string $playerId): ?string
     return null;
 }
 
+/** Hands out a new token to a player who comes back by team password: all earlier tokens and sessions of that player stop working, and everyone sees a notice. Caller saves the lobby. */
+function rejoin_player(array &$lobby, string $playerId): ?array
+{
+    foreach ($lobby['players'] as &$player) {
+        if (($player['player_id'] ?? null) === $playerId) {
+            $token = generate_player_token();
+            $player['token_hashes'] = [hash_player_token($token)];
+            $player['auth_epoch'] = player_epoch($player) + 1;
+            $lobby['notices'][] = ['type' => 'rejoin', 'player_id' => $playerId, 'name' => $player['name'] ?? '', 'at' => time()];
+            $lobby['notices'] = array_slice($lobby['notices'], -20);
+            return ['token' => $token, 'epoch' => $player['auth_epoch']];
+        }
+    }
+    return null;
+}
+
+/** Counts how often the player's earlier logins were revoked; a session is only valid for the epoch it was created in. */
+function player_epoch(array $player): int
+{
+    return (int)($player['auth_epoch'] ?? 0);
+}
+
 /** Lobby as sent to clients: without credentials (token hashes). */
 function public_lobby(array $lobby): array
 {
@@ -380,29 +494,6 @@ function public_lobby(array $lobby): array
         unset($lobby['players'][$i]['token_hashes']);
     }
     return $lobby;
-}
-
-/**
- * Serialises a read-modify-write on one lobby between *join/token requests*.
- * It does not cover api/action.php, which writes without taking this lock.
- */
-function with_team_lock(string $teamId, callable $fn)
-{
-    if (!is_valid_team_id($teamId)) {
-        throw new InvalidArgumentException('Invalid team id');
-    }
-    $config = load_config();
-    $fp = fopen($config['lobbies_path'] . '/' . $teamId . '.lock', 'c');
-    if (!$fp) {
-        throw new RuntimeException('Cannot open team lock');
-    }
-    flock($fp, LOCK_EX);
-    try {
-        return $fn();
-    } finally {
-        flock($fp, LOCK_UN);
-        fclose($fp);
-    }
 }
 
 /**
@@ -429,12 +520,17 @@ function authenticate_player(string $teamId): ?array
             ensure_session();
             $_SESSION['player_id'] = $player['player_id'];
             $_SESSION['team_id'] = $teamId;
+            $_SESSION['player_epoch'] = player_epoch($player);
             return $player;
         }
     }
     ensure_session();
     if (!empty($_SESSION['player_id']) && !empty($_SESSION['team_id']) && $_SESSION['team_id'] === $teamId) {
-        return find_player($lobby, $_SESSION['player_id']);
+        $player = find_player($lobby, $_SESSION['player_id']);
+        // A rejoin by team password revokes older sessions of that player.
+        if ($player && (int)($_SESSION['player_epoch'] ?? 0) === player_epoch($player)) {
+            return $player;
+        }
     }
     return null;
 }
@@ -603,18 +699,21 @@ function sanitize_pool_key(string $key): string
     return $key ?: ('pool-' . substr(random_id(3), 0, 6));
 }
 
-function apply_round_timeout(array &$lobby): void
+function round_timeout_due(array $lobby): bool
 {
-    $state = &$lobby['game_state'];
+    $state = $lobby['game_state'] ?? [];
     if (($state['phase'] ?? '') !== 'ROUND_ACTIVE') {
-        return;
+        return false;
     }
     $timer = (int)($state['timer_seconds'] ?? 0);
     $startedAt = (int)($state['started_at'] ?? 0);
-    if ($timer <= 0 || $startedAt <= 0) {
-        return;
-    }
-    if (time() >= ($startedAt + $timer)) {
+    return $timer > 0 && $startedAt > 0 && time() >= ($startedAt + $timer);
+}
+
+/** Ends the round if its timer ran out. Call it with the lobby lock held (it saves). */
+function apply_round_timeout(array &$lobby): void
+{
+    if (round_timeout_due($lobby)) {
         finalize_round($lobby);
         save_lobby($lobby);
     }
@@ -702,6 +801,21 @@ function list_custom_question_files(): array
         $files[] = $file;
     }
     return $files;
+}
+
+/** True only for files that list_custom_question_files() would show: the admin form must not read arbitrary paths. */
+function is_custom_question_file(string $path): bool
+{
+    $real = realpath($path);
+    if ($real === false) {
+        return false;
+    }
+    foreach (list_custom_question_files() as $file) {
+        if (realpath($file) === $real) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function append_to_base_pool(array $cards): void

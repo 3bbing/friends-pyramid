@@ -91,6 +91,7 @@ $returnLink = sprintf('%s/join.php?team=%s&token=%s&player=%s', $baseUrl, urlenc
             <button id="view-round" class="primary" type="button">Aktuelle Runde</button>
         </div>
     </header>
+    <div id="notices" class="stack"></div>
     <main class="card">
         <div id="lobby-view" class="view">
             <h2>Warten auf Start</h2>
