@@ -1,0 +1,677 @@
+[
+  {
+    "question": "Pünktlichkeit",
+    "optionA": "Zehn Minuten zu früh",
+    "optionB": "Auf den letzten Drücker"
+  },
+  {
+    "question": "Wecker",
+    "optionA": "Sofort aufstehen",
+    "optionB": "Snooze"
+  },
+  {
+    "question": "Duschen",
+    "optionA": "Morgens",
+    "optionB": "Abends"
+  },
+  {
+    "question": "Frühstück",
+    "optionA": "Gar keins",
+    "optionB": "Ausgiebig"
+  },
+  {
+    "question": "Kaffee",
+    "optionA": "Mit Milch",
+    "optionB": "Schwarz"
+  },
+  {
+    "question": "Kaffeemaschine",
+    "optionA": "Filter",
+    "optionB": "Vollautomat"
+  },
+  {
+    "question": "Kaffee trinken",
+    "optionA": "Zu Hause",
+    "optionB": "Im Café"
+  },
+  {
+    "question": "Tee",
+    "optionA": "Beutel",
+    "optionB": "Lose"
+  },
+  {
+    "question": "Ordnung",
+    "optionA": "Kontrolliertes Chaos",
+    "optionB": "Alles an seinem Platz"
+  },
+  {
+    "question": "Schreibtisch",
+    "optionA": "Aufgeräumt",
+    "optionB": "Stapel"
+  },
+  {
+    "question": "Bett machen",
+    "optionA": "Jeden Morgen",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Geschirrspüler",
+    "optionA": "Ordentlich einräumen",
+    "optionB": "Irgendwie rein"
+  },
+  {
+    "question": "Abwasch",
+    "optionA": "Sofort",
+    "optionB": "Später"
+  },
+  {
+    "question": "Wäsche",
+    "optionA": "Falten",
+    "optionB": "Aus dem Korb tragen"
+  },
+  {
+    "question": "Staubsaugen",
+    "optionA": "Wöchentlich",
+    "optionB": "Bei Bedarf"
+  },
+  {
+    "question": "Putzen",
+    "optionA": "Einmal gründlich",
+    "optionB": "Kurz täglich"
+  },
+  {
+    "question": "Klopapier",
+    "optionA": "Über",
+    "optionB": "Unter"
+  },
+  {
+    "question": "Zahnpasta",
+    "optionA": "Von unten ausdrücken",
+    "optionB": "Mitten drücken"
+  },
+  {
+    "question": "Duschtemperatur",
+    "optionA": "Heiß",
+    "optionB": "Lauwarm"
+  },
+  {
+    "question": "Heizung",
+    "optionA": "Hoch drehen",
+    "optionB": "Pulli anziehen"
+  },
+  {
+    "question": "Nachts",
+    "optionA": "Fenster offen",
+    "optionB": "Fenster zu"
+  },
+  {
+    "question": "Lüften",
+    "optionA": "Stoßlüften",
+    "optionB": "Kippen"
+  },
+  {
+    "question": "Licht",
+    "optionA": "Überall an",
+    "optionB": "Nur wo nötig"
+  },
+  {
+    "question": "Mülltrennung",
+    "optionA": "Streng",
+    "optionB": "Locker"
+  },
+  {
+    "question": "Einkaufen",
+    "optionA": "Mit Liste",
+    "optionB": "Ohne Plan"
+  },
+  {
+    "question": "Lebensmittel",
+    "optionA": "Supermarkt vor Ort",
+    "optionB": "Online-Lieferung"
+  },
+  {
+    "question": "Einkaufsort",
+    "optionA": "Wochenmarkt",
+    "optionB": "Discounter"
+  },
+  {
+    "question": "Kasse",
+    "optionA": "Selbstbedienung",
+    "optionB": "Mit Bedienung"
+  },
+  {
+    "question": "Bezahlen",
+    "optionA": "Karte",
+    "optionB": "Bar"
+  },
+  {
+    "question": "Handy-Ton",
+    "optionA": "Immer an",
+    "optionB": "Stumm"
+  },
+  {
+    "question": "Handy-Akku",
+    "optionA": "Immer voll laden",
+    "optionB": "Bis es piept"
+  },
+  {
+    "question": "Handyhülle",
+    "optionA": "Mit",
+    "optionB": "Nackt"
+  },
+  {
+    "question": "Benachrichtigungen",
+    "optionA": "Alle an",
+    "optionB": "Fast alle aus"
+  },
+  {
+    "question": "Nachrichten",
+    "optionA": "Sofort antworten",
+    "optionB": "Später gesammelt"
+  },
+  {
+    "question": "Ungelesene Mails",
+    "optionA": "Null",
+    "optionB": "Hunderte"
+  },
+  {
+    "question": "Sprachnachrichten",
+    "optionA": "Gern",
+    "optionB": "Hasse ich"
+  },
+  {
+    "question": "Anruf verpasst",
+    "optionA": "Sofort zurückrufen",
+    "optionB": "Schreiben"
+  },
+  {
+    "question": "Handy am Tisch",
+    "optionA": "Weglegen",
+    "optionB": "Daneben liegen lassen"
+  },
+  {
+    "question": "Handy im Bett",
+    "optionA": "Immer",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Abends vor dem Fernseher",
+    "optionA": "Serie",
+    "optionB": "Film"
+  },
+  {
+    "question": "Serienfolgen",
+    "optionA": "Bingen",
+    "optionB": "Eine pro Tag"
+  },
+  {
+    "question": "Untertitel",
+    "optionA": "An",
+    "optionB": "Aus"
+  },
+  {
+    "question": "Serien",
+    "optionA": "Neu entdecken",
+    "optionB": "Lieblingsserie wiederschauen"
+  },
+  {
+    "question": "Filmabend",
+    "optionA": "Komödie",
+    "optionB": "Thriller"
+  },
+  {
+    "question": "Fernsehen",
+    "optionA": "Live",
+    "optionB": "Mediathek"
+  },
+  {
+    "question": "Musik",
+    "optionA": "Shuffle",
+    "optionB": "Album komplett"
+  },
+  {
+    "question": "Podcast hören",
+    "optionA": "Beim Putzen",
+    "optionB": "Beim Spazieren"
+  },
+  {
+    "question": "Radio",
+    "optionA": "Läuft nebenher",
+    "optionB": "Nie an"
+  },
+  {
+    "question": "Unterwegs",
+    "optionA": "Auto",
+    "optionB": "Bahn"
+  },
+  {
+    "question": "Kurze Strecken",
+    "optionA": "Fahrrad",
+    "optionB": "Zu Fuß"
+  },
+  {
+    "question": "Im Auto",
+    "optionA": "Fahren",
+    "optionB": "Beifahrer sein"
+  },
+  {
+    "question": "Navigation",
+    "optionA": "Immer Navi",
+    "optionB": "Nach Gefühl"
+  },
+  {
+    "question": "Einparken",
+    "optionA": "Rückwärts",
+    "optionB": "Vorwärts"
+  },
+  {
+    "question": "Zugfahren",
+    "optionA": "Fenster",
+    "optionB": "Gang"
+  },
+  {
+    "question": "Flugzeug",
+    "optionA": "Fensterplatz",
+    "optionB": "Gangplatz"
+  },
+  {
+    "question": "Termine",
+    "optionA": "Alles im Kalender",
+    "optionB": "Alles im Kopf"
+  },
+  {
+    "question": "Kalender",
+    "optionA": "Digital",
+    "optionB": "Papier"
+  },
+  {
+    "question": "Aufgaben",
+    "optionA": "Liste",
+    "optionB": "Merken"
+  },
+  {
+    "question": "Wochenende planen",
+    "optionA": "Mit Plan",
+    "optionB": "Treiben lassen"
+  },
+  {
+    "question": "Arbeitsbeginn",
+    "optionA": "Früh",
+    "optionB": "Spät"
+  },
+  {
+    "question": "Mittagspause",
+    "optionA": "Mittagsschlaf",
+    "optionB": "Spaziergang"
+  },
+  {
+    "question": "Mittagessen",
+    "optionA": "Mitgebracht",
+    "optionB": "Kantine"
+  },
+  {
+    "question": "Homeoffice-Outfit",
+    "optionA": "Pyjama",
+    "optionB": "Angezogen"
+  },
+  {
+    "question": "Büro",
+    "optionA": "Stille",
+    "optionB": "Musik auf den Ohren"
+  },
+  {
+    "question": "Videocall",
+    "optionA": "Kamera an",
+    "optionB": "Kamera aus"
+  },
+  {
+    "question": "Kochen",
+    "optionA": "Nach Rezept",
+    "optionB": "Frei Schnauze"
+  },
+  {
+    "question": "Essen vorbereiten",
+    "optionA": "Frisch kochen",
+    "optionB": "Meal Prep"
+  },
+  {
+    "question": "Abendessen",
+    "optionA": "Pizza",
+    "optionB": "Pasta"
+  },
+  {
+    "question": "Essen heute",
+    "optionA": "Lieferdienst",
+    "optionB": "Selber kochen"
+  },
+  {
+    "question": "Geschmack",
+    "optionA": "Süß",
+    "optionB": "Salzig"
+  },
+  {
+    "question": "Wochenend-Frühstück",
+    "optionA": "Brunch",
+    "optionB": "Zu Hause"
+  },
+  {
+    "question": "Brot",
+    "optionA": "Weißbrot",
+    "optionB": "Vollkorn"
+  },
+  {
+    "question": "Abendbrot",
+    "optionA": "Warm",
+    "optionB": "Kalt"
+  },
+  {
+    "question": "Obst",
+    "optionA": "Geschält",
+    "optionB": "Mit Schale"
+  },
+  {
+    "question": "Salz",
+    "optionA": "Beim Kochen",
+    "optionB": "Am Tisch"
+  },
+  {
+    "question": "Snack",
+    "optionA": "Chips",
+    "optionB": "Schokolade"
+  },
+  {
+    "question": "Eis",
+    "optionA": "Becher",
+    "optionB": "Waffel"
+  },
+  {
+    "question": "Pommes",
+    "optionA": "Ketchup",
+    "optionB": "Mayo"
+  },
+  {
+    "question": "Ananas auf Pizza",
+    "optionA": "Ja",
+    "optionB": "Nein"
+  },
+  {
+    "question": "Schokolade",
+    "optionA": "Vollmilch",
+    "optionB": "Zartbitter"
+  },
+  {
+    "question": "Wasser",
+    "optionA": "Sprudel",
+    "optionB": "Still"
+  },
+  {
+    "question": "Wohnstil",
+    "optionA": "Minimalistisch",
+    "optionB": "Gemütlich"
+  },
+  {
+    "question": "Möbel",
+    "optionA": "Neu",
+    "optionB": "Gebraucht"
+  },
+  {
+    "question": "Kleiderschrank",
+    "optionA": "Sortiert",
+    "optionB": "Haufen"
+  },
+  {
+    "question": "Kleidung",
+    "optionA": "Schlicht",
+    "optionB": "Bunt"
+  },
+  {
+    "question": "Schuhe",
+    "optionA": "Viele Paare",
+    "optionB": "Wenige"
+  },
+  {
+    "question": "Anziehen bei Wetter",
+    "optionA": "Zwiebellook",
+    "optionB": "Eine dicke Jacke"
+  },
+  {
+    "question": "Schlafen",
+    "optionA": "Früh ins Bett",
+    "optionB": "Spät ins Bett"
+  },
+  {
+    "question": "Schlafzimmer",
+    "optionA": "Stockdunkel",
+    "optionB": "Etwas Licht"
+  },
+  {
+    "question": "Kopfkissen",
+    "optionA": "Hoch",
+    "optionB": "Flach"
+  },
+  {
+    "question": "Mittagsschlaf halten",
+    "optionA": "Ja",
+    "optionB": "Nein"
+  },
+  {
+    "question": "Matratze",
+    "optionA": "Weich",
+    "optionB": "Hart"
+  },
+  {
+    "question": "Wochenendmorgen",
+    "optionA": "Ausschlafen",
+    "optionB": "Früh raus"
+  },
+  {
+    "question": "Kofferpacken",
+    "optionA": "Früh",
+    "optionB": "Last Minute"
+  },
+  {
+    "question": "Reisegepäck",
+    "optionA": "Alles dabei",
+    "optionB": "Minimalistisch"
+  },
+  {
+    "question": "Unterkunft",
+    "optionA": "Hotel",
+    "optionB": "Ferienwohnung"
+  },
+  {
+    "question": "Urlaubsfotos",
+    "optionA": "Hunderte",
+    "optionB": "Wenige"
+  },
+  {
+    "question": "Souvenirs",
+    "optionA": "Kaufen",
+    "optionB": "Verzichten"
+  },
+  {
+    "question": "Sport",
+    "optionA": "Morgens",
+    "optionB": "Abends"
+  },
+  {
+    "question": "Training",
+    "optionA": "Fitnessstudio",
+    "optionB": "Draußen"
+  },
+  {
+    "question": "Hobbys",
+    "optionA": "Neues probieren",
+    "optionB": "Beim Alten bleiben"
+  },
+  {
+    "question": "Lesen",
+    "optionA": "Buch",
+    "optionB": "Hörbuch"
+  },
+  {
+    "question": "Lesegerät",
+    "optionA": "E-Reader",
+    "optionB": "Papier"
+  },
+  {
+    "question": "Post",
+    "optionA": "Sofort öffnen",
+    "optionB": "Stapeln"
+  },
+  {
+    "question": "Geschenkpapier",
+    "optionA": "Aufreißen",
+    "optionB": "Vorsichtig aufmachen"
+  },
+  {
+    "question": "Reparatur",
+    "optionA": "Selbst machen",
+    "optionB": "Profi holen"
+  },
+  {
+    "question": "Anleitung",
+    "optionA": "Lesen",
+    "optionB": "Ausprobieren"
+  },
+  {
+    "question": "Technik",
+    "optionA": "Immer das Neueste",
+    "optionB": "Solange es läuft"
+  },
+  {
+    "question": "Passwörter",
+    "optionA": "Merken",
+    "optionB": "Passwortmanager"
+  },
+  {
+    "question": "Lieblings-Jahreszeit",
+    "optionA": "Herbst",
+    "optionB": "Frühling"
+  },
+  {
+    "question": "Temperatur",
+    "optionA": "Hitze",
+    "optionB": "Kälte"
+  },
+  {
+    "question": "Regen",
+    "optionA": "Schirm",
+    "optionB": "Kapuze"
+  },
+  {
+    "question": "Uhrzeit",
+    "optionA": "Armbanduhr",
+    "optionB": "Handy"
+  },
+  {
+    "question": "Lampen",
+    "optionA": "Warmweiß",
+    "optionB": "Kaltweiß"
+  },
+  {
+    "question": "Lautstärke",
+    "optionA": "Laut",
+    "optionB": "Leise"
+  },
+  {
+    "question": "Müll",
+    "optionA": "Sofort raus",
+    "optionB": "Wenn voll"
+  },
+  {
+    "question": "Spieleabend",
+    "optionA": "Brettspiel",
+    "optionB": "Videospiel"
+  },
+  {
+    "question": "Garten",
+    "optionA": "Gärtnern",
+    "optionB": "Liegestuhl"
+  },
+  {
+    "question": "Grillen",
+    "optionA": "Würstchen",
+    "optionB": "Gemüse"
+  },
+  {
+    "question": "Zuhause",
+    "optionA": "Balkon",
+    "optionB": "Sofa"
+  },
+  {
+    "question": "Zimmerpflanzen",
+    "optionA": "Viele",
+    "optionB": "Keine"
+  },
+  {
+    "question": "Beim Kochen",
+    "optionA": "Musik",
+    "optionB": "Podcast"
+  },
+  {
+    "question": "Aufräumen",
+    "optionA": "Sofort",
+    "optionB": "Samstags"
+  },
+  {
+    "question": "Wohnzimmer",
+    "optionA": "Fernseher",
+    "optionB": "Bücherregal"
+  },
+  {
+    "question": "Kühlschrank",
+    "optionA": "Sortiert",
+    "optionB": "Chaotisch"
+  },
+  {
+    "question": "Einkauf",
+    "optionA": "Kleine Mengen häufig",
+    "optionB": "Großeinkauf"
+  },
+  {
+    "question": "Spaziergang",
+    "optionA": "Mit Musik",
+    "optionB": "Ohne"
+  },
+  {
+    "question": "Bahnfahrt",
+    "optionA": "Lesen",
+    "optionB": "Aus dem Fenster schauen"
+  },
+  {
+    "question": "Nachbarn",
+    "optionA": "Grüßen",
+    "optionB": "Anonym bleiben"
+  },
+  {
+    "question": "Schlafposition",
+    "optionA": "Rücken",
+    "optionB": "Seite"
+  },
+  {
+    "question": "Fernseher an",
+    "optionA": "Hintergrund",
+    "optionB": "Aufmerksam"
+  },
+  {
+    "question": "Wäschetrockner",
+    "optionA": "Aufhängen",
+    "optionB": "Trockner"
+  },
+  {
+    "question": "Backen",
+    "optionA": "Nach Rezept",
+    "optionB": "Nach Gefühl"
+  },
+  {
+    "question": "Nach dem Essen",
+    "optionA": "Sofort aufräumen",
+    "optionB": "Sitzen bleiben"
+  },
+  {
+    "question": "Kopfhörer",
+    "optionA": "Kabel",
+    "optionB": "Bluetooth"
+  }
+]

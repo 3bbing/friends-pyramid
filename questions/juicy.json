@@ -1,0 +1,677 @@
+[
+  {
+    "question": "Erster Schritt",
+    "optionA": "Ich ergreife die Initiative",
+    "optionB": "Ich warte auf Signale"
+  },
+  {
+    "question": "Flirtwaffe",
+    "optionA": "Blick",
+    "optionB": "Spruch"
+  },
+  {
+    "question": "Nach dem ersten Date",
+    "optionA": "Sofort melden",
+    "optionB": "Zwei Tage warten"
+  },
+  {
+    "question": "Der erste Kuss",
+    "optionA": "Spontan",
+    "optionB": "Nach langem Knistern"
+  },
+  {
+    "question": "Date-Outfit",
+    "optionA": "Auffällig",
+    "optionB": "Dezent"
+  },
+  {
+    "question": "Bei Interesse",
+    "optionA": "Offensiv zeigen",
+    "optionB": "Cool bleiben"
+  },
+  {
+    "question": "Dating-Profil",
+    "optionA": "Witzig",
+    "optionB": "Geheimnisvoll"
+  },
+  {
+    "question": "Beim Tanzen",
+    "optionA": "Wild",
+    "optionB": "Eng"
+  },
+  {
+    "question": "Flirtort",
+    "optionA": "Bar",
+    "optionB": "Tanzfläche"
+  },
+  {
+    "question": "Kompliment bekommen",
+    "optionA": "Genießen",
+    "optionB": "Abwiegeln"
+  },
+  {
+    "question": "Erstes Date",
+    "optionA": "Dinner",
+    "optionB": "Aktivität"
+  },
+  {
+    "question": "Flirten mit Fremden",
+    "optionA": "Liebe ich",
+    "optionB": "Eher nicht"
+  },
+  {
+    "question": "Date absagen",
+    "optionA": "Ehrlich sagen",
+    "optionB": "Sanfte Ausrede"
+  },
+  {
+    "question": "Nachricht nach Mitternacht",
+    "optionA": "Antworte ich",
+    "optionB": "Schlafe ich"
+  },
+  {
+    "question": "Textflirt",
+    "optionA": "Emojis",
+    "optionB": "Worte"
+  },
+  {
+    "question": "Flirt-Nachricht",
+    "optionA": "Sprachnachricht",
+    "optionB": "Text"
+  },
+  {
+    "question": "Was zieht mich an",
+    "optionA": "Humor",
+    "optionB": "Ausstrahlung"
+  },
+  {
+    "question": "Typ",
+    "optionA": "Bad Boy oder Bad Girl",
+    "optionB": "Lieb und zuverlässig"
+  },
+  {
+    "question": "Anziehend",
+    "optionA": "Stimme",
+    "optionB": "Lachen"
+  },
+  {
+    "question": "Parfüm",
+    "optionA": "Intensiv",
+    "optionB": "Kaum wahrnehmbar"
+  },
+  {
+    "question": "Einschlafen",
+    "optionA": "Eng umschlungen",
+    "optionB": "Eigene Seite"
+  },
+  {
+    "question": "Date-Stimmung",
+    "optionA": "Kerzenlicht",
+    "optionB": "Spielhalle"
+  },
+  {
+    "question": "Morgen danach",
+    "optionA": "Frühstück zu zweit",
+    "optionB": "Kaffee to go"
+  },
+  {
+    "question": "Beim Kennenlernen",
+    "optionA": "Vieles verraten",
+    "optionB": "Geheimnisvoll bleiben"
+  },
+  {
+    "question": "Ein bisschen Eifersucht",
+    "optionA": "Schmeichelt mir",
+    "optionB": "Nervt mich"
+  },
+  {
+    "question": "Flirtfehler",
+    "optionA": "Zu viel reden",
+    "optionB": "Zu wenig sagen"
+  },
+  {
+    "question": "Blind Date",
+    "optionA": "Sofort zusagen",
+    "optionB": "Lieber nicht"
+  },
+  {
+    "question": "Auf Partys",
+    "optionA": "Im Mittelpunkt",
+    "optionB": "Am Rand beobachten"
+  },
+  {
+    "question": "Heimlicher Schwarm",
+    "optionA": "Ich sag es",
+    "optionB": "Ich behalte es für mich"
+  },
+  {
+    "question": "Romantischer Abend",
+    "optionA": "Jazz",
+    "optionB": "R&B"
+  },
+  {
+    "question": "Massage",
+    "optionA": "Geben",
+    "optionB": "Bekommen"
+  },
+  {
+    "question": "Aufwachen",
+    "optionA": "Mit Kuss",
+    "optionB": "Mit Kaffee"
+  },
+  {
+    "question": "Badewanne",
+    "optionA": "Zu zweit",
+    "optionB": "Allein"
+  },
+  {
+    "question": "Nacktbaden im See",
+    "optionA": "Klar",
+    "optionB": "Nie im Leben"
+  },
+  {
+    "question": "Sauna",
+    "optionA": "Gemischt, kein Problem",
+    "optionB": "Lieber getrennt"
+  },
+  {
+    "question": "Strip-Poker",
+    "optionA": "Mutig mitspielen",
+    "optionB": "Zuschauen"
+  },
+  {
+    "question": "Flaschendrehen",
+    "optionA": "Liebe ich",
+    "optionB": "Peinlich"
+  },
+  {
+    "question": "Wahrheit oder Pflicht",
+    "optionA": "Wahrheit",
+    "optionB": "Pflicht"
+  },
+  {
+    "question": "Beim Küssen",
+    "optionA": "Augen zu",
+    "optionB": "Augen offen"
+  },
+  {
+    "question": "Zärtlichkeit",
+    "optionA": "Küsse",
+    "optionB": "Umarmungen"
+  },
+  {
+    "question": "Küssen in der Öffentlichkeit",
+    "optionA": "Gern",
+    "optionB": "Lieber privat"
+  },
+  {
+    "question": "Händchenhalten",
+    "optionA": "Immer",
+    "optionB": "Selten"
+  },
+  {
+    "question": "Kostümparty",
+    "optionA": "Sexy Kostüm",
+    "optionB": "Lustiges Kostüm"
+  },
+  {
+    "question": "Fotos",
+    "optionA": "Selfie-König",
+    "optionB": "Lieber andere knipsen"
+  },
+  {
+    "question": "Rot werden beim Flirten",
+    "optionA": "Passiert mir",
+    "optionB": "Kaum"
+  },
+  {
+    "question": "Frühstück im Bett",
+    "optionA": "Servieren",
+    "optionB": "Serviert bekommen"
+  },
+  {
+    "question": "Überraschung",
+    "optionA": "Selbst planen",
+    "optionB": "Überrascht werden"
+  },
+  {
+    "question": "Kennenlernen",
+    "optionA": "Per App",
+    "optionB": "Im echten Leben"
+  },
+  {
+    "question": "Promi-Schwarm",
+    "optionA": "Von der Leinwand",
+    "optionB": "Von der Bühne"
+  },
+  {
+    "question": "Zeit mit dem Schwarm",
+    "optionA": "Nächte durchquatschen",
+    "optionB": "Abenteuer erleben"
+  },
+  {
+    "question": "Flirtmodus",
+    "optionA": "Immer an",
+    "optionB": "Nur wenn es passt"
+  },
+  {
+    "question": "Silvester",
+    "optionA": "Mitternachtskuss",
+    "optionB": "Feuerwerk gucken"
+  },
+  {
+    "question": "Urlaubsflirt",
+    "optionA": "Würde ich",
+    "optionB": "Würde ich nicht"
+  },
+  {
+    "question": "Wirkt anziehend",
+    "optionA": "Selbstbewusst",
+    "optionB": "Schüchtern"
+  },
+  {
+    "question": "Charme",
+    "optionA": "Gentleman oder Lady",
+    "optionB": "Frech"
+  },
+  {
+    "question": "Nach einem Korb",
+    "optionA": "Hartnäckig bleiben",
+    "optionB": "Akzeptieren"
+  },
+  {
+    "question": "Tattoos beim Gegenüber",
+    "optionA": "Anziehend",
+    "optionB": "Neutral"
+  },
+  {
+    "question": "Outfit",
+    "optionA": "Eng anliegend",
+    "optionB": "Locker"
+  },
+  {
+    "question": "Lächeln",
+    "optionA": "Strahlend",
+    "optionB": "Schief und charmant"
+  },
+  {
+    "question": "Sexy beim",
+    "optionA": "Kochen",
+    "optionB": "Sport"
+  },
+  {
+    "question": "Flirt-Humor",
+    "optionA": "Sarkastisch",
+    "optionB": "Albern"
+  },
+  {
+    "question": "Gute-Nacht-Kuss",
+    "optionA": "Muss sein",
+    "optionB": "Nicht nötig"
+  },
+  {
+    "question": "Kosename",
+    "optionA": "Süß wie Schatz",
+    "optionB": "Frech wie Chaot"
+  },
+  {
+    "question": "Kennenlern-Chat",
+    "optionA": "Schnell telefonieren",
+    "optionB": "Lange schreiben"
+  },
+  {
+    "question": "Vor dem ersten Date",
+    "optionA": "Videocall",
+    "optionB": "Direkt treffen"
+  },
+  {
+    "question": "Date-Film",
+    "optionA": "Romcom",
+    "optionB": "Thriller"
+  },
+  {
+    "question": "Im Kino",
+    "optionA": "Hintere Reihe",
+    "optionB": "Mittig"
+  },
+  {
+    "question": "Lieblingsparty",
+    "optionA": "Club",
+    "optionB": "Hausparty"
+  },
+  {
+    "question": "Später Abend",
+    "optionA": "Bar-Hopping",
+    "optionB": "Sofa mit Wein"
+  },
+  {
+    "question": "Cocktail-Klassiker",
+    "optionA": "Espresso Martini",
+    "optionB": "Aperol Spritz"
+  },
+  {
+    "question": "Eine ganze Nacht",
+    "optionA": "Durchtanzen",
+    "optionB": "Durchquatschen"
+  },
+  {
+    "question": "Mit Alkohol bin ich",
+    "optionA": "Anhänglich",
+    "optionB": "Laut"
+  },
+  {
+    "question": "Beschwipst",
+    "optionA": "Kichern",
+    "optionB": "Philosophieren"
+  },
+  {
+    "question": "Karaoke",
+    "optionA": "Liebeslied",
+    "optionB": "Partyhit"
+  },
+  {
+    "question": "Mutprobe",
+    "optionA": "Fremde ansprechen",
+    "optionB": "Auf den Tisch steigen"
+  },
+  {
+    "question": "Flirten im Netz",
+    "optionA": "Story liken",
+    "optionB": "Direkt schreiben"
+  },
+  {
+    "question": "Date-Gespräch",
+    "optionA": "Tiefgründig",
+    "optionB": "Leicht"
+  },
+  {
+    "question": "Neckerei",
+    "optionA": "Austeilen",
+    "optionB": "Einstecken"
+  },
+  {
+    "question": "Romantische Geste",
+    "optionA": "Liebesbrief",
+    "optionB": "Playlist schicken"
+  },
+  {
+    "question": "Zum Date mitbringen",
+    "optionA": "Blumen",
+    "optionB": "Etwas Süßes"
+  },
+  {
+    "question": "Der magische Moment",
+    "optionA": "Erster Blick",
+    "optionB": "Erstes Gespräch"
+  },
+  {
+    "question": "Ich flirte mit",
+    "optionA": "Den Schüchternen",
+    "optionB": "Den Selbstbewussten"
+  },
+  {
+    "question": "Zweites Date nach schlechtem Start",
+    "optionA": "Ja gern",
+    "optionB": "Eher nicht"
+  },
+  {
+    "question": "Stil",
+    "optionA": "Sportlich",
+    "optionB": "Elegant"
+  },
+  {
+    "question": "Duft",
+    "optionA": "Frisch geduscht",
+    "optionB": "Nach Holzfeuer"
+  },
+  {
+    "question": "Kuschelzeit",
+    "optionA": "Morgens",
+    "optionB": "Nachts"
+  },
+  {
+    "question": "Zuerst verliebt in",
+    "optionA": "Persönlichkeit",
+    "optionB": "Optik"
+  },
+  {
+    "question": "Guilty Pleasure",
+    "optionA": "Datingshow",
+    "optionB": "Trash-Musik"
+  },
+  {
+    "question": "Sternzeichen",
+    "optionA": "Glaube ich dran",
+    "optionB": "Quatsch"
+  },
+  {
+    "question": "Dessert beim Date",
+    "optionA": "Teilen",
+    "optionB": "Jeder eigenes"
+  },
+  {
+    "question": "Albern flirten mit Freunden",
+    "optionA": "Mache ich ständig",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Liebesschwüre",
+    "optionA": "Poetisch",
+    "optionB": "Direkt"
+  },
+  {
+    "question": "Gemeinsame Nacht unterwegs",
+    "optionA": "Hotel",
+    "optionB": "Zelt"
+  },
+  {
+    "question": "Nachtaktivität",
+    "optionA": "Sternenhimmel schauen",
+    "optionB": "Nachtschwimmen"
+  },
+  {
+    "question": "Verführung",
+    "optionA": "Durch Essen",
+    "optionB": "Durch Musik"
+  },
+  {
+    "question": "Beste Anmache",
+    "optionA": "Schlechter Spruch",
+    "optionB": "Gar kein Spruch"
+  },
+  {
+    "question": "Fotobox",
+    "optionA": "Wilde Fotos",
+    "optionB": "Brave Fotos"
+  },
+  {
+    "question": "Date am Strand",
+    "optionA": "Sonnenuntergang",
+    "optionB": "Sonnenaufgang"
+  },
+  {
+    "question": "Wenn es knistert",
+    "optionA": "Merke ich sofort",
+    "optionB": "Merke ich spät"
+  },
+  {
+    "question": "Neuer Schwarm",
+    "optionA": "Profil durchstöbern",
+    "optionB": "Widerstehen"
+  },
+  {
+    "question": "Küsse sind",
+    "optionA": "Zärtlich",
+    "optionB": "Leidenschaftlich"
+  },
+  {
+    "question": "Ausgehen",
+    "optionA": "Schick machen",
+    "optionB": "So wie ich bin"
+  },
+  {
+    "question": "Flirten",
+    "optionA": "Nur zum Spaß",
+    "optionB": "Mit Absicht"
+  },
+  {
+    "question": "Blick",
+    "optionA": "Verschmitzt",
+    "optionB": "Unschuldig"
+  },
+  {
+    "question": "Gänsehaut",
+    "optionA": "Von Musik",
+    "optionB": "Von Berührung"
+  },
+  {
+    "question": "Sommernacht",
+    "optionA": "Dachterrasse",
+    "optionB": "Strandfeuer"
+  },
+  {
+    "question": "Erster Eindruck",
+    "optionA": "Zählt",
+    "optionB": "Wird überschätzt"
+  },
+  {
+    "question": "Wenn ich verknallt bin",
+    "optionA": "Alle merken es",
+    "optionB": "Niemand ahnt es"
+  },
+  {
+    "question": "Beim Spaziergang",
+    "optionA": "Arm einhaken",
+    "optionB": "Nebeneinander gehen"
+  },
+  {
+    "question": "Sprachwitz",
+    "optionA": "Wortspiele",
+    "optionB": "Frechheiten"
+  },
+  {
+    "question": "Schlagfertig",
+    "optionA": "Ich bin es",
+    "optionB": "Mir fällt es später ein"
+  },
+  {
+    "question": "Romantik",
+    "optionA": "Kitsch liebe ich",
+    "optionB": "Kitsch ist peinlich"
+  },
+  {
+    "question": "Fremder Blick",
+    "optionA": "Zurücklächeln",
+    "optionB": "Wegschauen"
+  },
+  {
+    "question": "Pickup-Line",
+    "optionA": "Ausprobieren",
+    "optionB": "Lieber nie"
+  },
+  {
+    "question": "Date mit Spielen",
+    "optionA": "Billard",
+    "optionB": "Bowling"
+  },
+  {
+    "question": "Geheimes Talent",
+    "optionA": "Tanzen",
+    "optionB": "Singen"
+  },
+  {
+    "question": "Im Aufzug mit Schwarm",
+    "optionA": "Plaudern",
+    "optionB": "Handy zücken"
+  },
+  {
+    "question": "Schlafoutfit",
+    "optionA": "T-Shirt",
+    "optionB": "Pyjama"
+  },
+  {
+    "question": "Wetter beim Date",
+    "optionA": "Sommerregen",
+    "optionB": "Schneefall"
+  },
+  {
+    "question": "Verabredung",
+    "optionA": "Lange im Voraus",
+    "optionB": "Spontan am selben Tag"
+  },
+  {
+    "question": "Beim Kennenlernen reden über",
+    "optionA": "Musik",
+    "optionB": "Reisen"
+  },
+  {
+    "question": "Beim Date reden über",
+    "optionA": "Pläne und Träume",
+    "optionB": "Lustige Geschichten"
+  },
+  {
+    "question": "Gute-Laune-Getränk",
+    "optionA": "Prosecco",
+    "optionB": "Gin Tonic"
+  },
+  {
+    "question": "Typische Geste",
+    "optionA": "Hand auf dem Rücken",
+    "optionB": "Haar hinters Ohr"
+  },
+  {
+    "question": "Tanzstil",
+    "optionA": "Salsa",
+    "optionB": "Freestyle"
+  },
+  {
+    "question": "Date draußen",
+    "optionA": "Picknick",
+    "optionB": "Bootsfahrt"
+  },
+  {
+    "question": "Spontan-Abenteuer",
+    "optionA": "Roadtrip zu zweit",
+    "optionB": "Wellness-Wochenende"
+  },
+  {
+    "question": "Beim Flirten",
+    "optionA": "Augenkontakt",
+    "optionB": "Berührung am Arm"
+  },
+  {
+    "question": "Nach dem Kuss",
+    "optionA": "Lächeln",
+    "optionB": "Lachen"
+  },
+  {
+    "question": "Verliebt sein",
+    "optionA": "Schmetterlinge",
+    "optionB": "Ruhe"
+  },
+  {
+    "question": "Handy beim Date",
+    "optionA": "Weggesteckt",
+    "optionB": "Griffbereit"
+  },
+  {
+    "question": "Verliebt",
+    "optionA": "Laut feiern",
+    "optionB": "Still genießen"
+  },
+  {
+    "question": "Fertigmachen fürs Date",
+    "optionA": "Eine Stunde im Bad",
+    "optionB": "Zehn Minuten"
+  },
+  {
+    "question": "Lieblingsnachricht",
+    "optionA": "Guten Morgen",
+    "optionB": "Gute Nacht"
+  },
+  {
+    "question": "Erste Berührung",
+    "optionA": "Zufällig",
+    "optionB": "Absichtlich"
+  }
+]

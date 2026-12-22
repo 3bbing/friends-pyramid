@@ -1,0 +1,712 @@
+[
+  {
+    "question": "Erste Party",
+    "optionA": "Zu Hause",
+    "optionB": "Bei Freunden"
+  },
+  {
+    "question": "Party-Rolle",
+    "optionA": "Auf der Tanzfläche",
+    "optionB": "An der Chipsschüssel"
+  },
+  {
+    "question": "Party-Ende",
+    "optionA": "Früh gehen",
+    "optionB": "Bis zum Schluss bleiben"
+  },
+  {
+    "question": "Sturmfrei",
+    "optionA": "Party",
+    "optionB": "Filmabend"
+  },
+  {
+    "question": "Gartenparty",
+    "optionA": "Lagerfeuer",
+    "optionB": "Grillen"
+  },
+  {
+    "question": "Kellerparty",
+    "optionA": "Tanzen",
+    "optionB": "Reden"
+  },
+  {
+    "question": "Schuldisco",
+    "optionA": "Hingegangen",
+    "optionB": "Lieber weggeblieben"
+  },
+  {
+    "question": "Tanzstunde",
+    "optionA": "Mitgemacht",
+    "optionB": "Vermieden"
+  },
+  {
+    "question": "Tanzstil",
+    "optionA": "Wild",
+    "optionB": "Zurückhaltend"
+  },
+  {
+    "question": "Lieblings-Partysong",
+    "optionA": "Mitgrölen",
+    "optionB": "Mittanzen"
+  },
+  {
+    "question": "Musikgeschmack",
+    "optionA": "Rock",
+    "optionB": "Pop"
+  },
+  {
+    "question": "Musik hören",
+    "optionA": "Mit Kopfhörern",
+    "optionB": "Laut im Zimmer"
+  },
+  {
+    "question": "Mixtape",
+    "optionA": "Selbst zusammengestellt",
+    "optionB": "Geschenkt bekommen"
+  },
+  {
+    "question": "Erstes Konzert",
+    "optionA": "Open Air",
+    "optionB": "In der Halle"
+  },
+  {
+    "question": "Festival",
+    "optionA": "Zelten",
+    "optionB": "Nur Tagesausflug"
+  },
+  {
+    "question": "Konzert-Platz",
+    "optionA": "Vor der Bühne",
+    "optionB": "Weiter hinten"
+  },
+  {
+    "question": "Poster an der Wand",
+    "optionA": "Bands",
+    "optionB": "Filmstars"
+  },
+  {
+    "question": "Zimmerwand",
+    "optionA": "Voller Poster",
+    "optionB": "Fast leer"
+  },
+  {
+    "question": "Zimmertür",
+    "optionA": "Verbotsschild",
+    "optionB": "Offen"
+  },
+  {
+    "question": "Jugendzimmer",
+    "optionA": "Chaos",
+    "optionB": "Ordnung"
+  },
+  {
+    "question": "Tagebuch",
+    "optionA": "Geführt",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Freundebuch",
+    "optionA": "Ausgefüllt",
+    "optionB": "Weitergereicht"
+  },
+  {
+    "question": "Lieblingskleidung",
+    "optionA": "Hoodie",
+    "optionB": "Jeans"
+  },
+  {
+    "question": "Frisur",
+    "optionA": "Etwas Neues ausprobiert",
+    "optionB": "Bei der alten geblieben"
+  },
+  {
+    "question": "Haare färben",
+    "optionA": "Gewagt",
+    "optionB": "Natur gelassen"
+  },
+  {
+    "question": "Modefehler",
+    "optionA": "Zu weite Hose",
+    "optionB": "Zu enges Oberteil"
+  },
+  {
+    "question": "Schuhe",
+    "optionA": "Turnschuhe",
+    "optionB": "Stiefel"
+  },
+  {
+    "question": "Lieblingsfarbe der Klamotten",
+    "optionA": "Schwarz",
+    "optionB": "Bunt"
+  },
+  {
+    "question": "Pickel",
+    "optionA": "Ausgedrückt",
+    "optionB": "Abgedeckt"
+  },
+  {
+    "question": "Duft",
+    "optionA": "Deo-Spray",
+    "optionB": "Parfum"
+  },
+  {
+    "question": "Ohrring oder Piercing",
+    "optionA": "Gestochen",
+    "optionB": "Nie gewollt"
+  },
+  {
+    "question": "Erster Schwarm",
+    "optionA": "Heimlich schwärmen",
+    "optionB": "Direkt ansprechen"
+  },
+  {
+    "question": "Annäherung",
+    "optionA": "Zettel schreiben",
+    "optionB": "Direkt fragen"
+  },
+  {
+    "question": "Liebesbrief",
+    "optionA": "Geschrieben",
+    "optionB": "Nur gedacht"
+  },
+  {
+    "question": "Erster Kuss",
+    "optionA": "Auf der Party",
+    "optionB": "Im Kino"
+  },
+  {
+    "question": "Verabredung",
+    "optionA": "Eis essen",
+    "optionB": "Kino"
+  },
+  {
+    "question": "Händchenhalten",
+    "optionA": "Mutig",
+    "optionB": "Schüchtern"
+  },
+  {
+    "question": "Liebeskummer",
+    "optionA": "Mit Musik leiden",
+    "optionB": "Mit Freunden reden"
+  },
+  {
+    "question": "Trostessen",
+    "optionA": "Eis",
+    "optionB": "Pizza"
+  },
+  {
+    "question": "Trennung",
+    "optionA": "Selbst machen",
+    "optionB": "Machen lassen"
+  },
+  {
+    "question": "Schwarm-Reaktion",
+    "optionA": "Rot werden",
+    "optionB": "Cool bleiben"
+  },
+  {
+    "question": "Erste Liebe",
+    "optionA": "Ein Sommer",
+    "optionB": "Ein Jahr"
+  },
+  {
+    "question": "Freundschaft",
+    "optionA": "Eine feste Clique",
+    "optionB": "Mehrere Gruppen"
+  },
+  {
+    "question": "Beste Freunde",
+    "optionA": "Die Gleichen",
+    "optionB": "Immer wechselnd"
+  },
+  {
+    "question": "Klassenfahrt",
+    "optionA": "Berlin",
+    "optionB": "Ostsee"
+  },
+  {
+    "question": "Klassenfahrt-Zimmer",
+    "optionA": "Mit Freunden",
+    "optionB": "Mit Zufallsleuten"
+  },
+  {
+    "question": "Zimmerkontrolle",
+    "optionA": "Vorsichtig",
+    "optionB": "Egal"
+  },
+  {
+    "question": "Nachtruhe",
+    "optionA": "Eingehalten",
+    "optionB": "Gebrochen"
+  },
+  {
+    "question": "Nachtwanderung",
+    "optionA": "Mutig vorneweg",
+    "optionB": "Lieber in der Mitte"
+  },
+  {
+    "question": "Lagerfeuer",
+    "optionA": "Singen",
+    "optionB": "Marshmallows"
+  },
+  {
+    "question": "Austausch",
+    "optionA": "Ins Ausland",
+    "optionB": "Daheim"
+  },
+  {
+    "question": "Sitzenbleiben-Gefahr",
+    "optionA": "Knapp",
+    "optionB": "Entspannt"
+  },
+  {
+    "question": "Lieblingslehrer",
+    "optionA": "Streng aber fair",
+    "optionB": "Locker"
+  },
+  {
+    "question": "Schulbank",
+    "optionA": "Neben dem besten Freund",
+    "optionB": "Neben dem Fleißigen"
+  },
+  {
+    "question": "Abschreiben",
+    "optionA": "Gelegentlich",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Spickzettel",
+    "optionA": "Gebastelt",
+    "optionB": "Nie gebraucht"
+  },
+  {
+    "question": "Schwänzen",
+    "optionA": "Einmal probiert",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Schultasche",
+    "optionA": "Rucksack",
+    "optionB": "Umhängetasche"
+  },
+  {
+    "question": "Mündliche Note",
+    "optionA": "Viel melden",
+    "optionB": "Wenig sagen"
+  },
+  {
+    "question": "Abitur oder Ausbildung",
+    "optionA": "Abitur",
+    "optionB": "Ausbildung"
+  },
+  {
+    "question": "Abschlussfahrt",
+    "optionA": "Party",
+    "optionB": "Kultur"
+  },
+  {
+    "question": "Abschlussball",
+    "optionA": "Anzug oder Kleid",
+    "optionB": "Locker"
+  },
+  {
+    "question": "Abi-Streich",
+    "optionA": "Mitgeplant",
+    "optionB": "Zugeschaut"
+  },
+  {
+    "question": "Mofa oder Bus",
+    "optionA": "Mofa",
+    "optionB": "Bus"
+  },
+  {
+    "question": "Moped",
+    "optionA": "Gewollt",
+    "optionB": "Nie interessiert"
+  },
+  {
+    "question": "Führerschein",
+    "optionA": "Mit 18 sofort",
+    "optionB": "Später"
+  },
+  {
+    "question": "Fahrstunden",
+    "optionA": "Locker",
+    "optionB": "Aufgeregt"
+  },
+  {
+    "question": "Mitfahren",
+    "optionA": "Bei Freunden im Auto",
+    "optionB": "Mit dem Bus"
+  },
+  {
+    "question": "Nachtbus",
+    "optionA": "Verpasst",
+    "optionB": "Erwischt"
+  },
+  {
+    "question": "Taschengeld-Ausgabe",
+    "optionA": "Süßes",
+    "optionB": "Klamotten"
+  },
+  {
+    "question": "Erster Nebenjob",
+    "optionA": "Zeitung austragen",
+    "optionB": "Kellnern"
+  },
+  {
+    "question": "Nebenjob-Motiv",
+    "optionA": "Geld für Konzerte",
+    "optionB": "Geld sparen"
+  },
+  {
+    "question": "Ferienjob",
+    "optionA": "Fabrik",
+    "optionB": "Büro"
+  },
+  {
+    "question": "Nachhilfe",
+    "optionA": "Gegeben",
+    "optionB": "Genommen"
+  },
+  {
+    "question": "Sparziel",
+    "optionA": "Handy",
+    "optionB": "Fahrrad"
+  },
+  {
+    "question": "Zocken",
+    "optionA": "Im Team",
+    "optionB": "Solo"
+  },
+  {
+    "question": "Lieblingssendung",
+    "optionA": "Jugendserie",
+    "optionB": "Musikvideos"
+  },
+  {
+    "question": "Lieblingsfilm-Genre",
+    "optionA": "Horror",
+    "optionB": "Komödie"
+  },
+  {
+    "question": "Gruselfilm",
+    "optionA": "Mutig geschaut",
+    "optionB": "Weggeguckt"
+  },
+  {
+    "question": "Kino",
+    "optionA": "Mit Clique",
+    "optionB": "Mit dem Schwarm"
+  },
+  {
+    "question": "Zeitschrift",
+    "optionA": "Jugendzeitschrift",
+    "optionB": "Comic"
+  },
+  {
+    "question": "Buch",
+    "optionA": "Fantasy",
+    "optionB": "Krimi"
+  },
+  {
+    "question": "Lesen",
+    "optionA": "Heimlich unter der Decke",
+    "optionB": "Gar nicht"
+  },
+  {
+    "question": "Freizeit-Hobby",
+    "optionA": "Sport",
+    "optionB": "Musik"
+  },
+  {
+    "question": "Instrument",
+    "optionA": "Gitarre",
+    "optionB": "Klavier"
+  },
+  {
+    "question": "Band",
+    "optionA": "In einer Band gespielt",
+    "optionB": "Nur Fan"
+  },
+  {
+    "question": "Mannschaftssport",
+    "optionA": "Gespielt",
+    "optionB": "Zugeschaut"
+  },
+  {
+    "question": "Skaten",
+    "optionA": "Skateboard",
+    "optionB": "BMX"
+  },
+  {
+    "question": "Jugendtreff",
+    "optionA": "Hingegangen",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Treffpunkt",
+    "optionA": "Bushaltestelle",
+    "optionB": "Spielplatz"
+  },
+  {
+    "question": "Abhängen",
+    "optionA": "Draußen",
+    "optionB": "Im Zimmer"
+  },
+  {
+    "question": "Streich",
+    "optionA": "Telefonstreich",
+    "optionB": "Klingelstreich"
+  },
+  {
+    "question": "Heimweg nach der Party",
+    "optionA": "Laufen",
+    "optionB": "Abgeholt werden"
+  },
+  {
+    "question": "Ausgehzeit-Streit",
+    "optionA": "Diskutieren",
+    "optionB": "Gehorchen"
+  },
+  {
+    "question": "Hausarrest",
+    "optionA": "Bekommen",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Eltern",
+    "optionA": "Beste Vertraute",
+    "optionB": "Besser nicht erzählen"
+  },
+  {
+    "question": "Familienessen",
+    "optionA": "Gern dabei",
+    "optionB": "Lieber weg"
+  },
+  {
+    "question": "Streit mit den Eltern",
+    "optionA": "Türen knallen",
+    "optionB": "Schweigen"
+  },
+  {
+    "question": "Zimmer aufräumen",
+    "optionA": "Nur auf Druck",
+    "optionB": "Von selbst"
+  },
+  {
+    "question": "Wecker",
+    "optionA": "Mehrmals gesnoozed",
+    "optionB": "Sofort aufgestanden"
+  },
+  {
+    "question": "Ausschlafen",
+    "optionA": "Bis Mittag",
+    "optionB": "Nur bis acht"
+  },
+  {
+    "question": "Nachtmensch",
+    "optionA": "Lange wach",
+    "optionB": "Früh ins Bett"
+  },
+  {
+    "question": "Übernachtung bei Freunden",
+    "optionA": "Durchgemacht",
+    "optionB": "Eingeschlafen"
+  },
+  {
+    "question": "Fast Food",
+    "optionA": "Burger",
+    "optionB": "Döner"
+  },
+  {
+    "question": "Imbiss",
+    "optionA": "Currywurst",
+    "optionB": "Pommes"
+  },
+  {
+    "question": "Hausaufgaben-Ort",
+    "optionA": "Am Schreibtisch",
+    "optionB": "Auf dem Bett"
+  },
+  {
+    "question": "Erster Alkohol",
+    "optionA": "Bier",
+    "optionB": "Sekt"
+  },
+  {
+    "question": "Kater",
+    "optionA": "Gehabt",
+    "optionB": "Nicht gekannt"
+  },
+  {
+    "question": "Peinlichster Moment",
+    "optionA": "Auf dem Schulhof",
+    "optionB": "Beim Tanzen"
+  },
+  {
+    "question": "Peinlicher Haarschnitt",
+    "optionA": "Selbst geschnitten",
+    "optionB": "Vom Friseur verbockt"
+  },
+  {
+    "question": "Peinlicher Spitzname",
+    "optionA": "Hatte einen",
+    "optionB": "Zum Glück nie"
+  },
+  {
+    "question": "Poesiealbum",
+    "optionA": "Reim geschrieben",
+    "optionB": "Nie geführt"
+  },
+  {
+    "question": "Jugendsünde",
+    "optionA": "Modisch",
+    "optionB": "Musikalisch"
+  },
+  {
+    "question": "Schwärmerei",
+    "optionA": "Für Stars",
+    "optionB": "Für Mitschüler"
+  },
+  {
+    "question": "Fanclub",
+    "optionA": "Mitglied",
+    "optionB": "Nie"
+  },
+  {
+    "question": "Streich auf Klassenfahrt",
+    "optionA": "Mitgemacht",
+    "optionB": "Zugeschaut"
+  },
+  {
+    "question": "Schulzeit",
+    "optionA": "Vermisst",
+    "optionB": "Froh vorbei"
+  },
+  {
+    "question": "Lieblingsort",
+    "optionA": "Eisdiele",
+    "optionB": "Skatepark"
+  },
+  {
+    "question": "Wochenende mit 16",
+    "optionA": "Mit der Clique",
+    "optionB": "Mit der Familie"
+  },
+  {
+    "question": "Gruppenfoto",
+    "optionA": "In der Mitte",
+    "optionB": "Am Rand"
+  },
+  {
+    "question": "Ferienlager",
+    "optionA": "Dabei gewesen",
+    "optionB": "Nie hingefahren"
+  },
+  {
+    "question": "Zeltlager",
+    "optionA": "Lagerfeuer-Abende",
+    "optionB": "Spiele am Tag"
+  },
+  {
+    "question": "Schulbusfahrt",
+    "optionA": "Hinten sitzen",
+    "optionB": "Vorne sitzen"
+  },
+  {
+    "question": "Vorbild",
+    "optionA": "Aus dem Sport",
+    "optionB": "Aus der Musik"
+  },
+  {
+    "question": "Freizeit-Lieblingsort",
+    "optionA": "Schwimmbad",
+    "optionB": "Baggersee"
+  },
+  {
+    "question": "Schwimmbad im Sommer",
+    "optionA": "Pommes am Becken",
+    "optionB": "Liegewiese"
+  },
+  {
+    "question": "Schulfreund-Besuch",
+    "optionA": "Hausaufgaben zusammen",
+    "optionB": "Nur Spaß"
+  },
+  {
+    "question": "Nachmittag",
+    "optionA": "Verabredet",
+    "optionB": "Allein"
+  },
+  {
+    "question": "Silvester",
+    "optionA": "Mit Freunden feiern",
+    "optionB": "Mit der Familie"
+  },
+  {
+    "question": "Silvester-Feuerwerk",
+    "optionA": "Selbst zünden",
+    "optionB": "Zuschauen"
+  },
+  {
+    "question": "Geburtstag mit 16",
+    "optionA": "Große Feier",
+    "optionB": "Kleiner Kreis"
+  },
+  {
+    "question": "Geschenk zum Geburtstag",
+    "optionA": "Geld",
+    "optionB": "Etwas Persönliches"
+  },
+  {
+    "question": "Telefon",
+    "optionA": "Eigenes im Zimmer",
+    "optionB": "Flurtelefon"
+  },
+  {
+    "question": "Lieblingsbeschäftigung im Regen",
+    "optionA": "Zocken",
+    "optionB": "Lesen"
+  },
+  {
+    "question": "Fußballverein",
+    "optionA": "Fan",
+    "optionB": "Egal"
+  },
+  {
+    "question": "Wut",
+    "optionA": "Rauslassen",
+    "optionB": "Runterschlucken"
+  },
+  {
+    "question": "Zukunftstraum",
+    "optionA": "Ins Ausland",
+    "optionB": "Heimat"
+  },
+  {
+    "question": "Berufswunsch",
+    "optionA": "Etwas Kreatives",
+    "optionB": "Etwas Sicheres"
+  },
+  {
+    "question": "Schülerpraktikum",
+    "optionA": "Büro",
+    "optionB": "Werkstatt"
+  },
+  {
+    "question": "Rebellion",
+    "optionA": "Laut",
+    "optionB": "Leise"
+  },
+  {
+    "question": "Mode-Trend",
+    "optionA": "Mitgemacht",
+    "optionB": "Nein danke"
+  },
+  {
+    "question": "Schmuck",
+    "optionA": "Freundschaftsband",
+    "optionB": "Kette"
+  }
+]
