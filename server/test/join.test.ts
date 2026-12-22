@@ -56,3 +56,15 @@ test('Zwei Partien sehen einander nicht', async () => {
   const cross = await post(`/api/games/${two.body.gameId}/auth`, { playerId: one.body.playerId, token: one.body.token });
   expect(cross.status).toBe(401);
 });
+
+test('HTTP-Wiederherstellung verrät vor dem Aufdecken keine Antworten oder späteren Fragen', async () => {
+  const created = await post('/api/games', { name: 'Gastgeber', pool: 'standard', depth: 2, timerSeconds: 0 });
+  const cards = db.prepare('SELECT id FROM cards WHERE game_id = ? ORDER BY position').all(created.body.gameId) as { id: string }[];
+  db.prepare("UPDATE games SET phase = 'ROUND_ACTIVE' WHERE id = ?").run(created.body.gameId);
+  db.prepare('INSERT INTO answers (game_id, card_id, player_id, choice) VALUES (?, ?, ?, ?)')
+    .run(created.body.gameId, cards[0].id, created.body.playerId, 'A');
+  const auth = await post(`/api/games/${created.body.gameId}/auth`, { playerId: created.body.playerId, token: created.body.token });
+  expect(auth.body.state.answers).toEqual([]);
+  expect(auth.body.state.cards[1].question).toBeUndefined();
+  expect(auth.body.state.answeredPlayerIds).toEqual([created.body.playerId]);
+});

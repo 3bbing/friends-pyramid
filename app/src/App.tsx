@@ -53,7 +53,7 @@ export default function App() {
       : !token ? <Join onJoin={join} error={error} />
       : state && selfId ? state.phase === 'LOBBY_WAITING'
         ? <Lobby state={state} selfId={selfId} inviteLink={inviteLink} onStart={() => send({ action: 'start' })} />
-        : <Game state={state} selfId={selfId} onAnswer={(cardId, choice) => send({ action: 'answer', cardId, choice })} />
+        : <Game state={state} selfId={selfId} onAnswer={(cardId, choice) => send({ action: 'answer', cardId, choice })} onForceReveal={() => send({ action: 'force_reveal' })} onNextRound={() => send({ action: 'next_round' })} />
       : <section className="panel"><h1>Verbindung wird aufgebaut</h1><p>Du bleibst in Deiner Partie.</p></section>}
     {gameId && token && !connected && <p className="connection-note">Verbindung unterbrochen. Wir versuchen es erneut.</p>}
     {error && gameId && token && <p role="alert" className="error">{error}</p>}

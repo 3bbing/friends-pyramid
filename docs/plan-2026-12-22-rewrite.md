@@ -211,11 +211,11 @@ Sorgfalt.
 
 **Dateien:** `app/src/screens/Game.tsx` erweitern
 
-- [ ] **Schritt 1:** Schaltflächen „Jetzt aufdecken" und „Nächste Karte", nur beim Gastgeber.
-- [ ] **Schritt 2:** Rundentimer sichtbar, wenn einer eingestellt ist.
-- [ ] **Schritt 3:** Die Steuerung ist zusätzlich serverseitig abgesichert (Aufgabe 5) — ein
+- [x] **Schritt 1:** Schaltflächen „Jetzt aufdecken" und „Nächste Karte", nur beim Gastgeber.
+- [x] **Schritt 2:** Rundentimer sichtbar, wenn einer eingestellt ist.
+- [x] **Schritt 3:** Die Steuerung ist zusätzlich serverseitig abgesichert (Aufgabe 5) — ein
       manipulierter Client gewinnt dadurch nichts.
-- [ ] **Schritt 4:** Commit.
+- [x] **Schritt 4:** Commit.
 
 ## Aufgabe 11: Android-APK
 

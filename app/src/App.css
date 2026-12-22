@@ -38,3 +38,6 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .answer-progress h2, .reveal h2 { margin: 0 0 12px; }
 .answer-progress p { margin: 7px 0; }
 .game-panel { padding-top: 22px; }
+
+.timer { background: #422b58; color: #f4d0ff; border: 1px solid #ae79d5; border-radius: 999px; width: fit-content; margin: -8px auto 24px; padding: 8px 18px; font-size: 1.15rem; font-weight: 900; }
+.host-action { margin-top: 24px; }

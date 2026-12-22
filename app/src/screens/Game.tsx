@@ -1,9 +1,19 @@
+import { useEffect, useState } from 'react';
 import type { Choice, PublicState } from '../../../shared/protocol';
 import { Pyramid } from '../components/Pyramid';
 
-export function Game({ state, selfId, onAnswer }: {
+export function Game({ state, selfId, onAnswer, onForceReveal, onNextRound }: {
   state: PublicState; selfId: string; onAnswer: (cardId: string, choice: Choice) => void;
+  onForceReveal?: () => void; onNextRound?: () => void;
 }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (state.phase !== 'ROUND_ACTIVE' || !state.revealAt) return;
+    setNow(Date.now());
+    const interval = setInterval(() => setNow(Date.now()), 1_000);
+    return () => clearInterval(interval);
+  }, [state.phase, state.revealAt]);
+  const isHost = state.hostPlayerId === selfId;
   const card = state.cards[state.roundIndex];
   const answered = state.answeredPlayerIds.includes(selfId);
   const missing = state.players.filter(player => !state.answeredPlayerIds.includes(player.id));
@@ -11,6 +21,7 @@ export function Game({ state, selfId, onAnswer }: {
   return <section className="panel game-panel">
     <p className="eyebrow">{state.phase === 'GAME_FINISHED' ? 'Geschafft' : `Karte ${state.roundIndex + 1} von ${state.cards.length}`}</p>
     <Pyramid state={state} />
+    {state.phase === 'ROUND_ACTIVE' && state.revealAt && <p className="timer" role="timer">{Math.max(0, Math.ceil((state.revealAt - now) / 1_000))} Sekunden</p>}
     {state.phase === 'GAME_FINISHED' ? <><h1>Die Pyramide ist fertig</h1><p className="lead">Danke fürs Mitspielen.</p></> : <>
       <h1 className="question">{card?.question ?? 'Frage wird geladen'}</h1>
       {state.phase === 'ROUND_ACTIVE' ? <>
@@ -27,13 +38,14 @@ export function Game({ state, selfId, onAnswer }: {
           <p>{state.answeredPlayerIds.length} von {state.players.length} haben geantwortet.</p>
           {missing.length > 0 && <p>{missing.map(player => player.name).join(', ')} {missing.length === 1 ? 'fehlt' : 'fehlen'} noch.</p>}
         </div>
+        {isHost && onForceReveal && <button className="secondary host-action" onClick={onForceReveal}>Jetzt aufdecken</button>}
       </> : <div className="reveal"><h2>So habt Ihr gewählt</h2><ul className="player-list">
         {state.players.map(player => {
           const answer = currentAnswers.find(item => item.playerId === player.id);
           const choice = answer?.choice === 'A' ? card?.optionA : answer?.choice === 'B' ? card?.optionB : 'Keine Antwort';
           return <li key={player.id}>{player.name}: {choice}</li>;
         })}
-      </ul></div>}
+      </ul>{isHost && onNextRound && <button className="primary host-action" onClick={onNextRound}>Nächste Karte</button>}</div>}
     </>}
   </section>;
 }

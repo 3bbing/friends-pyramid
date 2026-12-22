@@ -5,6 +5,7 @@ import type Database from 'better-sqlite3';
 import { addCards, addPlayer, createGame, loadGameState, setHost } from './db';
 import { drawCards, loadPools, NotEnoughQuestionsError, type Pools } from './questions';
 import { authenticate, generateToken, hashToken } from './identity';
+import { projectState } from './ws';
 
 export type HttpOptions = { onGameChange?: (gameId: string) => void; pools?: Pools; staticDir?: string };
 const invalidIdentity = { error: 'Zugang ungültig' };
@@ -92,7 +93,7 @@ export function createHttpServer(db: Database.Database, options: HttpOptions = {
           send(response, 401, invalidIdentity);
           return;
         }
-        send(response, 200, { playerId: body.playerId, state: loadGameState(db, gameId) });
+        send(response, 200, { playerId: body.playerId, state: projectState(loadGameState(db, gameId)!) });
         return;
       }
       if (request.method === 'GET' && options.staticDir && !path.startsWith('/api/')) {
